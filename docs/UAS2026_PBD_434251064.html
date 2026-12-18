@@ -1,0 +1,1867 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>UAS2026 PBD - 434251064</title>
+<style>
+@page { size:A4; margin:2.5cm 2.5cm 2.5cm 2.5cm; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Times New Roman", Times, serif; font-size:12pt;
+       line-height:1.5; color:#000; background:#fff; }
+.page { width:210mm; margin:0 auto; }
+.cover { min-height:255mm; text-align:center; page-break-after:always; padding-top:2mm; }
+.cover .line1 { font-size:14pt; font-weight:bold; }
+.cover .line2 { font-size:13pt; font-weight:bold; margin-top:4mm; }
+.cover .logo { width:90mm; height:90mm; object-fit:contain; margin:50mm auto 10mm; display:block; }
+.cover .author { font-size:14pt; font-weight:bold; margin-top:15mm; }
+.cover .nim { font-size:12pt; font-weight:bold; margin-top:10mm; }
+.cover .place { font-size:10.5pt; font-weight:bold; margin-top:22mm; line-height:1.65; }
+.toc { page-break-after:always; }
+.toc h1 { font-size:16pt; text-align:center; margin-bottom:8mm; }
+.toc .item { margin:2.5mm 0; }
+.toc .sub { margin-left:8mm; font-size:11pt; }
+.chapter { page-break-before:always; }
+.chapter-title { font-size:15pt; font-weight:bold; text-align:center; line-height:1.4;
+                 margin:0 0 8mm; text-transform:uppercase; }
+h2 { font-size:13pt; font-weight:bold; margin:6mm 0 3mm; page-break-after:avoid; }
+h3 { font-size:12pt; font-weight:bold; margin:5mm 0 2mm; page-break-after:avoid; }
+p { margin:0 0 3mm; text-align:justify; }
+ul, ol { margin:0 0 3mm 8mm; padding-left:4mm; }
+li { margin-bottom:2mm; }
+.note { margin:3mm 0; }
+.code { margin:3mm 0 4mm; page-break-inside:auto; }
+.code-label { font-family:"Times New Roman", serif; font-size:9pt; font-weight:bold;
+              margin-bottom:1mm; }
+.code pre { margin:0; font-family:"Courier New", Courier, monospace; font-size:9pt;
+            line-height:1.12; white-space:pre-wrap; overflow-wrap:anywhere; color:#000; }
+table { width:100%; border-collapse:collapse; margin:3mm 0 5mm; font-size:10.5pt;
+        page-break-inside:auto; }
+th, td { border:0.5pt solid #000; padding:1.5mm 2mm; vertical-align:top; text-align:left; }
+th { font-weight:bold; }
+tr { page-break-inside:avoid; }
+.figure { margin:4mm 0 5mm; page-break-inside:avoid; text-align:center; }
+.figure img { display:block; max-width:100%; max-height:195mm; width:auto; height:auto;
+              margin:0 auto; border:0.5pt solid #000; }
+.figure .caption { font-size:10pt; margin-top:1.5mm; text-align:center; line-height:1.3; }
+.figure.w75 { width:78%; margin-left:auto; margin-right:auto; }
+.figure.w60 { width:64%; margin-left:auto; margin-right:auto; }
+.two-figures { display:flex; gap:5mm; align-items:flex-start; page-break-inside:avoid; margin:4mm 0; }
+.two-figures .figure { flex:1; margin:0; }
+.two-figures .figure img { max-height:105mm; }
+.signature { margin-top:15mm; text-align:right; font-size:12pt; }
+.center { text-align:center; }
+.logbook { font-size:8.7pt; }
+.logbook th:nth-child(1) { width:6%; }
+.logbook th:nth-child(2) { width:13%; }
+.logbook th:nth-child(3) { width:9%; }
+.logbook th:nth-child(4) { width:38%; }
+.logbook th:nth-child(5) { width:34%; }
+.logbook td { height:auto; padding:1.4mm 1.6mm; vertical-align:top; }
+.pagebreak { page-break-before:always; }
+.route { font-size:8.4pt; }
+.route th, .route td { word-break:break-word; overflow-wrap:anywhere; padding:1mm 1.2mm; }
+</style>
+</head><body><div class="page">
+<div class="cover">
+  <div class="line1">LAPORAN UJIAN TENGAH/AKHIR SEMESTER</div>
+  <div class="line2">PRAKTIKUM PEMROGRAMAN BASIS DATA</div>
+  <img class="logo" src="uas_logo/logo_white.png" alt="Logo Universitas Airlangga">
+  <div class="author">Ib Gd Kanaka Phryananta Manuaba</div>
+  <div class="nim">NIM: 434251064</div>
+  <div class="place">PROGRAM STUDI D4 TEKNIK INFORMATIKA<br>FAKULTAS VOKASI<br>UNIVERSITAS AIRLANGGA<br>2026</div>
+</div>
+
+<div class="toc">
+  <h1>DAFTAR ISI</h1>
+  <div class="item"><b>BAB I</b> &nbsp; PENDAHULUAN</div><div class="item"><b>BAB II</b> &nbsp; DATA DEFINITION LANGUAGE (DDL)</div><div class="item"><b>BAB III</b> &nbsp; DATA MANIPULATION LANGUAGE (DML)</div><div class="item"><b>BAB IV</b> &nbsp; VIEW ENAM TABEL MASTER</div><div class="item"><b>BAB V</b> &nbsp; TRIGGER</div><div class="item"><b>BAB VI</b> &nbsp; STORED PROCEDURE</div><div class="item"><b>BAB VII</b> &nbsp; FUNCTION</div><div class="item"><b>BAB VIII</b> &nbsp; ALUR APLIKASI DAN TANGKAPAN LAYAR</div><div class="item"><b>BAB IX</b> &nbsp; PENGUJIAN, LINK GITHUB, DAN PENUTUP</div><div class="item"><b>LAMPIRAN A</b> &nbsp; DAFTAR ROUTE</div><div class="item"><b>LAMPIRAN B</b> &nbsp; DAFTAR OBJEK DATABASE</div><div class="item"><b>LAMPIRAN C</b> &nbsp; DAFTAR GAMBAR</div><div class="item"><b>LAMPIRAN</b> &nbsp; LOGBOOK PROYEK</div>
+  <p style="margin-top:15mm"><b>Keterangan:</b> seluruh kode DDL, DML, view, trigger, stored procedure, dan function diambil dari file <i>database/sql/db_penjualan_full.sql</i> yang menjadi sumber database aplikasi. Screenshot diambil dari aplikasi yang berjalan pada database <i>db_penjualan</i>.</p>
+</div>
+<div class="chapter"><h1 class="chapter-title">BAB I<br>PENDAHULUAN</h1>
+<h2>1.1 Latar Belakang</h2>
+<p>Sistem Penjualan Toko Kita adalah aplikasi penjualan yang dibangun menggunakan Laravel dan MariaDB. Aplikasi menangani master data, pengadaan, penerimaan barang, retur vendor, penjualan, kartu stok, riwayat harga, dan laporan. Logika perhitungan utama ditempatkan di database melalui view, function, stored procedure, dan trigger.</p>
+
+<h2>1.2 Tujuan</h2>
+<p>Laporan ini menjelaskan struktur database, data contoh, view master, trigger, stored procedure, function, serta alur aplikasi dari tampilan ke PHP, database, dan kembali ke tampilan.</p>
+
+<h2>1.3 Teknologi</h2>
+<table class=""><thead><tr><th>Komponen</th><th>Keterangan</th></tr></thead><tbody><tr><td>Framework</td><td>Laravel 13.42.0</td></tr><tr><td>Bahasa</td><td>PHP 8.3.30</td></tr><tr><td>Database</td><td>MariaDB 10.4.32, nama database <b>db_penjualan</b></td></tr><tr><td>Akses data</td><td>PDO melalui DB::select, DB::selectOne, DB::statement, DB::transaction</td></tr><tr><td>Autentikasi</td><td>Session kustom dengan tabel user dan role</td></tr><tr><td>Tampilan</td><td>Blade Template</td></tr><tr><td>Pengujian</td><td>PHPUnit, 20 test dan 180 assertion</td></tr></tbody></table>
+<h2>1.4 Peran Database dalam Aplikasi</h2>
+<p>PHP tidak menghitung stok, harga jual, diskon, PPN, atau total akhir secara bebas di controller. Nilai tersebut dihitung oleh function, stored procedure, dan trigger di MariaDB. PHP mengirim input, menjalankan transaksi, lalu membaca hasil melalui view.</p>
+<p>Alur umum satu permintaan:</p>
+<ol>
+<li>Pengguna mengirim form dari halaman Blade.</li>
+<li>Route memilih controller dan memeriksa middleware login/role.</li>
+<li>Controller memvalidasi input dan memanggil database.</li>
+<li>Database menjalankan stored procedure/trigger/function dan menulis tabel.</li>
+<li>Controller membaca view atau nilai balik procedure.</li>
+<li>Blade merender HTML yang tampil di browser.</li>
+</ol>
+
+<h2>1.5 Bukti Database</h2>
+<p>Seluruh query pada laporan ini dijalankan pada database <b>db_penjualan</b>. Query identitas database dan daftar tabel ditampilkan berikut.</p>
+<div class="figure w60"><img src="screenshots/query/q_database_1.png" alt="Gambar 1. Query SELECT DATABASE() menunjukkan database aktif db_penjualan."><div class="caption">Gambar 1. Query SELECT DATABASE() menunjukkan database aktif db_penjualan.</div></div><div class="figure w75"><img src="screenshots/query/q_database_2.png" alt="Gambar 2. Query SHOW TABLES pada database db_penjualan."><div class="caption">Gambar 2. Query SHOW TABLES pada database db_penjualan.</div></div>
+</div><div class="chapter"><h1 class="chapter-title">BAB II<br>DATA DEFINITION LANGUAGE (DDL)</h1>
+<p>DDL berikut adalah struktur tabel yang digunakan aplikasi saat ini. Kode diambil dari file sumber database dan disusun sesuai urutan pembuatan tabel.</p>
+<table class=""><thead><tr><th>No</th><th>Tabel</th><th>Fungsi</th></tr></thead><tbody><tr><td>1</td><td><b>role</b></td><td>Tabel role pada database db_penjualan.</td></tr><tr><td>2</td><td><b>user</b></td><td>Tabel user pada database db_penjualan.</td></tr><tr><td>3</td><td><b>satuan</b></td><td>Tabel satuan pada database db_penjualan.</td></tr><tr><td>4</td><td><b>vendor</b></td><td>Tabel vendor pada database db_penjualan.</td></tr><tr><td>5</td><td><b>barang</b></td><td>Tabel barang pada database db_penjualan.</td></tr><tr><td>6</td><td><b>margin_penjualan</b></td><td>Tabel margin_penjualan pada database db_penjualan.</td></tr><tr><td>7</td><td><b>pengadaan</b></td><td>Tabel pengadaan pada database db_penjualan.</td></tr><tr><td>8</td><td><b>detail_pengadaan</b></td><td>Tabel detail_pengadaan pada database db_penjualan.</td></tr><tr><td>9</td><td><b>penerimaan</b></td><td>Tabel penerimaan pada database db_penjualan.</td></tr><tr><td>10</td><td><b>detail_penerimaan</b></td><td>Tabel detail_penerimaan pada database db_penjualan.</td></tr><tr><td>11</td><td><b>retur</b></td><td>Tabel retur pada database db_penjualan.</td></tr><tr><td>12</td><td><b>detail_retur</b></td><td>Tabel detail_retur pada database db_penjualan.</td></tr><tr><td>13</td><td><b>penjualan</b></td><td>Tabel penjualan pada database db_penjualan.</td></tr><tr><td>14</td><td><b>detail_penjualan</b></td><td>Tabel detail_penjualan pada database db_penjualan.</td></tr><tr><td>15</td><td><b>kartu_stok</b></td><td>Tabel kartu_stok pada database db_penjualan.</td></tr><tr><td>16</td><td><b>log_harga_barang</b></td><td>Tabel log_harga_barang pada database db_penjualan.</td></tr></tbody></table>
+<h2>1. Tabel role</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:5-13 — CREATE TABLE role</div><pre>CREATE TABLE role (
+  idrole INT NOT NULL AUTO_INCREMENT,
+  nama_role VARCHAR(100) NOT NULL,
+  status TINYINT NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (idrole),
+  UNIQUE KEY uq_role_nama (nama_role),
+  CONSTRAINT chk_role_status CHECK (status IN (0, 1))
+);</pre></div><h2>2. Tabel user</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:15-29 — CREATE TABLE user</div><pre>CREATE TABLE user (
+  iduser INT NOT NULL AUTO_INCREMENT,
+  username VARCHAR(45) NOT NULL,
+  password VARCHAR(100) NOT NULL,
+  idrole INT NOT NULL,
+  status TINYINT NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (iduser),
+  UNIQUE KEY uq_user_username (username),
+  KEY idx_user_role (idrole),
+  CONSTRAINT fk_user_role FOREIGN KEY (idrole) REFERENCES role (idrole)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT chk_user_status CHECK (status IN (0, 1))
+);</pre></div><h2>3. Tabel satuan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:31-39 — CREATE TABLE satuan</div><pre>CREATE TABLE satuan (
+  idsatuan INT NOT NULL AUTO_INCREMENT,
+  nama_satuan VARCHAR(45) NOT NULL,
+  status TINYINT NOT NULL DEFAULT 1,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (idsatuan),
+  UNIQUE KEY uq_satuan_nama (nama_satuan),
+  CONSTRAINT chk_satuan_status CHECK (status IN (0, 1))
+) ;</pre></div><h2>4. Tabel vendor</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:41-52 — CREATE TABLE vendor</div><pre>CREATE TABLE vendor (
+  idvendor INT NOT NULL AUTO_INCREMENT,
+  nama_vendor VARCHAR(100) NOT NULL,
+  badan_hukum CHAR(1) NULL,
+  status CHAR(1) NOT NULL DEFAULT 'A',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (idvendor),
+  UNIQUE KEY uq_vendor_nama (nama_vendor),
+  CONSTRAINT chk_vendor_badan_hukum CHECK (badan_hukum IS NULL OR badan_hukum IN ('Y', 'N')),
+  CONSTRAINT chk_vendor_status CHECK (status IN ('A', 'N'))
+) ;</pre></div><h2>5. Tabel barang</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:54-70 — CREATE TABLE barang</div><pre>CREATE TABLE barang (
+  idbarang INT NOT NULL AUTO_INCREMENT,
+  jenis CHAR(1) NULL,
+  nama VARCHAR(45) NOT NULL,
+  idsatuan INT NOT NULL,
+  status TINYINT NOT NULL DEFAULT 1,
+  harga BIGINT NOT NULL DEFAULT 0 COMMENT 'harga pokok / harga beli terakhir',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (idbarang),
+  UNIQUE KEY uq_barang_nama (nama),
+  KEY idx_barang_satuan (idsatuan),
+  CONSTRAINT fk_barang_satuan FOREIGN KEY (idsatuan) REFERENCES satuan (idsatuan)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT chk_barang_status CHECK (status IN (0, 1)),
+  CONSTRAINT chk_barang_harga CHECK (harga &gt;= 0)
+) ;</pre></div><h2>6. Tabel margin_penjualan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:72-86 — CREATE TABLE margin_penjualan</div><pre>CREATE TABLE margin_penjualan (
+  idmargin_penjualan INT NOT NULL AUTO_INCREMENT,
+  persen DECIMAL(5,2) NOT NULL,
+  status TINYINT NOT NULL DEFAULT 1,
+  iduser INT NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (idmargin_penjualan),
+  UNIQUE KEY uq_margin_persen (persen),
+  KEY idx_margin_user (iduser),
+  CONSTRAINT fk_margin_user FOREIGN KEY (iduser) REFERENCES user (iduser)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT chk_margin_persen CHECK (persen &gt;= 0 AND persen &lt;= 100),
+  CONSTRAINT chk_margin_status CHECK (status IN (0, 1))
+) ;</pre></div><h2>7. Tabel pengadaan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:88-112 — CREATE TABLE pengadaan</div><pre>CREATE TABLE pengadaan (
+  idpengadaan BIGINT NOT NULL AUTO_INCREMENT,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  user_iduser INT NOT NULL,
+  vendor_idvendor INT NOT NULL,
+  status CHAR(1) NOT NULL DEFAULT 'P' COMMENT 'P=pending, S=selesai, B=batal',
+  ppn_persen DECIMAL(5,2) NOT NULL DEFAULT 11.00,
+  subtotal_nilai BIGINT NOT NULL DEFAULT 0,
+  ppn BIGINT NOT NULL DEFAULT 0,
+  total_nilai BIGINT NOT NULL DEFAULT 0,
+  catatan VARCHAR(255) NULL,
+  PRIMARY KEY (idpengadaan),
+  KEY idx_pengadaan_user (user_iduser),
+  KEY idx_pengadaan_vendor (vendor_idvendor),
+  KEY idx_pengadaan_status (status),
+  KEY idx_pengadaan_tanggal (created_at),
+  CONSTRAINT fk_pengadaan_user FOREIGN KEY (user_iduser) REFERENCES user (iduser)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT fk_pengadaan_vendor FOREIGN KEY (vendor_idvendor) REFERENCES vendor (idvendor)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT chk_pengadaan_status CHECK (status IN ('P', 'S', 'B')),
+  CONSTRAINT chk_pengadaan_ppn CHECK (ppn_persen &gt;= 0 AND ppn_persen &lt;= 100),
+  CONSTRAINT chk_pengadaan_nilai CHECK (subtotal_nilai &gt;= 0 AND ppn &gt;= 0 AND total_nilai &gt;= 0)
+) ;</pre></div><h2>8. Tabel detail_pengadaan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:114-129 — CREATE TABLE detail_pengadaan</div><pre>CREATE TABLE detail_pengadaan (
+  iddetail_pengadaan BIGINT NOT NULL AUTO_INCREMENT,
+  idpengadaan BIGINT NOT NULL,
+  idbarang INT NOT NULL,
+  harga_satuan BIGINT NOT NULL,
+  jumlah INT NOT NULL,
+  sub_total BIGINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (iddetail_pengadaan),
+  UNIQUE KEY uq_detail_pengadaan_barang (idpengadaan, idbarang),
+  KEY idx_detail_pengadaan_barang (idbarang),
+  CONSTRAINT fk_detail_pengadaan_pengadaan FOREIGN KEY (idpengadaan) REFERENCES pengadaan (idpengadaan)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT fk_detail_pengadaan_barang FOREIGN KEY (idbarang) REFERENCES barang (idbarang)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT chk_detail_pengadaan CHECK (harga_satuan &gt;= 0 AND jumlah &gt; 0 AND sub_total &gt;= 0)
+) ;</pre></div><h2>9. Tabel penerimaan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:131-150 — CREATE TABLE penerimaan</div><pre>CREATE TABLE penerimaan (
+  idpenerimaan BIGINT NOT NULL AUTO_INCREMENT,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  idpengadaan BIGINT NOT NULL,
+  iduser INT NOT NULL,
+  status CHAR(1) NOT NULL DEFAULT 'P' COMMENT 'P=proses, S=selesai, B=batal',
+  subtotal_nilai BIGINT NOT NULL DEFAULT 0,
+  catatan VARCHAR(255) NULL,
+  PRIMARY KEY (idpenerimaan),
+  KEY idx_penerimaan_pengadaan (idpengadaan),
+  KEY idx_penerimaan_user (iduser),
+  KEY idx_penerimaan_tanggal (created_at),
+  CONSTRAINT fk_penerimaan_pengadaan FOREIGN KEY (idpengadaan) REFERENCES pengadaan (idpengadaan)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT fk_penerimaan_user FOREIGN KEY (iduser) REFERENCES user (iduser)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT chk_penerimaan_status CHECK (status IN ('P', 'S', 'B')),
+  CONSTRAINT chk_penerimaan_nilai CHECK (subtotal_nilai &gt;= 0)
+) ;</pre></div><h2>10. Tabel detail_penerimaan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:152-167 — CREATE TABLE detail_penerimaan</div><pre>CREATE TABLE detail_penerimaan (
+  iddetail_penerimaan BIGINT NOT NULL AUTO_INCREMENT,
+  idpenerimaan BIGINT NOT NULL,
+  idbarang INT NOT NULL,
+  jumlah_terima INT NOT NULL,
+  harga_satuan_terima BIGINT NOT NULL,
+  sub_total_terima BIGINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (iddetail_penerimaan),
+  UNIQUE KEY uq_detail_penerimaan_barang (idpenerimaan, idbarang),
+  KEY idx_detail_penerimaan_barang (idbarang),
+  CONSTRAINT fk_detail_penerimaan_penerimaan FOREIGN KEY (idpenerimaan) REFERENCES penerimaan (idpenerimaan)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT fk_detail_penerimaan_barang FOREIGN KEY (idbarang) REFERENCES barang (idbarang)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT chk_detail_penerimaan CHECK (jumlah_terima &gt; 0 AND harga_satuan_terima &gt;= 0 AND sub_total_terima &gt;= 0)
+) ;</pre></div><h2>11. Tabel retur</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:169-188 — CREATE TABLE retur</div><pre>CREATE TABLE `retur` (
+  idretur BIGINT NOT NULL AUTO_INCREMENT,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  idpenerimaan BIGINT NOT NULL,
+  iduser INT NOT NULL,
+  status CHAR(1) NOT NULL DEFAULT 'P' COMMENT 'P=proses, S=selesai, B=batal',
+  total_nilai BIGINT NOT NULL DEFAULT 0,
+  catatan VARCHAR(255) NULL,
+  PRIMARY KEY (idretur),
+  KEY idx_retur_penerimaan (idpenerimaan),
+  KEY idx_retur_user (iduser),
+  KEY idx_retur_tanggal (created_at),
+  CONSTRAINT fk_retur_penerimaan FOREIGN KEY (idpenerimaan) REFERENCES penerimaan (idpenerimaan)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT fk_retur_user FOREIGN KEY (iduser) REFERENCES user (iduser)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT chk_retur_status CHECK (status IN ('P', 'S', 'B')),
+  CONSTRAINT chk_retur_nilai CHECK (total_nilai &gt;= 0)
+) ;</pre></div><h2>12. Tabel detail_retur</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:190-206 — CREATE TABLE detail_retur</div><pre>CREATE TABLE detail_retur (
+  iddetail_retur BIGINT NOT NULL AUTO_INCREMENT,
+  idretur BIGINT NOT NULL,
+  iddetail_penerimaan BIGINT NOT NULL,
+  jumlah INT NOT NULL,
+  harga_satuan BIGINT NOT NULL DEFAULT 0,
+  sub_total BIGINT NOT NULL DEFAULT 0,
+  alasan VARCHAR(200) NULL,
+  PRIMARY KEY (iddetail_retur),
+  UNIQUE KEY uq_detail_retur_baris (idretur, iddetail_penerimaan),
+  KEY idx_detail_retur_penerimaan (iddetail_penerimaan),
+  CONSTRAINT fk_detail_retur_retur FOREIGN KEY (idretur) REFERENCES `retur` (idretur)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT fk_detail_retur_detail_penerimaan FOREIGN KEY (iddetail_penerimaan) REFERENCES detail_penerimaan (iddetail_penerimaan)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT chk_detail_retur CHECK (jumlah &gt; 0 AND harga_satuan &gt;= 0 AND sub_total &gt;= 0)
+) ;</pre></div><h2>13. Tabel penjualan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:208-239 — CREATE TABLE penjualan</div><pre>CREATE TABLE penjualan (
+  idpenjualan BIGINT NOT NULL AUTO_INCREMENT,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  iduser INT NOT NULL,
+  idmargin_penjualan INT NOT NULL,
+  margin_persen DECIMAL(5,2) NOT NULL COMMENT 'snapshot margin saat transaksi',
+  status CHAR(1) NOT NULL DEFAULT 'P' COMMENT 'P=proses, S=selesai, B=batal',
+  ppn_persen DECIMAL(5,2) NOT NULL DEFAULT 11.00,
+  diskon_persen DECIMAL(5,2) NOT NULL DEFAULT 0.00,
+  subtotal_nilai BIGINT NOT NULL DEFAULT 0,
+  diskon_nilai BIGINT NOT NULL DEFAULT 0,
+  ppn BIGINT NOT NULL DEFAULT 0,
+  total_nilai BIGINT NOT NULL DEFAULT 0,
+  metode_bayar VARCHAR(20) NOT NULL DEFAULT 'Tunai',
+  jumlah_bayar BIGINT NOT NULL DEFAULT 0,
+  kembalian BIGINT NOT NULL DEFAULT 0,
+  catatan VARCHAR(255) NULL,
+  PRIMARY KEY (idpenjualan),
+  KEY idx_penjualan_user (iduser),
+  KEY idx_penjualan_margin (idmargin_penjualan),
+  KEY idx_penjualan_status (status),
+  KEY idx_penjualan_tanggal (created_at),
+  CONSTRAINT fk_penjualan_user FOREIGN KEY (iduser) REFERENCES user (iduser)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT fk_penjualan_margin FOREIGN KEY (idmargin_penjualan) REFERENCES margin_penjualan (idmargin_penjualan)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT chk_penjualan_status CHECK (status IN ('P', 'S', 'B')),
+  CONSTRAINT chk_penjualan_persen CHECK (margin_persen &gt;= 0 AND margin_persen &lt;= 100 AND ppn_persen &gt;= 0 AND ppn_persen &lt;= 100 AND diskon_persen &gt;= 0 AND diskon_persen &lt;= 100),
+  CONSTRAINT chk_penjualan_nilai CHECK (subtotal_nilai &gt;= 0 AND diskon_nilai &gt;= 0 AND ppn &gt;= 0 AND total_nilai &gt;= 0 AND jumlah_bayar &gt;= 0 AND kembalian &gt;= 0),
+  CONSTRAINT chk_penjualan_metode CHECK (metode_bayar IN ('Tunai', 'Transfer', 'Kartu'))
+) ;</pre></div><h2>14. Tabel detail_penjualan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:241-257 — CREATE TABLE detail_penjualan</div><pre>CREATE TABLE detail_penjualan (
+  iddetail_penjualan BIGINT NOT NULL AUTO_INCREMENT,
+  penjualan_idpenjualan BIGINT NOT NULL,
+  idbarang INT NOT NULL,
+  jumlah INT NOT NULL,
+  harga_pokok BIGINT NOT NULL COMMENT 'snapshot harga pokok saat jual',
+  harga_satuan BIGINT NOT NULL COMMENT 'harga jual setelah margin',
+  subtotal BIGINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (iddetail_penjualan),
+  UNIQUE KEY uq_detail_penjualan_barang (penjualan_idpenjualan, idbarang),
+  KEY idx_detail_penjualan_barang (idbarang),
+  CONSTRAINT fk_detail_penjualan_penjualan FOREIGN KEY (penjualan_idpenjualan) REFERENCES penjualan (idpenjualan)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT fk_detail_penjualan_barang FOREIGN KEY (idbarang) REFERENCES barang (idbarang)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT chk_detail_penjualan CHECK (jumlah &gt; 0 AND harga_pokok &gt;= 0 AND harga_satuan &gt;= 0 AND subtotal &gt;= 0)
+) ;</pre></div><h2>15. Tabel kartu_stok</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:259-277 — CREATE TABLE kartu_stok</div><pre>CREATE TABLE kartu_stok (
+  idkartu_stok BIGINT NOT NULL AUTO_INCREMENT,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  idbarang INT NOT NULL,
+  jenis_transaksi CHAR(1) NOT NULL COMMENT 'M=masuk, J=jual, R=retur, K=koreksi',
+  masuk INT NOT NULL DEFAULT 0,
+  keluar INT NOT NULL DEFAULT 0,
+  stock BIGINT NOT NULL DEFAULT 0,
+  idtransaksi BIGINT NOT NULL,
+  keterangan VARCHAR(200) NULL,
+  PRIMARY KEY (idkartu_stok),
+  UNIQUE KEY uq_kartu_stok_sumber (jenis_transaksi, idtransaksi, idbarang),
+  KEY idx_kartu_stok_barang (idbarang, idkartu_stok),
+  KEY idx_kartu_stok_tanggal (created_at),
+  CONSTRAINT fk_kartu_stok_barang FOREIGN KEY (idbarang) REFERENCES barang (idbarang)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT chk_kartu_stok_jenis CHECK (jenis_transaksi IN ('M', 'J', 'R', 'K')),
+  CONSTRAINT chk_kartu_stok_jumlah CHECK (masuk &gt;= 0 AND keluar &gt;= 0 AND stock &gt;= 0 AND (masuk &gt; 0 OR keluar &gt; 0))
+) ;</pre></div><h2>16. Tabel log_harga_barang</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:279-293 — CREATE TABLE log_harga_barang</div><pre>CREATE TABLE log_harga_barang (
+  idlog BIGINT NOT NULL AUTO_INCREMENT,
+  idbarang INT NOT NULL,
+  harga_lama BIGINT NOT NULL,
+  harga_baru BIGINT NOT NULL,
+  waktu DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  oleh VARCHAR(100) NOT NULL,
+  sumber VARCHAR(20) NOT NULL DEFAULT 'manual',
+  PRIMARY KEY (idlog),
+  KEY idx_log_harga_barang (idbarang, waktu),
+  CONSTRAINT fk_log_harga_barang FOREIGN KEY (idbarang) REFERENCES barang (idbarang)
+    ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT chk_log_harga CHECK (harga_lama &gt;= 0 AND harga_baru &gt;= 0),
+  CONSTRAINT chk_log_sumber CHECK (sumber IN ('manual', 'penerimaan'))
+) ;</pre></div>
+</div><div class="chapter"><h1 class="chapter-title">BAB III<br>DATA MANIPULATION LANGUAGE (DML)</h1>
+<p>DML berikut adalah data yang benar-benar tersimpan pada database <b>db_penjualan</b> saat laporan dibuat. Data diambil dengan perintah INSERT dari dump database, sehingga cocok dengan tabel, aplikasi, dan screenshot. Password pada tabel user disimpan sebagai hash, bukan teks biasa.</p>
+<p>Jumlah perintah INSERT: <b>149</b> untuk <b>16</b> tabel.</p>
+<h2>1. Data tabel role</h2><div class="code"><div class="code-label">INSERT aktual database db_penjualan — tabel role</div><pre>INSERT INTO `role` (`idrole`, `nama_role`, `status`, `created_at`) VALUES (1,'Super Admin',1,'2026-11-24 15:01:03');
+INSERT INTO `role` (`idrole`, `nama_role`, `status`, `created_at`) VALUES (2,'Kasir',1,'2026-11-24 15:01:03');
+INSERT INTO `role` (`idrole`, `nama_role`, `status`, `created_at`) VALUES (3,'Admin Gudang',1,'2026-11-24 15:01:03');
+INSERT INTO `role` (`idrole`, `nama_role`, `status`, `created_at`) VALUES (4,'Manager',1,'2026-11-24 15:01:03');
+INSERT INTO `role` (`idrole`, `nama_role`, `status`, `created_at`) VALUES (5,'OB',0,'2026-11-24 15:01:03');</pre></div><h2>2. Data tabel user</h2><div class="code"><div class="code-label">INSERT aktual database db_penjualan — tabel user</div><pre>INSERT INTO `user` (`iduser`, `username`, `password`, `idrole`, `status`, `created_at`, `updated_at`) VALUES (1,'Kanaka','$2y$10$7VfwEQrAmznBD9cegN70ieETHVHTuzfiJh3lMGd8KahD5ntRcgc7i',1,1,'2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `user` (`iduser`, `username`, `password`, `idrole`, `status`, `created_at`, `updated_at`) VALUES (2,'K','$2y$10$94eBqMguWnkZFGEwcJswjulFP1/Dk7iQcU/WcIw6UquUwZgbWRBVa',2,1,'2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `user` (`iduser`, `username`, `password`, `idrole`, `status`, `created_at`, `updated_at`) VALUES (3,'A','$2y$10$bfOSTxMaVrS5WOogVxuDc.CtB6KnoIuPbg4.OGwpmhiHXvViCSmXO',5,1,'2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `user` (`iduser`, `username`, `password`, `idrole`, `status`, `created_at`, `updated_at`) VALUES (4,'N','$2y$10$rIuN.vek0c3pg0glwYA9Oe/Tna8.qdd5eopu6Cz1dcZ54wzmbyG5e',4,1,'2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `user` (`iduser`, `username`, `password`, `idrole`, `status`, `created_at`, `updated_at`) VALUES (5,'NAKA','$2y$10$VraeJiTrxMpCXJ/rg7ykquGR.eE9HC5jlQI.XC6sMJiDxMHyXGsBK',3,1,'2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `user` (`iduser`, `username`, `password`, `idrole`, `status`, `created_at`, `updated_at`) VALUES (6,'admin','$2y$10$ccQPYpuoc9s.gh6yI//nWeWwnj3bCZiuZoyrC.3Da3iNfFmNGpsDG',1,1,'2026-12-06 09:19:26','2026-12-06 09:19:26');
+INSERT INTO `user` (`iduser`, `username`, `password`, `idrole`, `status`, `created_at`, `updated_at`) VALUES (7,'kasir','$2y$10$DIveHsVX0LfCixawNp4SAeZvyNFAK/99a6uxFDwkHHC42LJtDJFeS',2,1,'2026-12-06 09:19:26','2026-12-06 09:19:26');
+INSERT INTO `user` (`iduser`, `username`, `password`, `idrole`, `status`, `created_at`, `updated_at`) VALUES (8,'gudang','$2y$10$p5qgKmM45vzgBMtZc7a5l.koTjlha12H8Hopxwm.EhH3RRCBjx492',3,1,'2026-12-17 13:07:16','2026-12-17 13:33:55');
+INSERT INTO `user` (`iduser`, `username`, `password`, `idrole`, `status`, `created_at`, `updated_at`) VALUES (9,'manager','$2y$10$YYfKuypzUT5lXLn5ytaBxueJPlQ/HPepB1nlX4pXoKyXsOU3GOpCK',4,1,'2026-12-17 13:07:16','2026-12-17 13:33:55');</pre></div><h2>3. Data tabel satuan</h2><div class="code"><div class="code-label">INSERT aktual database db_penjualan — tabel satuan</div><pre>INSERT INTO `satuan` (`idsatuan`, `nama_satuan`, `status`, `created_at`) VALUES (1,'Item',1,'2026-11-24 15:01:03');
+INSERT INTO `satuan` (`idsatuan`, `nama_satuan`, `status`, `created_at`) VALUES (2,'Kg',1,'2026-11-24 15:01:03');
+INSERT INTO `satuan` (`idsatuan`, `nama_satuan`, `status`, `created_at`) VALUES (3,'m',1,'2026-11-24 15:01:03');
+INSERT INTO `satuan` (`idsatuan`, `nama_satuan`, `status`, `created_at`) VALUES (4,'L',1,'2026-11-24 15:01:03');
+INSERT INTO `satuan` (`idsatuan`, `nama_satuan`, `status`, `created_at`) VALUES (5,'Lebar',1,'2026-11-24 15:01:03');</pre></div><h2>4. Data tabel vendor</h2><div class="code"><div class="code-label">INSERT aktual database db_penjualan — tabel vendor</div><pre>INSERT INTO `vendor` (`idvendor`, `nama_vendor`, `badan_hukum`, `status`, `created_at`, `updated_at`) VALUES (1,'PT. Makan Sehat','Y','A','2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `vendor` (`idvendor`, `nama_vendor`, `badan_hukum`, `status`, `created_at`, `updated_at`) VALUES (2,'PT Menunggumu','N','A','2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `vendor` (`idvendor`, `nama_vendor`, `badan_hukum`, `status`, `created_at`, `updated_at`) VALUES (3,'PT Semangat Pagi',NULL,'A','2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `vendor` (`idvendor`, `nama_vendor`, `badan_hukum`, `status`, `created_at`, `updated_at`) VALUES (4,'PT BESOK SENIN','N','A','2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `vendor` (`idvendor`, `nama_vendor`, `badan_hukum`, `status`, `created_at`, `updated_at`) VALUES (5,'PTPT','Y','A','2026-11-24 15:01:03','2026-11-24 15:01:03');</pre></div><h2>5. Data tabel barang</h2><div class="code"><div class="code-label">INSERT aktual database db_penjualan — tabel barang</div><pre>INSERT INTO `barang` (`idbarang`, `jenis`, `nama`, `idsatuan`, `status`, `harga`, `created_at`, `updated_at`) VALUES (1,'M','OREO',1,1,10000,'2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `barang` (`idbarang`, `jenis`, `nama`, `idsatuan`, `status`, `harga`, `created_at`, `updated_at`) VALUES (2,'A','Aqua',4,1,2500,'2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `barang` (`idbarang`, `jenis`, `nama`, `idsatuan`, `status`, `harga`, `created_at`, `updated_at`) VALUES (3,'P','Penggaris',3,1,5000,'2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `barang` (`idbarang`, `jenis`, `nama`, `idsatuan`, `status`, `harga`, `created_at`, `updated_at`) VALUES (4,'B','Beras',2,1,45000,'2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `barang` (`idbarang`, `jenis`, `nama`, `idsatuan`, `status`, `harga`, `created_at`, `updated_at`) VALUES (5,'K','Kabel',3,1,5000,'2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `barang` (`idbarang`, `jenis`, `nama`, `idsatuan`, `status`, `harga`, `created_at`, `updated_at`) VALUES (6,'N','Pepsodent',1,1,9000,'2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `barang` (`idbarang`, `jenis`, `nama`, `idsatuan`, `status`, `harga`, `created_at`, `updated_at`) VALUES (7,'N','Ciptaden',1,1,7500,'2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `barang` (`idbarang`, `jenis`, `nama`, `idsatuan`, `status`, `harga`, `created_at`, `updated_at`) VALUES (8,'J','Jaket',1,1,11000,'2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `barang` (`idbarang`, `jenis`, `nama`, `idsatuan`, `status`, `harga`, `created_at`, `updated_at`) VALUES (9,'S','Sepatu',1,1,250000,'2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `barang` (`idbarang`, `jenis`, `nama`, `idsatuan`, `status`, `harga`, `created_at`, `updated_at`) VALUES (10,'S','Kicau',1,1,100000000,'2026-11-24 15:01:03','2026-11-24 15:01:03');</pre></div><h2>6. Data tabel margin_penjualan</h2><div class="code"><div class="code-label">INSERT aktual database db_penjualan — tabel margin_penjualan</div><pre>INSERT INTO `margin_penjualan` (`idmargin_penjualan`, `persen`, `status`, `iduser`, `created_at`, `updated_at`) VALUES (1,10.00,1,1,'2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `margin_penjualan` (`idmargin_penjualan`, `persen`, `status`, `iduser`, `created_at`, `updated_at`) VALUES (2,15.00,1,1,'2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `margin_penjualan` (`idmargin_penjualan`, `persen`, `status`, `iduser`, `created_at`, `updated_at`) VALUES (3,20.00,1,1,'2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `margin_penjualan` (`idmargin_penjualan`, `persen`, `status`, `iduser`, `created_at`, `updated_at`) VALUES (4,25.00,1,1,'2026-11-24 15:01:03','2026-11-24 15:01:03');
+INSERT INTO `margin_penjualan` (`idmargin_penjualan`, `persen`, `status`, `iduser`, `created_at`, `updated_at`) VALUES (5,30.00,1,1,'2026-11-24 15:01:03','2026-11-24 15:01:03');</pre></div><h2>7. Data tabel pengadaan</h2><div class="code"><div class="code-label">INSERT aktual database db_penjualan — tabel pengadaan</div><pre>INSERT INTO `pengadaan` (`idpengadaan`, `created_at`, `updated_at`, `user_iduser`, `vendor_idvendor`, `status`, `ppn_persen`, `subtotal_nilai`, `ppn`, `total_nilai`, `catatan`) VALUES (1,'2026-11-24 15:01:03','2026-11-24 15:01:03',1,1,'S',11.00,1250000,137500,1387500,'PO contoh 1 - diterima penuh');
+INSERT INTO `pengadaan` (`idpengadaan`, `created_at`, `updated_at`, `user_iduser`, `vendor_idvendor`, `status`, `ppn_persen`, `subtotal_nilai`, `ppn`, `total_nilai`, `catatan`) VALUES (2,'2026-11-24 15:01:03','2026-11-26 14:32:44',1,2,'S',11.00,3325000,365750,3690750,'PO contoh 2 - diterima sebagian');
+INSERT INTO `pengadaan` (`idpengadaan`, `created_at`, `updated_at`, `user_iduser`, `vendor_idvendor`, `status`, `ppn_persen`, `subtotal_nilai`, `ppn`, `total_nilai`, `catatan`) VALUES (3,'2026-11-24 15:01:03','2026-11-24 15:08:38',1,3,'B',11.00,4130000,454300,4584300,'PO contoh 3 - masih pending');
+INSERT INTO `pengadaan` (`idpengadaan`, `created_at`, `updated_at`, `user_iduser`, `vendor_idvendor`, `status`, `ppn_persen`, `subtotal_nilai`, `ppn`, `total_nilai`, `catatan`) VALUES (4,'2026-11-24 15:09:20','2026-11-24 15:09:47',1,4,'S',11.00,25000,2750,27750,NULL);
+INSERT INTO `pengadaan` (`idpengadaan`, `created_at`, `updated_at`, `user_iduser`, `vendor_idvendor`, `status`, `ppn_persen`, `subtotal_nilai`, `ppn`, `total_nilai`, `catatan`) VALUES (5,'2026-11-24 15:10:21','2026-11-24 15:10:21',1,1,'P',11.00,375000,41250,416250,NULL);
+INSERT INTO `pengadaan` (`idpengadaan`, `created_at`, `updated_at`, `user_iduser`, `vendor_idvendor`, `status`, `ppn_persen`, `subtotal_nilai`, `ppn`, `total_nilai`, `catatan`) VALUES (6,'2026-11-24 15:15:07','2026-11-24 15:15:12',1,3,'S',11.00,10000000000,1100000000,11100000000,NULL);
+INSERT INTO `pengadaan` (`idpengadaan`, `created_at`, `updated_at`, `user_iduser`, `vendor_idvendor`, `status`, `ppn_persen`, `subtotal_nilai`, `ppn`, `total_nilai`, `catatan`) VALUES (7,'2026-11-24 15:16:55','2026-11-24 15:18:02',1,1,'S',11.00,425000,46750,471750,NULL);
+INSERT INTO `pengadaan` (`idpengadaan`, `created_at`, `updated_at`, `user_iduser`, `vendor_idvendor`, `status`, `ppn_persen`, `subtotal_nilai`, `ppn`, `total_nilai`, `catatan`) VALUES (8,'2026-11-26 12:16:04','2026-11-26 12:16:09',1,4,'S',11.00,262500,28875,291375,NULL);
+INSERT INTO `pengadaan` (`idpengadaan`, `created_at`, `updated_at`, `user_iduser`, `vendor_idvendor`, `status`, `ppn_persen`, `subtotal_nilai`, `ppn`, `total_nilai`, `catatan`) VALUES (9,'2026-12-18 04:05:19','2026-12-18 04:05:19',6,4,'P',11.00,2500,275,2775,NULL);
+INSERT INTO `pengadaan` (`idpengadaan`, `created_at`, `updated_at`, `user_iduser`, `vendor_idvendor`, `status`, `ppn_persen`, `subtotal_nilai`, `ppn`, `total_nilai`, `catatan`) VALUES (10,'2026-12-18 04:12:15','2026-12-18 04:13:41',6,4,'S',0.00,11000,0,11000,NULL);
+INSERT INTO `pengadaan` (`idpengadaan`, `created_at`, `updated_at`, `user_iduser`, `vendor_idvendor`, `status`, `ppn_persen`, `subtotal_nilai`, `ppn`, `total_nilai`, `catatan`) VALUES (12,'2026-12-18 06:25:40','2026-12-18 06:25:46',6,4,'S',11.00,440000,48400,488400,NULL);</pre></div><h2>8. Data tabel detail_pengadaan</h2><div class="code"><div class="code-label">INSERT aktual database db_penjualan — tabel detail_pengadaan</div><pre>INSERT INTO `detail_pengadaan` (`iddetail_pengadaan`, `idpengadaan`, `idbarang`, `harga_satuan`, `jumlah`, `sub_total`) VALUES (1,1,1,10000,100,1000000);
+INSERT INTO `detail_pengadaan` (`iddetail_pengadaan`, `idpengadaan`, `idbarang`, `harga_satuan`, `jumlah`, `sub_total`) VALUES (2,1,2,2500,100,250000);
+INSERT INTO `detail_pengadaan` (`iddetail_pengadaan`, `idpengadaan`, `idbarang`, `harga_satuan`, `jumlah`, `sub_total`) VALUES (3,2,4,45000,50,2250000);
+INSERT INTO `detail_pengadaan` (`iddetail_pengadaan`, `idpengadaan`, `idbarang`, `harga_satuan`, `jumlah`, `sub_total`) VALUES (4,2,3,5000,50,250000);
+INSERT INTO `detail_pengadaan` (`iddetail_pengadaan`, `idpengadaan`, `idbarang`, `harga_satuan`, `jumlah`, `sub_total`) VALUES (5,2,6,9000,50,450000);
+INSERT INTO `detail_pengadaan` (`iddetail_pengadaan`, `idpengadaan`, `idbarang`, `harga_satuan`, `jumlah`, `sub_total`) VALUES (6,2,7,7500,50,375000);
+INSERT INTO `detail_pengadaan` (`iddetail_pengadaan`, `idpengadaan`, `idbarang`, `harga_satuan`, `jumlah`, `sub_total`) VALUES (7,3,5,3500,100,350000);
+INSERT INTO `detail_pengadaan` (`iddetail_pengadaan`, `idpengadaan`, `idbarang`, `harga_satuan`, `jumlah`, `sub_total`) VALUES (8,3,8,89000,20,1780000);
+INSERT INTO `detail_pengadaan` (`iddetail_pengadaan`, `idpengadaan`, `idbarang`, `harga_satuan`, `jumlah`, `sub_total`) VALUES (9,3,9,200000,10,2000000);
+INSERT INTO `detail_pengadaan` (`iddetail_pengadaan`, `idpengadaan`, `idbarang`, `harga_satuan`, `jumlah`, `sub_total`) VALUES (10,4,2,2500,10,25000);
+INSERT INTO `detail_pengadaan` (`iddetail_pengadaan`, `idpengadaan`, `idbarang`, `harga_satuan`, `jumlah`, `sub_total`) VALUES (11,5,7,7500,50,375000);
+INSERT INTO `detail_pengadaan` (`iddetail_pengadaan`, `idpengadaan`, `idbarang`, `harga_satuan`, `jumlah`, `sub_total`) VALUES (12,6,10,100000000,100,10000000000);
+INSERT INTO `detail_pengadaan` (`iddetail_pengadaan`, `idpengadaan`, `idbarang`, `harga_satuan`, `jumlah`, `sub_total`) VALUES (13,7,5,5000,85,425000);
+INSERT INTO `detail_pengadaan` (`iddetail_pengadaan`, `idpengadaan`, `idbarang`, `harga_satuan`, `jumlah`, `sub_total`) VALUES (14,8,4,45000,5,225000);
+INSERT INTO `detail_pengadaan` (`iddetail_pengadaan`, `idpengadaan`, `idbarang`, `harga_satuan`, `jumlah`, `sub_total`) VALUES (15,8,7,7500,5,37500);
+INSERT INTO `detail_pengadaan` (`iddetail_pengadaan`, `idpengadaan`, `idbarang`, `harga_satuan`, `jumlah`, `sub_total`) VALUES (16,9,2,2500,1,2500);
+INSERT INTO `detail_pengadaan` (`iddetail_pengadaan`, `idpengadaan`, `idbarang`, `harga_satuan`, `jumlah`, `sub_total`) VALUES (17,10,8,11000,1,11000);
+INSERT INTO `detail_pengadaan` (`iddetail_pengadaan`, `idpengadaan`, `idbarang`, `harga_satuan`, `jumlah`, `sub_total`) VALUES (18,12,8,11000,40,440000);</pre></div><h2>9. Data tabel penerimaan</h2><div class="code"><div class="code-label">INSERT aktual database db_penjualan — tabel penerimaan</div><pre>INSERT INTO `penerimaan` (`idpenerimaan`, `created_at`, `updated_at`, `idpengadaan`, `iduser`, `status`, `subtotal_nilai`, `catatan`) VALUES (1,'2026-11-24 15:01:03','2026-11-24 15:01:03',1,1,'S',1250000,'Terima seluruh sisa pengadaan');
+INSERT INTO `penerimaan` (`idpenerimaan`, `created_at`, `updated_at`, `idpengadaan`, `iduser`, `status`, `subtotal_nilai`, `catatan`) VALUES (2,'2026-11-24 15:01:03','2026-11-24 15:01:03',2,1,'S',2425000,'Penerimaan sebagian PO 2');
+INSERT INTO `penerimaan` (`idpenerimaan`, `created_at`, `updated_at`, `idpengadaan`, `iduser`, `status`, `subtotal_nilai`, `catatan`) VALUES (3,'2026-11-24 15:09:47','2026-11-24 15:09:47',4,1,'S',25000,NULL);
+INSERT INTO `penerimaan` (`idpenerimaan`, `created_at`, `updated_at`, `idpengadaan`, `iduser`, `status`, `subtotal_nilai`, `catatan`) VALUES (4,'2026-11-24 15:15:12','2026-11-24 15:15:12',6,1,'S',10000000000,NULL);
+INSERT INTO `penerimaan` (`idpenerimaan`, `created_at`, `updated_at`, `idpengadaan`, `iduser`, `status`, `subtotal_nilai`, `catatan`) VALUES (5,'2026-11-24 15:17:03','2026-11-24 15:17:03',7,1,'S',325000,NULL);
+INSERT INTO `penerimaan` (`idpenerimaan`, `created_at`, `updated_at`, `idpengadaan`, `iduser`, `status`, `subtotal_nilai`, `catatan`) VALUES (6,'2026-11-24 15:18:02','2026-11-24 15:18:02',7,1,'S',100000,NULL);
+INSERT INTO `penerimaan` (`idpenerimaan`, `created_at`, `updated_at`, `idpengadaan`, `iduser`, `status`, `subtotal_nilai`, `catatan`) VALUES (7,'2026-11-26 12:16:09','2026-11-26 12:16:09',8,1,'S',262500,NULL);
+INSERT INTO `penerimaan` (`idpenerimaan`, `created_at`, `updated_at`, `idpengadaan`, `iduser`, `status`, `subtotal_nilai`, `catatan`) VALUES (8,'2026-11-26 14:32:44','2026-11-26 14:32:44',2,1,'S',900000,'kelupaan lagi 20 maaf ya');
+INSERT INTO `penerimaan` (`idpenerimaan`, `created_at`, `updated_at`, `idpengadaan`, `iduser`, `status`, `subtotal_nilai`, `catatan`) VALUES (9,'2026-12-18 04:13:41','2026-12-18 04:13:41',10,6,'S',11000,NULL);
+INSERT INTO `penerimaan` (`idpenerimaan`, `created_at`, `updated_at`, `idpengadaan`, `iduser`, `status`, `subtotal_nilai`, `catatan`) VALUES (10,'2026-12-18 06:25:46','2026-12-18 06:25:46',12,6,'S',440000,NULL);</pre></div><h2>10. Data tabel detail_penerimaan</h2><div class="code"><div class="code-label">INSERT aktual database db_penjualan — tabel detail_penerimaan</div><pre>INSERT INTO `detail_penerimaan` (`iddetail_penerimaan`, `idpenerimaan`, `idbarang`, `jumlah_terima`, `harga_satuan_terima`, `sub_total_terima`) VALUES (1,1,1,100,10000,1000000);
+INSERT INTO `detail_penerimaan` (`iddetail_penerimaan`, `idpenerimaan`, `idbarang`, `jumlah_terima`, `harga_satuan_terima`, `sub_total_terima`) VALUES (2,1,2,100,2500,250000);
+INSERT INTO `detail_penerimaan` (`iddetail_penerimaan`, `idpenerimaan`, `idbarang`, `jumlah_terima`, `harga_satuan_terima`, `sub_total_terima`) VALUES (4,2,4,30,45000,1350000);
+INSERT INTO `detail_penerimaan` (`iddetail_penerimaan`, `idpenerimaan`, `idbarang`, `jumlah_terima`, `harga_satuan_terima`, `sub_total_terima`) VALUES (5,2,3,50,5000,250000);
+INSERT INTO `detail_penerimaan` (`iddetail_penerimaan`, `idpenerimaan`, `idbarang`, `jumlah_terima`, `harga_satuan_terima`, `sub_total_terima`) VALUES (6,2,6,50,9000,450000);
+INSERT INTO `detail_penerimaan` (`iddetail_penerimaan`, `idpenerimaan`, `idbarang`, `jumlah_terima`, `harga_satuan_terima`, `sub_total_terima`) VALUES (7,2,7,50,7500,375000);
+INSERT INTO `detail_penerimaan` (`iddetail_penerimaan`, `idpenerimaan`, `idbarang`, `jumlah_terima`, `harga_satuan_terima`, `sub_total_terima`) VALUES (8,3,2,10,2500,25000);
+INSERT INTO `detail_penerimaan` (`iddetail_penerimaan`, `idpenerimaan`, `idbarang`, `jumlah_terima`, `harga_satuan_terima`, `sub_total_terima`) VALUES (9,4,10,100,100000000,10000000000);
+INSERT INTO `detail_penerimaan` (`iddetail_penerimaan`, `idpenerimaan`, `idbarang`, `jumlah_terima`, `harga_satuan_terima`, `sub_total_terima`) VALUES (10,5,5,65,5000,325000);
+INSERT INTO `detail_penerimaan` (`iddetail_penerimaan`, `idpenerimaan`, `idbarang`, `jumlah_terima`, `harga_satuan_terima`, `sub_total_terima`) VALUES (11,6,5,20,5000,100000);
+INSERT INTO `detail_penerimaan` (`iddetail_penerimaan`, `idpenerimaan`, `idbarang`, `jumlah_terima`, `harga_satuan_terima`, `sub_total_terima`) VALUES (12,7,4,5,45000,225000);
+INSERT INTO `detail_penerimaan` (`iddetail_penerimaan`, `idpenerimaan`, `idbarang`, `jumlah_terima`, `harga_satuan_terima`, `sub_total_terima`) VALUES (13,7,7,5,7500,37500);
+INSERT INTO `detail_penerimaan` (`iddetail_penerimaan`, `idpenerimaan`, `idbarang`, `jumlah_terima`, `harga_satuan_terima`, `sub_total_terima`) VALUES (14,8,4,20,45000,900000);
+INSERT INTO `detail_penerimaan` (`iddetail_penerimaan`, `idpenerimaan`, `idbarang`, `jumlah_terima`, `harga_satuan_terima`, `sub_total_terima`) VALUES (15,9,8,1,11000,11000);
+INSERT INTO `detail_penerimaan` (`iddetail_penerimaan`, `idpenerimaan`, `idbarang`, `jumlah_terima`, `harga_satuan_terima`, `sub_total_terima`) VALUES (16,10,8,40,11000,440000);</pre></div><h2>11. Data tabel retur</h2><div class="code"><div class="code-label">INSERT aktual database db_penjualan — tabel retur</div><pre>INSERT INTO `retur` (`idretur`, `created_at`, `updated_at`, `idpenerimaan`, `iduser`, `status`, `total_nilai`, `catatan`) VALUES (1,'2026-11-24 15:01:03','2026-11-24 15:01:03',1,1,'S',55000,'Retur contoh dari penerimaan 1');
+INSERT INTO `retur` (`idretur`, `created_at`, `updated_at`, `idpenerimaan`, `iduser`, `status`, `total_nilai`, `catatan`) VALUES (2,'2026-11-24 15:11:09','2026-11-24 15:11:09',3,1,'S',25000,NULL);
+INSERT INTO `retur` (`idretur`, `created_at`, `updated_at`, `idpenerimaan`, `iduser`, `status`, `total_nilai`, `catatan`) VALUES (3,'2026-11-24 15:17:44','2026-11-24 15:17:44',5,1,'S',200000,NULL);</pre></div><h2>12. Data tabel detail_retur</h2><div class="code"><div class="code-label">INSERT aktual database db_penjualan — tabel detail_retur</div><pre>INSERT INTO `detail_retur` (`iddetail_retur`, `idretur`, `iddetail_penerimaan`, `jumlah`, `harga_satuan`, `sub_total`, `alasan`) VALUES (1,1,1,5,10000,50000,'Barang rusak');
+INSERT INTO `detail_retur` (`iddetail_retur`, `idretur`, `iddetail_penerimaan`, `jumlah`, `harga_satuan`, `sub_total`, `alasan`) VALUES (2,1,2,2,2500,5000,'Kemasan rusak');
+INSERT INTO `detail_retur` (`iddetail_retur`, `idretur`, `iddetail_penerimaan`, `jumlah`, `harga_satuan`, `sub_total`, `alasan`) VALUES (3,2,8,10,2500,25000,'Bocor semua');
+INSERT INTO `detail_retur` (`iddetail_retur`, `idretur`, `iddetail_penerimaan`, `jumlah`, `harga_satuan`, `sub_total`, `alasan`) VALUES (4,3,10,40,5000,200000,'kelebihan');</pre></div><h2>13. Data tabel penjualan</h2><div class="code"><div class="code-label">INSERT aktual database db_penjualan — tabel penjualan</div><pre>INSERT INTO `penjualan` (`idpenjualan`, `created_at`, `updated_at`, `iduser`, `idmargin_penjualan`, `margin_persen`, `status`, `ppn_persen`, `diskon_persen`, `subtotal_nilai`, `diskon_nilai`, `ppn`, `total_nilai`, `metode_bayar`, `jumlah_bayar`, `kembalian`, `catatan`) VALUES (1,'2026-11-24 15:01:03','2026-11-24 15:01:03',2,3,20.00,'S',11.00,0.00,135000,0,14850,149850,'Tunai',150000,150,'Penjualan contoh 1');
+INSERT INTO `penjualan` (`idpenjualan`, `created_at`, `updated_at`, `iduser`, `idmargin_penjualan`, `margin_persen`, `status`, `ppn_persen`, `diskon_persen`, `subtotal_nilai`, `diskon_nilai`, `ppn`, `total_nilai`, `metode_bayar`, `jumlah_bayar`, `kembalian`, `catatan`) VALUES (2,'2026-11-24 15:01:03','2026-11-24 15:01:03',2,1,10.00,'S',11.00,5.00,277200,13860,28967,292307,'Transfer',300000,7693,'Penjualan contoh 2');
+INSERT INTO `penjualan` (`idpenjualan`, `created_at`, `updated_at`, `iduser`, `idmargin_penjualan`, `margin_persen`, `status`, `ppn_persen`, `diskon_persen`, `subtotal_nilai`, `diskon_nilai`, `ppn`, `total_nilai`, `metode_bayar`, `jumlah_bayar`, `kembalian`, `catatan`) VALUES (3,'2026-11-24 15:01:03','2026-11-24 15:01:03',2,2,15.00,'S',11.00,0.00,28750,0,3163,31913,'Tunai',32000,87,'Penjualan contoh 3');
+INSERT INTO `penjualan` (`idpenjualan`, `created_at`, `updated_at`, `iduser`, `idmargin_penjualan`, `margin_persen`, `status`, `ppn_persen`, `diskon_persen`, `subtotal_nilai`, `diskon_nilai`, `ppn`, `total_nilai`, `metode_bayar`, `jumlah_bayar`, `kembalian`, `catatan`) VALUES (4,'2026-11-24 15:12:39','2026-11-24 15:12:39',2,1,10.00,'S',11.00,0.00,1127500,0,124025,1251525,'Tunai',2000000,748475,NULL);
+INSERT INTO `penjualan` (`idpenjualan`, `created_at`, `updated_at`, `iduser`, `idmargin_penjualan`, `margin_persen`, `status`, `ppn_persen`, `diskon_persen`, `subtotal_nilai`, `diskon_nilai`, `ppn`, `total_nilai`, `metode_bayar`, `jumlah_bayar`, `kembalian`, `catatan`) VALUES (5,'2026-12-06 09:38:38','2026-12-06 09:38:38',7,1,10.00,'S',11.00,0.00,2750,0,303,3053,'Tunai',4000,947,NULL);
+INSERT INTO `penjualan` (`idpenjualan`, `created_at`, `updated_at`, `iduser`, `idmargin_penjualan`, `margin_persen`, `status`, `ppn_persen`, `diskon_persen`, `subtotal_nilai`, `diskon_nilai`, `ppn`, `total_nilai`, `metode_bayar`, `jumlah_bayar`, `kembalian`, `catatan`) VALUES (6,'2026-12-18 06:26:25','2026-12-18 06:26:25',7,1,10.00,'S',11.00,0.00,496100,0,54571,550671,'Tunai',600000,49329,NULL);</pre></div><h2>14. Data tabel detail_penjualan</h2><div class="code"><div class="code-label">INSERT aktual database db_penjualan — tabel detail_penjualan</div><pre>INSERT INTO `detail_penjualan` (`iddetail_penjualan`, `penjualan_idpenjualan`, `idbarang`, `jumlah`, `harga_pokok`, `harga_satuan`, `subtotal`) VALUES (1,1,1,10,10000,12000,120000);
+INSERT INTO `detail_penjualan` (`iddetail_penjualan`, `penjualan_idpenjualan`, `idbarang`, `jumlah`, `harga_pokok`, `harga_satuan`, `subtotal`) VALUES (2,1,2,5,2500,3000,15000);
+INSERT INTO `detail_penjualan` (`iddetail_penjualan`, `penjualan_idpenjualan`, `idbarang`, `jumlah`, `harga_pokok`, `harga_satuan`, `subtotal`) VALUES (3,2,4,5,45000,49500,247500);
+INSERT INTO `detail_penjualan` (`iddetail_penjualan`, `penjualan_idpenjualan`, `idbarang`, `jumlah`, `harga_pokok`, `harga_satuan`, `subtotal`) VALUES (4,2,6,3,9000,9900,29700);
+INSERT INTO `detail_penjualan` (`iddetail_penjualan`, `penjualan_idpenjualan`, `idbarang`, `jumlah`, `harga_pokok`, `harga_satuan`, `subtotal`) VALUES (5,3,2,10,2500,2875,28750);
+INSERT INTO `detail_penjualan` (`iddetail_penjualan`, `penjualan_idpenjualan`, `idbarang`, `jumlah`, `harga_pokok`, `harga_satuan`, `subtotal`) VALUES (6,4,2,50,2500,2750,137500);
+INSERT INTO `detail_penjualan` (`iddetail_penjualan`, `penjualan_idpenjualan`, `idbarang`, `jumlah`, `harga_pokok`, `harga_satuan`, `subtotal`) VALUES (7,4,4,20,45000,49500,990000);
+INSERT INTO `detail_penjualan` (`iddetail_penjualan`, `penjualan_idpenjualan`, `idbarang`, `jumlah`, `harga_pokok`, `harga_satuan`, `subtotal`) VALUES (8,5,2,1,2500,2750,2750);
+INSERT INTO `detail_penjualan` (`iddetail_penjualan`, `penjualan_idpenjualan`, `idbarang`, `jumlah`, `harga_pokok`, `harga_satuan`, `subtotal`) VALUES (9,6,8,41,11000,12100,496100);</pre></div><h2>15. Data tabel kartu_stok</h2><div class="code"><div class="code-label">INSERT aktual database db_penjualan — tabel kartu_stok</div><pre>INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (1,'2026-11-24 15:01:03',1,'M',100,0,100,1,'Penerimaan #1');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (2,'2026-11-24 15:01:03',2,'M',100,0,100,1,'Penerimaan #1');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (3,'2026-11-24 15:01:03',1,'R',0,5,95,1,'Retur vendor #1');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (4,'2026-11-24 15:01:03',2,'R',0,2,98,1,'Retur vendor #1');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (5,'2026-11-24 15:01:03',4,'M',30,0,30,2,'Penerimaan #2');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (6,'2026-11-24 15:01:03',3,'M',50,0,50,2,'Penerimaan #2');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (7,'2026-11-24 15:01:03',6,'M',50,0,50,2,'Penerimaan #2');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (8,'2026-11-24 15:01:03',7,'M',50,0,50,2,'Penerimaan #2');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (9,'2026-11-24 15:01:03',1,'J',0,10,85,1,'Penjualan #1');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (10,'2026-11-24 15:01:03',2,'J',0,5,93,1,'Penjualan #1');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (11,'2026-11-24 15:01:03',4,'J',0,5,25,2,'Penjualan #2');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (12,'2026-11-24 15:01:03',6,'J',0,3,47,2,'Penjualan #2');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (13,'2026-11-24 15:01:03',2,'J',0,10,83,3,'Penjualan #3');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (14,'2026-11-24 15:09:47',2,'M',10,0,93,3,'Penerimaan #3');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (15,'2026-11-24 15:11:09',2,'R',0,10,83,2,'Retur vendor #2');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (16,'2026-11-24 15:12:39',2,'J',0,50,33,4,'Penjualan #4');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (17,'2026-11-24 15:12:39',4,'J',0,20,5,4,'Penjualan #4');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (18,'2026-11-24 15:15:12',10,'M',100,0,100,4,'Penerimaan #4');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (19,'2026-11-24 15:17:03',5,'M',65,0,65,5,'Penerimaan #5');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (20,'2026-11-24 15:17:44',5,'R',0,40,25,3,'Retur vendor #3');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (21,'2026-11-24 15:18:02',5,'M',20,0,45,6,'Penerimaan #6');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (22,'2026-11-26 12:16:09',4,'M',5,0,10,7,'Penerimaan #7');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (23,'2026-11-26 12:16:09',7,'M',5,0,55,7,'Penerimaan #7');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (24,'2026-11-26 14:32:44',4,'M',20,0,30,8,'Penerimaan #8');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (25,'2026-12-06 09:38:38',2,'J',0,1,32,5,'Penjualan #5');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (26,'2026-12-18 04:13:41',8,'M',1,0,1,9,'Penerimaan #9');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (27,'2026-12-18 06:25:46',8,'M',40,0,41,10,'Penerimaan #10');
+INSERT INTO `kartu_stok` (`idkartu_stok`, `created_at`, `idbarang`, `jenis_transaksi`, `masuk`, `keluar`, `stock`, `idtransaksi`, `keterangan`) VALUES (28,'2026-12-18 06:26:25',8,'J',0,41,0,6,'Penjualan #6');</pre></div><h2>16. Data tabel log_harga_barang</h2><div class="code"><div class="code-label">INSERT aktual database db_penjualan — tabel log_harga_barang</div><pre>INSERT INTO `log_harga_barang` (`idlog`, `idbarang`, `harga_lama`, `harga_baru`, `waktu`, `oleh`, `sumber`) VALUES (1,1,5000,10000,'2026-11-24 22:01:03','Kanaka','penerimaan');
+INSERT INTO `log_harga_barang` (`idlog`, `idbarang`, `harga_lama`, `harga_baru`, `waktu`, `oleh`, `sumber`) VALUES (2,2,3000,2500,'2026-11-24 22:01:03','Kanaka','penerimaan');
+INSERT INTO `log_harga_barang` (`idlog`, `idbarang`, `harga_lama`, `harga_baru`, `waktu`, `oleh`, `sumber`) VALUES (3,4,50000,45000,'2026-11-24 22:01:03','Kanaka','penerimaan');
+INSERT INTO `log_harga_barang` (`idlog`, `idbarang`, `harga_lama`, `harga_baru`, `waktu`, `oleh`, `sumber`) VALUES (4,3,7000,5000,'2026-11-24 22:01:03','Kanaka','penerimaan');
+INSERT INTO `log_harga_barang` (`idlog`, `idbarang`, `harga_lama`, `harga_baru`, `waktu`, `oleh`, `sumber`) VALUES (5,6,11000,9000,'2026-11-24 22:01:03','Kanaka','penerimaan');
+INSERT INTO `log_harga_barang` (`idlog`, `idbarang`, `harga_lama`, `harga_baru`, `waktu`, `oleh`, `sumber`) VALUES (6,7,9000,7500,'2026-11-24 22:01:03','Kanaka','penerimaan');</pre></div>
+</div><div class="chapter"><h1 class="chapter-title">BAB IV<br>VIEW ENAM TABEL MASTER DAN VIEW PENDUKUNG</h1>
+<p>View master menyatukan tabel dengan relasi dan label status agar halaman master tidak perlu menulis query join berulang. View yang diminta pada laporan ini berjumlah enam; ditambah satu view stok barang sebagai pendukung halaman stok.</p>
+<table class=""><thead><tr><th>No</th><th>View</th><th>Dipakai untuk</th></tr></thead><tbody><tr><td>1</td><td><b>v_role</b></td><td>Daftar role</td></tr><tr><td>2</td><td><b>v_user</b></td><td>Daftar user + nama role</td></tr><tr><td>3</td><td><b>v_satuan</b></td><td>Daftar satuan</td></tr><tr><td>4</td><td><b>v_vendor</b></td><td>Daftar vendor</td></tr><tr><td>5</td><td><b>v_barang</b></td><td>Daftar barang + satuan</td></tr><tr><td>6</td><td><b>v_margin_penjualan</b></td><td>Daftar margin + user pembuat</td></tr></tbody></table><h2>1. View v_role</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:448-451 — VIEW v_role</div><pre>CREATE OR REPLACE VIEW v_role (id_role, nama_role, status, status_label) AS
+SELECT idrole, nama_role, status,
+       CASE WHEN status = 1 THEN 'Aktif' ELSE 'Nonaktif' END
+FROM role;</pre></div><h2>2. View v_user</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:453-457 — VIEW v_user</div><pre>CREATE OR REPLACE VIEW v_user (id_user, username, role, status, status_label) AS
+SELECT u.iduser, u.username, r.nama_role, u.status,
+       CASE WHEN u.status = 1 THEN 'Aktif' ELSE 'Nonaktif' END
+FROM user u
+JOIN role r ON r.idrole = u.idrole;</pre></div><h2>3. View v_satuan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:459-462 — VIEW v_satuan</div><pre>CREATE OR REPLACE VIEW v_satuan (id_satuan, nama_satuan, status, status_label) AS
+SELECT idsatuan, nama_satuan, status,
+       CASE WHEN status = 1 THEN 'Aktif' ELSE 'Nonaktif' END
+FROM satuan;</pre></div><h2>4. View v_vendor</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:464-469 — VIEW v_vendor</div><pre>CREATE OR REPLACE VIEW v_vendor (id_vendor, nama_vendor, badan_hukum, status, status_label) AS
+SELECT idvendor, nama_vendor,
+       CASE badan_hukum WHEN 'Y' THEN 'Ya' WHEN 'N' THEN 'Bukan' ELSE '-' END,
+       status,
+       CASE status WHEN 'A' THEN 'Aktif' WHEN 'N' THEN 'Nonaktif' ELSE status END
+FROM vendor;</pre></div><h2>5. View v_barang</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:471-475 — VIEW v_barang</div><pre>CREATE OR REPLACE VIEW v_barang (id_barang, nama_barang, jenis, satuan, harga, status, status_label) AS
+SELECT b.idbarang, b.nama, b.jenis, s.nama_satuan, b.harga, b.status,
+       CASE WHEN b.status = 1 THEN 'Aktif' ELSE 'Nonaktif' END
+FROM barang b
+JOIN satuan s ON s.idsatuan = b.idsatuan;</pre></div><h2>6. View v_margin_penjualan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:482-486 — VIEW v_margin_penjualan</div><pre>CREATE OR REPLACE VIEW v_margin_penjualan (id_margin, persen, status, dibuat_oleh, dibuat_pada, diubah_pada, status_label) AS
+SELECT m.idmargin_penjualan, m.persen, m.status, u.username, m.created_at, m.updated_at,
+       CASE WHEN m.status = 1 THEN 'Aktif' ELSE 'Nonaktif' END
+FROM margin_penjualan m
+JOIN user u ON u.iduser = m.iduser;</pre></div>
+<h2>7. View Pendukung: v_stok_barang</h2>
+<p>View ini dipakai halaman stok dan kasir. Stok dihitung dari kartu stok melalui function.</p>
+<div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:488-497 — VIEW v_stok_barang</div><pre>CREATE OR REPLACE VIEW v_stok_barang (id_barang, nama_barang, satuan, harga, stok, total_terjual, total_diterima, total_retur, status, status_label) AS
+SELECT b.idbarang, b.nama, s.nama_satuan, b.harga,
+       fn_stok_barang(b.idbarang),
+       fn_total_terjual(b.idbarang),
+       fn_total_diterima(b.idbarang),
+       fn_total_retur(b.idbarang),
+       b.status,
+       CASE WHEN b.status = 1 THEN 'Aktif' ELSE 'Nonaktif' END
+FROM barang b
+JOIN satuan s ON s.idsatuan = b.idsatuan;</pre></div>
+<h2>8. Bukti Query View Master</h2>
+<div class="figure w75"><img src="screenshots/detail/query/q_master_role.png" alt="Gambar 3. Query tabel role dan hasilnya."><div class="caption">Gambar 3. Query tabel role dan hasilnya.</div></div><div class="figure w75"><img src="screenshots/detail/query/q_master_user.png" alt="Gambar 4. Query tabel user tanpa menampilkan password."><div class="caption">Gambar 4. Query tabel user tanpa menampilkan password.</div></div><div class="figure w75"><img src="screenshots/detail/query/q_master_barang.png" alt="Gambar 5. Query tabel barang."><div class="caption">Gambar 5. Query tabel barang.</div></div><div class="figure w75"><img src="screenshots/detail/query/q_master_vendor.png" alt="Gambar 6. Query tabel vendor."><div class="caption">Gambar 6. Query tabel vendor.</div></div><div class="figure w75"><img src="screenshots/detail/query/q_master_satuan.png" alt="Gambar 7. Query tabel satuan."><div class="caption">Gambar 7. Query tabel satuan.</div></div><div class="figure w75"><img src="screenshots/detail/query/q_master_margin.png" alt="Gambar 8. Query tabel margin_penjualan."><div class="caption">Gambar 8. Query tabel margin_penjualan.</div></div><div class="figure w75"><img src="screenshots/detail/query/q_view_penerimaan.png" alt="Gambar 9. Query view v_penerimaan pada db_penjualan."><div class="caption">Gambar 9. Query view v_penerimaan pada db_penjualan.</div></div><div class="figure w75"><img src="screenshots/detail/query/q_view_retur.png" alt="Gambar 10. Query view v_retur pada db_penjualan."><div class="caption">Gambar 10. Query view v_retur pada db_penjualan.</div></div><div class="figure w75"><img src="screenshots/detail/query/q_view_penjualan.png" alt="Gambar 11. Query view v_penjualan pada db_penjualan."><div class="caption">Gambar 11. Query view v_penjualan pada db_penjualan.</div></div>
+</div><div class="chapter"><h1 class="chapter-title">BAB V<br>TRIGGER</h1>
+<p>Trigger adalah kode database yang berjalan otomatis saat INSERT, UPDATE, atau DELETE pada tabel. Nama trigger memakai akhiran BI (before insert), AI (after insert), BU (before update), BD (before delete), AU (after update), dan AD (after delete). Jumlah trigger yang sudah dibuat: <b>30</b>.</p>
+<table class=""><thead><tr><th>No</th><th>Trigger</th><th>Tabel / event</th></tr></thead><tbody><tr><td>1</td><td><b>trg_margin_bi_validasi</b></td><td>margin_penjualan / BEFORE INSERT</td></tr><tr><td>2</td><td><b>trg_margin_bu_validasi</b></td><td>margin_penjualan / BEFORE UPDATE</td></tr><tr><td>3</td><td><b>trg_barang_bi_validasi</b></td><td>barang / BEFORE INSERT</td></tr><tr><td>4</td><td><b>trg_barang_bu_validasi</b></td><td>barang / BEFORE UPDATE</td></tr><tr><td>5</td><td><b>trg_barang_au_log_harga</b></td><td>barang / AFTER UPDATE</td></tr><tr><td>6</td><td><b>trg_detail_pengadaan_bi</b></td><td>detail_pengadaan / BEFORE INSERT</td></tr><tr><td>7</td><td><b>trg_detail_pengadaan_bu</b></td><td>detail_pengadaan / BEFORE UPDATE</td></tr><tr><td>8</td><td><b>trg_detail_pengadaan_bd</b></td><td>detail_pengadaan / BEFORE DELETE</td></tr><tr><td>9</td><td><b>trg_detail_pengadaan_ai</b></td><td>detail_pengadaan / AFTER INSERT</td></tr><tr><td>10</td><td><b>trg_detail_pengadaan_au</b></td><td>detail_pengadaan / AFTER UPDATE</td></tr><tr><td>11</td><td><b>trg_detail_pengadaan_ad</b></td><td>detail_pengadaan / AFTER DELETE</td></tr><tr><td>12</td><td><b>trg_detail_penerimaan_bi</b></td><td>detail_penerimaan / BEFORE INSERT</td></tr><tr><td>13</td><td><b>trg_detail_penerimaan_bu</b></td><td>detail_penerimaan / BEFORE UPDATE</td></tr><tr><td>14</td><td><b>trg_detail_penerimaan_bd</b></td><td>detail_penerimaan / BEFORE DELETE</td></tr><tr><td>15</td><td><b>trg_detail_penerimaan_ai</b></td><td>detail_penerimaan / AFTER INSERT</td></tr><tr><td>16</td><td><b>trg_detail_penjualan_bi</b></td><td>detail_penjualan / BEFORE INSERT</td></tr><tr><td>17</td><td><b>trg_detail_penjualan_bu</b></td><td>detail_penjualan / BEFORE UPDATE</td></tr><tr><td>18</td><td><b>trg_detail_penjualan_bd</b></td><td>detail_penjualan / BEFORE DELETE</td></tr><tr><td>19</td><td><b>trg_detail_penjualan_ai</b></td><td>detail_penjualan / AFTER INSERT</td></tr><tr><td>20</td><td><b>trg_detail_retur_bi</b></td><td>detail_retur / BEFORE INSERT</td></tr><tr><td>21</td><td><b>trg_detail_retur_bu</b></td><td>detail_retur / BEFORE UPDATE</td></tr><tr><td>22</td><td><b>trg_detail_retur_bd</b></td><td>detail_retur / BEFORE DELETE</td></tr><tr><td>23</td><td><b>trg_detail_retur_ai</b></td><td>detail_retur / AFTER INSERT</td></tr><tr><td>24</td><td><b>trg_kartu_stok_bi_validasi</b></td><td>kartu_stok / BEFORE INSERT</td></tr><tr><td>25</td><td><b>trg_kartu_stok_bu</b></td><td>kartu_stok / BEFORE UPDATE</td></tr><tr><td>26</td><td><b>trg_kartu_stok_bd</b></td><td>kartu_stok / BEFORE DELETE</td></tr><tr><td>27</td><td><b>trg_pengadaan_bd</b></td><td>pengadaan / BEFORE DELETE</td></tr><tr><td>28</td><td><b>trg_penerimaan_bd</b></td><td>penerimaan / BEFORE DELETE</td></tr><tr><td>29</td><td><b>trg_retur_bd</b></td><td>retur / BEFORE DELETE</td></tr><tr><td>30</td><td><b>trg_penjualan_bd</b></td><td>penjualan / BEFORE DELETE</td></tr></tbody></table><h2>1. trg_margin_bi_validasi</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1327-1336 — trg_margin_bi_validasi</div><pre>CREATE TRIGGER trg_margin_bi_validasi BEFORE INSERT ON margin_penjualan
+FOR EACH ROW
+BEGIN
+  IF NEW.persen &lt;= 0 OR NEW.persen &gt; 100 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Persen margin harus antara 0 sampai 100';
+  END IF;
+  IF NEW.status NOT IN (0, 1) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Status margin harus 0 atau 1';
+  END IF;
+END$$</pre></div><h2>2. trg_margin_bu_validasi</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1341-1350 — trg_margin_bu_validasi</div><pre>CREATE TRIGGER trg_margin_bu_validasi BEFORE UPDATE ON margin_penjualan
+FOR EACH ROW
+BEGIN
+  IF NEW.persen &lt;= 0 OR NEW.persen &gt; 100 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Persen margin harus antara 0 sampai 100';
+  END IF;
+  IF NEW.status NOT IN (0, 1) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Status margin harus 0 atau 1';
+  END IF;
+END$$</pre></div><h2>3. trg_barang_bi_validasi</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1355-1364 — trg_barang_bi_validasi</div><pre>CREATE TRIGGER trg_barang_bi_validasi BEFORE INSERT ON barang
+FOR EACH ROW
+BEGIN
+  IF NEW.harga &lt;= 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Harga barang tidak boleh negatif atau sama dengan 0';
+  END IF;
+  IF NEW.status NOT IN (0, 1) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Status barang harus 0 atau 1';
+  END IF;
+END$$</pre></div><h2>4. trg_barang_bu_validasi</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1369-1378 — trg_barang_bu_validasi</div><pre>CREATE TRIGGER trg_barang_bu_validasi BEFORE UPDATE ON barang
+FOR EACH ROW
+BEGIN
+  IF NEW.harga &lt;= 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Harga barang tidak boleh negatif atau sama dengan 0';
+  END IF;
+  IF NEW.status NOT IN (0, 1) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Status barang harus 0 atau 1';
+  END IF;
+END$$</pre></div><h2>5. trg_barang_au_log_harga</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1383-1391 — trg_barang_au_log_harga</div><pre>CREATE TRIGGER trg_barang_au_log_harga AFTER UPDATE ON barang
+FOR EACH ROW
+BEGIN
+  IF OLD.harga &lt;&gt; NEW.harga THEN
+    INSERT INTO log_harga_barang (idbarang, harga_lama, harga_baru, waktu, oleh, sumber)
+    VALUES (OLD.idbarang, OLD.harga, NEW.harga, NOW(),
+            COALESCE(@app_user, USER()), COALESCE(@sumber_harga, 'manual'));
+  END IF;
+END$$</pre></div><h2>6. trg_detail_pengadaan_bi</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1396-1414 — trg_detail_pengadaan_bi</div><pre>CREATE TRIGGER trg_detail_pengadaan_bi BEFORE INSERT ON detail_pengadaan
+FOR EACH ROW
+BEGIN
+  DECLARE v_status CHAR(1);
+  IF NEW.jumlah &lt;= 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Jumlah pengadaan harus lebih dari 0';
+  END IF;
+  IF NEW.harga_satuan &lt; 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Harga pengadaan tidak boleh negatif';
+  END IF;
+  SELECT status INTO v_status FROM pengadaan WHERE idpengadaan = NEW.idpengadaan;
+  IF v_status IS NULL OR v_status &lt;&gt; 'P' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Pengadaan tidak dalam status pending';
+  END IF;
+  IF EXISTS (SELECT 1 FROM penerimaan WHERE idpengadaan = NEW.idpengadaan AND status &lt;&gt; 'B') THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Pengadaan sudah memiliki penerimaan; detail tidak boleh diubah';
+  END IF;
+  SET NEW.sub_total = NEW.harga_satuan * NEW.jumlah;
+END$$</pre></div><h2>7. trg_detail_pengadaan_bu</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1419-1440 — trg_detail_pengadaan_bu</div><pre>CREATE TRIGGER trg_detail_pengadaan_bu BEFORE UPDATE ON detail_pengadaan
+FOR EACH ROW
+BEGIN
+  DECLARE v_status CHAR(1);
+  IF NEW.jumlah &lt;= 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Jumlah pengadaan harus lebih dari 0';
+  END IF;
+  IF NEW.harga_satuan &lt; 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Harga pengadaan tidak boleh negatif';
+  END IF;
+  IF OLD.idpengadaan &lt;&gt; NEW.idpengadaan OR OLD.idbarang &lt;&gt; NEW.idbarang THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Pengadaan dan barang pada detail tidak boleh dipindah';
+  END IF;
+  SELECT status INTO v_status FROM pengadaan WHERE idpengadaan = NEW.idpengadaan;
+  IF v_status IS NULL OR v_status &lt;&gt; 'P' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Pengadaan tidak dalam status pending';
+  END IF;
+  IF EXISTS (SELECT 1 FROM penerimaan WHERE idpengadaan = NEW.idpengadaan AND status &lt;&gt; 'B') THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Pengadaan sudah memiliki penerimaan; detail tidak boleh diubah';
+  END IF;
+  SET NEW.sub_total = NEW.harga_satuan * NEW.jumlah;
+END$$</pre></div><h2>8. trg_detail_pengadaan_bd</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1445-1451 — trg_detail_pengadaan_bd</div><pre>CREATE TRIGGER trg_detail_pengadaan_bd BEFORE DELETE ON detail_pengadaan
+FOR EACH ROW
+BEGIN
+  IF EXISTS (SELECT 1 FROM penerimaan WHERE idpengadaan = OLD.idpengadaan AND status &lt;&gt; 'B') THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Pengadaan sudah memiliki penerimaan; detail tidak boleh dihapus';
+  END IF;
+END$$</pre></div><h2>9. trg_detail_pengadaan_ai</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1456-1460 — trg_detail_pengadaan_ai</div><pre>CREATE TRIGGER trg_detail_pengadaan_ai AFTER INSERT ON detail_pengadaan
+FOR EACH ROW
+BEGIN
+  CALL sp_recalc_pengadaan(NEW.idpengadaan);
+END$$</pre></div><h2>10. trg_detail_pengadaan_au</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1465-1469 — trg_detail_pengadaan_au</div><pre>CREATE TRIGGER trg_detail_pengadaan_au AFTER UPDATE ON detail_pengadaan
+FOR EACH ROW
+BEGIN
+  CALL sp_recalc_pengadaan(NEW.idpengadaan);
+END$$</pre></div><h2>11. trg_detail_pengadaan_ad</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1474-1478 — trg_detail_pengadaan_ad</div><pre>CREATE TRIGGER trg_detail_pengadaan_ad AFTER DELETE ON detail_pengadaan
+FOR EACH ROW
+BEGIN
+  CALL sp_recalc_pengadaan(OLD.idpengadaan);
+END$$</pre></div><h2>12. trg_detail_penerimaan_bi</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1483-1525 — trg_detail_penerimaan_bi</div><pre>CREATE TRIGGER trg_detail_penerimaan_bi BEFORE INSERT ON detail_penerimaan
+FOR EACH ROW
+BEGIN
+  DECLARE v_idpengadaan BIGINT;
+  DECLARE v_status CHAR(1);
+  DECLARE v_ordered BIGINT DEFAULT 0;
+  DECLARE v_received BIGINT DEFAULT 0;
+
+  IF NEW.jumlah_terima &lt;= 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Jumlah terima harus lebih dari 0';
+  END IF;
+  IF NEW.harga_satuan_terima &lt; 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Harga terima tidak boleh negatif';
+  END IF;
+
+  SELECT idpengadaan, status INTO v_idpengadaan, v_status
+    FROM penerimaan WHERE idpenerimaan = NEW.idpenerimaan;
+  IF v_idpengadaan IS NULL THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Penerimaan tidak ditemukan';
+  END IF;
+  IF v_status &lt;&gt; 'P' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Penerimaan tidak dalam status proses';
+  END IF;
+
+  SELECT COALESCE(SUM(jumlah), 0) INTO v_ordered
+    FROM detail_pengadaan
+   WHERE idpengadaan = v_idpengadaan AND idbarang = NEW.idbarang;
+  IF v_ordered = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Barang tidak ada pada pengadaan';
+  END IF;
+
+  SELECT COALESCE(SUM(dpr.jumlah_terima), 0) INTO v_received
+    FROM detail_penerimaan dpr
+    JOIN penerimaan pr ON pr.idpenerimaan = dpr.idpenerimaan
+   WHERE pr.idpengadaan = v_idpengadaan
+     AND pr.status &lt;&gt; 'B'
+     AND dpr.idbarang = NEW.idbarang;
+  IF v_received + NEW.jumlah_terima &gt; v_ordered THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Jumlah terima melebihi jumlah pengadaan';
+  END IF;
+
+  SET NEW.sub_total_terima = NEW.harga_satuan_terima * NEW.jumlah_terima;
+END$$</pre></div><h2>13. trg_detail_penerimaan_bu</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1530-1534 — trg_detail_penerimaan_bu</div><pre>CREATE TRIGGER trg_detail_penerimaan_bu BEFORE UPDATE ON detail_penerimaan
+FOR EACH ROW
+BEGIN
+  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Detail penerimaan tidak boleh diubah; gunakan `retur` untuk koreksi';
+END$$</pre></div><h2>14. trg_detail_penerimaan_bd</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1539-1543 — trg_detail_penerimaan_bd</div><pre>CREATE TRIGGER trg_detail_penerimaan_bd BEFORE DELETE ON detail_penerimaan
+FOR EACH ROW
+BEGIN
+  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Detail penerimaan tidak boleh dihapus; gunakan `retur` untuk koreksi';
+END$$</pre></div><h2>15. trg_detail_penerimaan_ai</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1548-1564 — trg_detail_penerimaan_ai</div><pre>CREATE TRIGGER trg_detail_penerimaan_ai AFTER INSERT ON detail_penerimaan
+FOR EACH ROW
+BEGIN
+  DECLARE v_harga_lama BIGINT;
+
+  INSERT INTO kartu_stok (idbarang, jenis_transaksi, masuk, keluar, idtransaksi, keterangan)
+  VALUES (NEW.idbarang, 'M', NEW.jumlah_terima, 0, NEW.idpenerimaan, CONCAT('Penerimaan #', NEW.idpenerimaan));
+
+  SELECT harga INTO v_harga_lama FROM barang WHERE idbarang = NEW.idbarang;
+  IF v_harga_lama &lt;&gt; NEW.harga_satuan_terima THEN
+    SET @sumber_harga = 'penerimaan';
+    UPDATE barang SET harga = NEW.harga_satuan_terima WHERE idbarang = NEW.idbarang;
+    SET @sumber_harga = NULL;
+  END IF;
+
+  CALL sp_recalc_penerimaan(NEW.idpenerimaan);
+END$$</pre></div><h2>16. trg_detail_penjualan_bi</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1569-1599 — trg_detail_penjualan_bi</div><pre>CREATE TRIGGER trg_detail_penjualan_bi BEFORE INSERT ON detail_penjualan
+FOR EACH ROW
+BEGIN
+  DECLARE v_status CHAR(1);
+  DECLARE v_stok BIGINT DEFAULT 0;
+
+  IF NEW.jumlah &lt;= 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Jumlah jual harus lebih dari 0';
+  END IF;
+  IF NEW.harga_pokok &lt; 0 OR NEW.harga_satuan &lt; 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Harga tidak boleh negatif';
+  END IF;
+  IF NEW.harga_satuan &lt; NEW.harga_pokok THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Harga jual tidak boleh di bawah harga pokok';
+  END IF;
+
+  SELECT status INTO v_status FROM penjualan WHERE idpenjualan = NEW.penjualan_idpenjualan;
+  IF v_status IS NULL THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Penjualan tidak ditemukan';
+  END IF;
+  IF v_status &lt;&gt; 'P' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Penjualan tidak dalam status proses';
+  END IF;
+
+  SELECT fn_stok_barang(NEW.idbarang) INTO v_stok;
+  IF v_stok &lt; NEW.jumlah THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Stok barang tidak mencukupi';
+  END IF;
+
+  SET NEW.subtotal = NEW.harga_satuan * NEW.jumlah;
+END$$</pre></div><h2>17. trg_detail_penjualan_bu</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1604-1608 — trg_detail_penjualan_bu</div><pre>CREATE TRIGGER trg_detail_penjualan_bu BEFORE UPDATE ON detail_penjualan
+FOR EACH ROW
+BEGIN
+  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Detail penjualan tidak boleh diubah; batalkan penjualan bila perlu';
+END$$</pre></div><h2>18. trg_detail_penjualan_bd</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1613-1617 — trg_detail_penjualan_bd</div><pre>CREATE TRIGGER trg_detail_penjualan_bd BEFORE DELETE ON detail_penjualan
+FOR EACH ROW
+BEGIN
+  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Detail penjualan tidak boleh dihapus; batalkan penjualan bila perlu';
+END$$</pre></div><h2>19. trg_detail_penjualan_ai</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1622-1628 — trg_detail_penjualan_ai</div><pre>CREATE TRIGGER trg_detail_penjualan_ai AFTER INSERT ON detail_penjualan
+FOR EACH ROW
+BEGIN
+  INSERT INTO kartu_stok (idbarang, jenis_transaksi, masuk, keluar, idtransaksi, keterangan)
+  VALUES (NEW.idbarang, 'J', 0, NEW.jumlah, NEW.penjualan_idpenjualan, CONCAT('Penjualan #', NEW.penjualan_idpenjualan));
+  CALL sp_recalc_penjualan(NEW.penjualan_idpenjualan);
+END$$</pre></div><h2>20. trg_detail_retur_bi</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1633-1666 — trg_detail_retur_bi</div><pre>CREATE TRIGGER trg_detail_retur_bi BEFORE INSERT ON detail_retur
+FOR EACH ROW
+BEGIN
+  DECLARE v_status CHAR(1);
+  DECLARE v_harga BIGINT;
+  DECLARE v_sisa BIGINT DEFAULT 0;
+
+  IF NEW.jumlah &lt;= 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Jumlah `retur` harus lebih dari 0';
+  END IF;
+
+  SELECT status INTO v_status FROM `retur` WHERE idretur = NEW.idretur;
+  IF v_status IS NULL THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Retur tidak ditemukan';
+  END IF;
+  IF v_status &lt;&gt; 'P' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Retur tidak dalam status proses';
+  END IF;
+
+  SELECT harga_satuan_terima INTO v_harga
+    FROM detail_penerimaan
+   WHERE iddetail_penerimaan = NEW.iddetail_penerimaan;
+  IF v_harga IS NULL THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Detail penerimaan tidak ditemukan';
+  END IF;
+
+  SET v_sisa = fn_sisa_retur(NEW.iddetail_penerimaan);
+  IF NEW.jumlah &gt; v_sisa THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Jumlah `retur` melebihi sisa yang bisa diretur';
+  END IF;
+
+  SET NEW.harga_satuan = v_harga;
+  SET NEW.sub_total = v_harga * NEW.jumlah;
+END$$</pre></div><h2>21. trg_detail_retur_bu</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1671-1675 — trg_detail_retur_bu</div><pre>CREATE TRIGGER trg_detail_retur_bu BEFORE UPDATE ON detail_retur
+FOR EACH ROW
+BEGIN
+  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Detail `retur` tidak boleh diubah; batalkan `retur` bila perlu';
+END$$</pre></div><h2>22. trg_detail_retur_bd</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1680-1684 — trg_detail_retur_bd</div><pre>CREATE TRIGGER trg_detail_retur_bd BEFORE DELETE ON detail_retur
+FOR EACH ROW
+BEGIN
+  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Detail `retur` tidak boleh dihapus; batalkan `retur` bila perlu';
+END$$</pre></div><h2>23. trg_detail_retur_ai</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1689-1702 — trg_detail_retur_ai</div><pre>CREATE TRIGGER trg_detail_retur_ai AFTER INSERT ON detail_retur
+FOR EACH ROW
+BEGIN
+  DECLARE v_idbarang INT;
+
+  SELECT idbarang INTO v_idbarang
+    FROM detail_penerimaan
+   WHERE iddetail_penerimaan = NEW.iddetail_penerimaan;
+
+  INSERT INTO kartu_stok (idbarang, jenis_transaksi, masuk, keluar, idtransaksi, keterangan)
+  VALUES (v_idbarang, 'R', 0, NEW.jumlah, NEW.idretur, CONCAT('Retur vendor #', NEW.idretur));
+
+  CALL sp_recalc_retur(NEW.idretur);
+END$$</pre></div><h2>24. trg_kartu_stok_bi_validasi</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1707-1731 — trg_kartu_stok_bi_validasi</div><pre>CREATE TRIGGER trg_kartu_stok_bi_validasi BEFORE INSERT ON kartu_stok
+FOR EACH ROW
+BEGIN
+  DECLARE v_stok BIGINT DEFAULT 0;
+  DECLARE v_lock INT;
+
+  IF NEW.jenis_transaksi NOT IN ('M', 'J', 'R', 'K') THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Jenis transaksi kartu stok tidak dikenal';
+  END IF;
+  IF NEW.masuk &lt; 0 OR NEW.keluar &lt; 0 OR (NEW.masuk = 0 AND NEW.keluar = 0) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Mutasi stok harus memiliki jumlah masuk atau keluar';
+  END IF;
+
+  SELECT idbarang INTO v_lock FROM barang WHERE idbarang = NEW.idbarang FOR UPDATE;
+  IF v_lock IS NULL THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Barang untuk kartu stok tidak ditemukan';
+  END IF;
+
+  SELECT COALESCE(SUM(masuk) - SUM(keluar), 0) INTO v_stok
+    FROM kartu_stok WHERE idbarang = NEW.idbarang;
+  SET NEW.stock = v_stok + NEW.masuk - NEW.keluar;
+  IF NEW.stock &lt; 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Stok tidak boleh negatif';
+  END IF;
+END$$</pre></div><h2>25. trg_kartu_stok_bu</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1736-1740 — trg_kartu_stok_bu</div><pre>CREATE TRIGGER trg_kartu_stok_bu BEFORE UPDATE ON kartu_stok
+FOR EACH ROW
+BEGIN
+  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Kartu stok tidak boleh diubah';
+END$$</pre></div><h2>26. trg_kartu_stok_bd</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1745-1749 — trg_kartu_stok_bd</div><pre>CREATE TRIGGER trg_kartu_stok_bd BEFORE DELETE ON kartu_stok
+FOR EACH ROW
+BEGIN
+  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Kartu stok tidak boleh dihapus';
+END$$</pre></div><h2>27. trg_pengadaan_bd</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1754-1758 — trg_pengadaan_bd</div><pre>CREATE TRIGGER trg_pengadaan_bd BEFORE DELETE ON pengadaan
+FOR EACH ROW
+BEGIN
+  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Pengadaan tidak boleh dihapus; gunakan pembatalan';
+END$$</pre></div><h2>28. trg_penerimaan_bd</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1763-1767 — trg_penerimaan_bd</div><pre>CREATE TRIGGER trg_penerimaan_bd BEFORE DELETE ON penerimaan
+FOR EACH ROW
+BEGIN
+  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Penerimaan tidak boleh dihapus; gunakan `retur` untuk koreksi';
+END$$</pre></div><h2>29. trg_retur_bd</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1772-1776 — trg_retur_bd</div><pre>CREATE TRIGGER trg_retur_bd BEFORE DELETE ON `retur`
+FOR EACH ROW
+BEGIN
+  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Retur tidak boleh dihapus; gunakan pembatalan';
+END$$</pre></div><h2>30. trg_penjualan_bd</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1781-1785 — trg_penjualan_bd</div><pre>CREATE TRIGGER trg_penjualan_bd BEFORE DELETE ON penjualan
+FOR EACH ROW
+BEGIN
+  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Penjualan tidak boleh dihapus; gunakan pembatalan';
+END$$</pre></div>
+</div><div class="chapter"><h1 class="chapter-title">BAB VI<br>STORED PROCEDURE</h1>
+<p>Stored procedure menangani operasi tulis yang membutuhkan validasi, transaksi, dan nilai OUT. Jumlah procedure: <b>22</b>.</p>
+<table class=""><thead><tr><th>No</th><th>Procedure</th><th>Fungsi utama</th></tr></thead><tbody><tr><td>1</td><td><b>sp_tambah_barang</b></td><td>Menambah barang + validasi.</td></tr><tr><td>2</td><td><b>sp_ubah_barang</b></td><td>Mengubah barang + sumber log harga.</td></tr><tr><td>3</td><td><b>sp_update_harga_barang</b></td><td>Mengubah harga langsung (tidak dipakai controller).</td></tr><tr><td>4</td><td><b>sp_recalc_pengadaan</b></td><td>Menghitung ulang total PO.</td></tr><tr><td>5</td><td><b>sp_recalc_penerimaan</b></td><td>Menghitung ulang total penerimaan.</td></tr><tr><td>6</td><td><b>sp_recalc_retur</b></td><td>Menghitung ulang total retur.</td></tr><tr><td>7</td><td><b>sp_recalc_penjualan</b></td><td>Menghitung diskon, PPN, total jual.</td></tr><tr><td>8</td><td><b>sp_buat_pengadaan</b></td><td>Membuat header PO.</td></tr><tr><td>9</td><td><b>sp_tambah_detail_pengadaan</b></td><td>Menambah detail PO.</td></tr><tr><td>10</td><td><b>sp_buat_penerimaan</b></td><td>Membuat header penerimaan.</td></tr><tr><td>11</td><td><b>sp_tambah_detail_penerimaan</b></td><td>Menambah detail penerimaan + sisa PO.</td></tr><tr><td>12</td><td><b>sp_finalisasi_penerimaan</b></td><td>Finalisasi penerimaan.</td></tr><tr><td>13</td><td><b>sp_terima_pengadaan</b></td><td>Procedure contoh/legacy.</td></tr><tr><td>14</td><td><b>sp_buat_retur</b></td><td>Membuat header retur.</td></tr><tr><td>15</td><td><b>sp_tambah_detail_retur</b></td><td>Menambah detail retur + sisa retur.</td></tr><tr><td>16</td><td><b>sp_finalisasi_retur</b></td><td>Finalisasi retur.</td></tr><tr><td>17</td><td><b>sp_buat_penjualan</b></td><td>Membuat header penjualan + snapshot margin.</td></tr><tr><td>18</td><td><b>sp_tambah_detail_penjualan</b></td><td>Menambah detail jual + harga jual.</td></tr><tr><td>19</td><td><b>sp_finalisasi_penjualan</b></td><td>Finalisasi pembayaran.</td></tr><tr><td>20</td><td><b>sp_batalkan_pengadaan</b></td><td>Membatalkan PO.</td></tr><tr><td>21</td><td><b>sp_batalkan_penjualan</b></td><td>Membatalkan jual + koreksi stok.</td></tr><tr><td>22</td><td><b>sp_batalkan_retur</b></td><td>Membatalkan retur + koreksi stok.</td></tr></tbody></table><h2>1. sp_tambah_barang</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:641-673 — sp_tambah_barang</div><pre>CREATE PROCEDURE sp_tambah_barang (
+  IN p_nama VARCHAR(45),
+  IN p_jenis CHAR(1),
+  IN p_idsatuan INT,
+  IN p_harga BIGINT,
+  IN p_status TINYINT,
+  OUT p_idbaru INT
+)
+BEGIN
+  DECLARE v_satuan INT DEFAULT 0;
+
+  IF p_nama IS NULL OR TRIM(p_nama) = '' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Nama barang wajib diisi';
+  END IF;
+  IF p_harga &lt; 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Harga barang tidak boleh negatif';
+  END IF;
+  IF p_status NOT IN (0, 1) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Status barang harus 0 atau 1';
+  END IF;
+  IF EXISTS (SELECT 1 FROM barang WHERE nama = p_nama) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Nama barang sudah dipakai';
+  END IF;
+
+  SELECT COUNT(*) INTO v_satuan FROM satuan WHERE idsatuan = p_idsatuan AND status = 1;
+  IF v_satuan = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Satuan tidak ditemukan atau nonaktif';
+  END IF;
+
+  INSERT INTO barang (jenis, nama, idsatuan, harga, status)
+  VALUES (NULLIF(p_jenis, ''), p_nama, p_idsatuan, p_harga, p_status);
+  SET p_idbaru = LAST_INSERT_ID();
+END$$</pre></div><h2>2. sp_ubah_barang</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:678-714 — sp_ubah_barang</div><pre>CREATE PROCEDURE sp_ubah_barang (
+  IN p_idbarang INT,
+  IN p_nama VARCHAR(45),
+  IN p_jenis CHAR(1),
+  IN p_idsatuan INT,
+  IN p_harga BIGINT,
+  IN p_status TINYINT
+)
+BEGIN
+  DECLARE v_satuan INT DEFAULT 0;
+
+  IF p_harga &lt; 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Harga barang tidak boleh negatif';
+  END IF;
+  IF p_status NOT IN (0, 1) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Status barang harus 0 atau 1';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM barang WHERE idbarang = p_idbarang) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Barang tidak ditemukan';
+  END IF;
+  IF EXISTS (SELECT 1 FROM barang WHERE nama = p_nama AND idbarang &lt;&gt; p_idbarang) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Nama barang sudah dipakai barang lain';
+  END IF;
+
+  SELECT COUNT(*) INTO v_satuan FROM satuan WHERE idsatuan = p_idsatuan AND status = 1;
+  IF v_satuan = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Satuan tidak ditemukan atau nonaktif';
+  END IF;
+
+  UPDATE barang
+     SET nama = p_nama,
+         jenis = NULLIF(p_jenis, ''),
+         idsatuan = p_idsatuan,
+         harga = p_harga,
+         status = p_status
+   WHERE idbarang = p_idbarang;
+END$$</pre></div><h2>3. sp_update_harga_barang</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:719-731 — sp_update_harga_barang</div><pre>CREATE PROCEDURE sp_update_harga_barang (
+  IN p_idbarang INT,
+  IN p_harga_baru BIGINT
+)
+BEGIN
+  IF p_harga_baru &lt; 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Harga barang tidak boleh negatif';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM barang WHERE idbarang = p_idbarang) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Barang tidak ditemukan';
+  END IF;
+  UPDATE barang SET harga = p_harga_baru WHERE idbarang = p_idbarang;
+END$$</pre></div><h2>4. sp_recalc_pengadaan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:736-753 — sp_recalc_pengadaan</div><pre>CREATE PROCEDURE sp_recalc_pengadaan (IN p_idpengadaan BIGINT)
+BEGIN
+  DECLARE v_subtotal BIGINT DEFAULT 0;
+  DECLARE v_ppn BIGINT DEFAULT 0;
+  DECLARE v_total BIGINT DEFAULT 0;
+  DECLARE v_persen DECIMAL(5,2) DEFAULT 0;
+
+  SELECT COALESCE(SUM(sub_total), 0) INTO v_subtotal
+    FROM detail_pengadaan WHERE idpengadaan = p_idpengadaan;
+  SELECT ppn_persen INTO v_persen FROM pengadaan WHERE idpengadaan = p_idpengadaan;
+  SET v_ppn = ROUND(v_subtotal * COALESCE(v_persen, 0) / 100);
+  SET v_total = v_subtotal + v_ppn;
+  UPDATE pengadaan
+     SET subtotal_nilai = v_subtotal,
+         ppn = v_ppn,
+         total_nilai = v_total
+   WHERE idpengadaan = p_idpengadaan;
+END$$</pre></div><h2>5. sp_recalc_penerimaan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:758-764 — sp_recalc_penerimaan</div><pre>CREATE PROCEDURE sp_recalc_penerimaan (IN p_idpenerimaan BIGINT)
+BEGIN
+  DECLARE v_subtotal BIGINT DEFAULT 0;
+  SELECT COALESCE(SUM(sub_total_terima), 0) INTO v_subtotal
+    FROM detail_penerimaan WHERE idpenerimaan = p_idpenerimaan;
+  UPDATE penerimaan SET subtotal_nilai = v_subtotal WHERE idpenerimaan = p_idpenerimaan;
+END$$</pre></div><h2>6. sp_recalc_retur</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:769-775 — sp_recalc_retur</div><pre>CREATE PROCEDURE sp_recalc_retur (IN p_idretur BIGINT)
+BEGIN
+  DECLARE v_total BIGINT DEFAULT 0;
+  SELECT COALESCE(SUM(sub_total), 0) INTO v_total
+    FROM detail_retur WHERE idretur = p_idretur;
+  UPDATE `retur` SET total_nilai = v_total WHERE idretur = p_idretur;
+END$$</pre></div><h2>7. sp_recalc_penjualan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:780-803 — sp_recalc_penjualan</div><pre>CREATE PROCEDURE sp_recalc_penjualan (IN p_idpenjualan BIGINT)
+BEGIN
+  DECLARE v_subtotal BIGINT DEFAULT 0;
+  DECLARE v_diskon BIGINT DEFAULT 0;
+  DECLARE v_ppn BIGINT DEFAULT 0;
+  DECLARE v_total BIGINT DEFAULT 0;
+  DECLARE v_diskon_persen DECIMAL(5,2) DEFAULT 0;
+  DECLARE v_ppn_persen DECIMAL(5,2) DEFAULT 0;
+
+  SELECT COALESCE(SUM(subtotal), 0) INTO v_subtotal
+    FROM detail_penjualan WHERE penjualan_idpenjualan = p_idpenjualan;
+  SELECT diskon_persen, ppn_persen
+    INTO v_diskon_persen, v_ppn_persen
+    FROM penjualan WHERE idpenjualan = p_idpenjualan;
+  SET v_diskon = fn_hitung_diskon(v_subtotal, COALESCE(v_diskon_persen, 0));
+  SET v_ppn = ROUND((v_subtotal - v_diskon) * COALESCE(v_ppn_persen, 0) / 100);
+  SET v_total = v_subtotal - v_diskon + v_ppn;
+  UPDATE penjualan
+     SET subtotal_nilai = v_subtotal,
+         diskon_nilai = v_diskon,
+         ppn = v_ppn,
+         total_nilai = v_total
+   WHERE idpenjualan = p_idpenjualan;
+END$$</pre></div><h2>8. sp_buat_pengadaan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:808-829 — sp_buat_pengadaan</div><pre>CREATE PROCEDURE sp_buat_pengadaan (
+  IN p_iduser INT,
+  IN p_idvendor INT,
+  IN p_ppn_persen DECIMAL(5,2),
+  IN p_catatan VARCHAR(255),
+  OUT p_idpengadaan BIGINT
+)
+BEGIN
+  IF p_ppn_persen &lt; 0 OR p_ppn_persen &gt; 100 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'PPN harus antara 0 sampai 100';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM user WHERE iduser = p_iduser AND status = 1) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'User tidak ditemukan atau nonaktif';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM vendor WHERE idvendor = p_idvendor AND status = 'A') THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Vendor tidak ditemukan atau nonaktif';
+  END IF;
+
+  INSERT INTO pengadaan (user_iduser, vendor_idvendor, status, ppn_persen, catatan)
+  VALUES (p_iduser, p_idvendor, 'P', p_ppn_persen, p_catatan);
+  SET p_idpengadaan = LAST_INSERT_ID();
+END$$</pre></div><h2>9. sp_tambah_detail_pengadaan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:834-875 — sp_tambah_detail_pengadaan</div><pre>CREATE PROCEDURE sp_tambah_detail_pengadaan (
+  IN p_idpengadaan BIGINT,
+  IN p_idbarang INT,
+  IN p_jumlah INT,
+  IN p_harga_satuan BIGINT
+)
+BEGIN
+  DECLARE v_status CHAR(1);
+  DECLARE v_count INT DEFAULT 0;
+
+  IF p_jumlah &lt;= 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Jumlah pengadaan harus lebih dari 0';
+  END IF;
+  IF p_harga_satuan &lt; 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Harga pengadaan tidak boleh negatif';
+  END IF;
+
+  SELECT COUNT(*) INTO v_count FROM pengadaan WHERE idpengadaan = p_idpengadaan;
+  IF v_count = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Pengadaan tidak ditemukan';
+  END IF;
+  SELECT status INTO v_status FROM pengadaan WHERE idpengadaan = p_idpengadaan FOR UPDATE;
+  IF v_status &lt;&gt; 'P' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Pengadaan sudah selesai atau dibatalkan';
+  END IF;
+  IF EXISTS (SELECT 1 FROM penerimaan WHERE idpengadaan = p_idpengadaan AND status &lt;&gt; 'B') THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Pengadaan sudah memiliki penerimaan; detail tidak boleh diubah';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM barang WHERE idbarang = p_idbarang AND status = 1) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Barang tidak ditemukan atau nonaktif';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM detail_pengadaan WHERE idpengadaan = p_idpengadaan AND idbarang = p_idbarang) THEN
+    UPDATE detail_pengadaan
+       SET jumlah = jumlah + p_jumlah,
+           harga_satuan = p_harga_satuan
+     WHERE idpengadaan = p_idpengadaan AND idbarang = p_idbarang;
+  ELSE
+    INSERT INTO detail_pengadaan (idpengadaan, idbarang, harga_satuan, jumlah)
+    VALUES (p_idpengadaan, p_idbarang, p_harga_satuan, p_jumlah);
+  END IF;
+END$$</pre></div><h2>10. sp_buat_penerimaan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:880-908 — sp_buat_penerimaan</div><pre>CREATE PROCEDURE sp_buat_penerimaan (
+  IN p_idpengadaan BIGINT,
+  IN p_iduser INT,
+  IN p_catatan VARCHAR(255),
+  OUT p_idpenerimaan BIGINT
+)
+BEGIN
+  DECLARE v_status CHAR(1);
+  DECLARE v_count INT DEFAULT 0;
+
+  SELECT COUNT(*) INTO v_count FROM pengadaan WHERE idpengadaan = p_idpengadaan;
+  IF v_count = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Pengadaan tidak ditemukan';
+  END IF;
+  SELECT status INTO v_status FROM pengadaan WHERE idpengadaan = p_idpengadaan FOR UPDATE;
+  IF v_status &lt;&gt; 'P' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Pengadaan sudah selesai atau dibatalkan';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM user WHERE iduser = p_iduser AND status = 1) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'User tidak ditemukan atau nonaktif';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM detail_pengadaan WHERE idpengadaan = p_idpengadaan) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Pengadaan belum memiliki detail barang';
+  END IF;
+
+  INSERT INTO penerimaan (idpengadaan, iduser, status, catatan)
+  VALUES (p_idpengadaan, p_iduser, 'P', p_catatan);
+  SET p_idpenerimaan = LAST_INSERT_ID();
+END$$</pre></div><h2>11. sp_tambah_detail_penerimaan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:913-960 — sp_tambah_detail_penerimaan</div><pre>CREATE PROCEDURE sp_tambah_detail_penerimaan (
+  IN p_idpenerimaan BIGINT,
+  IN p_idbarang INT,
+  IN p_jumlah INT,
+  IN p_harga_satuan BIGINT
+)
+BEGIN
+  DECLARE v_idpengadaan BIGINT;
+  DECLARE v_status_penerimaan CHAR(1);
+  DECLARE v_status CHAR(1);
+  DECLARE v_sisa BIGINT DEFAULT 0;
+  DECLARE v_count INT DEFAULT 0;
+
+  IF p_jumlah &lt;= 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Jumlah terima harus lebih dari 0';
+  END IF;
+  IF p_harga_satuan &lt; 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Harga terima tidak boleh negatif';
+  END IF;
+
+  SELECT COUNT(*) INTO v_count FROM penerimaan WHERE idpenerimaan = p_idpenerimaan;
+  IF v_count = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Penerimaan tidak ditemukan';
+  END IF;
+  SELECT idpengadaan, status INTO v_idpengadaan, v_status_penerimaan
+    FROM penerimaan WHERE idpenerimaan = p_idpenerimaan FOR UPDATE;
+  IF v_status_penerimaan &lt;&gt; 'P' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Penerimaan tidak dalam status proses';
+  END IF;
+  SELECT status INTO v_status FROM pengadaan WHERE idpengadaan = v_idpengadaan FOR UPDATE;
+  IF v_status &lt;&gt; 'P' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Pengadaan tidak dalam status pending';
+  END IF;
+  IF EXISTS (SELECT 1 FROM detail_penerimaan WHERE idpenerimaan = p_idpenerimaan AND idbarang = p_idbarang) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Barang sudah ada pada penerimaan ini';
+  END IF;
+
+  SET v_sisa = fn_sisa_pengadaan(v_idpengadaan, p_idbarang);
+  IF v_sisa &lt;= 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Tidak ada sisa pengadaan untuk barang ini';
+  END IF;
+  IF p_jumlah &gt; v_sisa THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Jumlah terima melebihi sisa pengadaan';
+  END IF;
+
+  INSERT INTO detail_penerimaan (idpenerimaan, idbarang, jumlah_terima, harga_satuan_terima, sub_total_terima)
+  VALUES (p_idpenerimaan, p_idbarang, p_jumlah, p_harga_satuan, 0);
+END$$</pre></div><h2>12. sp_finalisasi_penerimaan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:965-998 — sp_finalisasi_penerimaan</div><pre>CREATE PROCEDURE sp_finalisasi_penerimaan (IN p_idpenerimaan BIGINT)
+BEGIN
+  DECLARE v_idpengadaan BIGINT;
+  DECLARE v_count INT DEFAULT 0;
+
+  SELECT idpengadaan INTO v_idpengadaan FROM penerimaan WHERE idpenerimaan = p_idpenerimaan FOR UPDATE;
+  IF v_idpengadaan IS NULL THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Penerimaan tidak ditemukan';
+  END IF;
+  SELECT COUNT(*) INTO v_count FROM detail_penerimaan WHERE idpenerimaan = p_idpenerimaan;
+  IF v_count = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Penerimaan belum memiliki detail barang';
+  END IF;
+
+  CALL sp_recalc_penerimaan(p_idpenerimaan);
+  UPDATE penerimaan SET status = 'S', updated_at = NOW() WHERE idpenerimaan = p_idpenerimaan;
+
+  UPDATE pengadaan p
+     SET p.status = 'S', p.updated_at = NOW()
+   WHERE p.idpengadaan = v_idpengadaan
+     AND NOT EXISTS (
+       SELECT 1
+         FROM detail_pengadaan dp
+        WHERE dp.idpengadaan = v_idpengadaan
+          AND dp.jumlah &gt; (
+            SELECT COALESCE(SUM(dpr.jumlah_terima), 0)
+              FROM detail_penerimaan dpr
+              JOIN penerimaan pr ON pr.idpenerimaan = dpr.idpenerimaan
+             WHERE pr.idpengadaan = v_idpengadaan
+               AND pr.status &lt;&gt; 'B'
+               AND dpr.idbarang = dp.idbarang
+          )
+     );
+END$$</pre></div><h2>13. sp_terima_pengadaan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1003-1032 — sp_terima_pengadaan</div><pre>CREATE PROCEDURE sp_terima_pengadaan (
+  IN p_idpengadaan BIGINT,
+  IN p_iduser INT,
+  OUT p_idpenerimaan BIGINT
+)
+BEGIN
+  DECLARE v_count INT DEFAULT 0;
+
+  SELECT COUNT(*) INTO v_count
+    FROM detail_pengadaan dp
+   WHERE dp.idpengadaan = p_idpengadaan
+     AND fn_sisa_pengadaan(p_idpengadaan, dp.idbarang) &gt; 0;
+  IF v_count = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Tidak ada sisa pengadaan yang bisa diterima';
+  END IF;
+
+  CALL sp_buat_penerimaan(p_idpengadaan, p_iduser, 'Terima seluruh sisa pengadaan', p_idpenerimaan);
+
+  INSERT INTO detail_penerimaan (idpenerimaan, idbarang, jumlah_terima, harga_satuan_terima)
+  SELECT p_idpenerimaan, x.idbarang, x.sisa, x.harga_satuan
+    FROM (
+      SELECT dp.idbarang, dp.harga_satuan,
+             fn_sisa_pengadaan(p_idpengadaan, dp.idbarang) AS sisa
+        FROM detail_pengadaan dp
+       WHERE dp.idpengadaan = p_idpengadaan
+    ) x
+   WHERE x.sisa &gt; 0;
+
+  CALL sp_finalisasi_penerimaan(p_idpenerimaan);
+END$$</pre></div><h2>14. sp_buat_retur</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1037-1057 — sp_buat_retur</div><pre>CREATE PROCEDURE sp_buat_retur (
+  IN p_idpenerimaan BIGINT,
+  IN p_iduser INT,
+  IN p_catatan VARCHAR(255),
+  OUT p_idretur BIGINT
+)
+BEGIN
+  DECLARE v_count INT DEFAULT 0;
+
+  SELECT COUNT(*) INTO v_count FROM penerimaan WHERE idpenerimaan = p_idpenerimaan AND status &lt;&gt; 'B';
+  IF v_count = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Penerimaan tidak ditemukan atau dibatalkan';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM user WHERE iduser = p_iduser AND status = 1) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'User tidak ditemukan atau nonaktif';
+  END IF;
+
+  INSERT INTO `retur` (idpenerimaan, iduser, status, catatan)
+  VALUES (p_idpenerimaan, p_iduser, 'P', p_catatan);
+  SET p_idretur = LAST_INSERT_ID();
+END$$</pre></div><h2>15. sp_tambah_detail_retur</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1062-1106 — sp_tambah_detail_retur</div><pre>CREATE PROCEDURE sp_tambah_detail_retur (
+  IN p_idretur BIGINT,
+  IN p_iddetail_penerimaan BIGINT,
+  IN p_jumlah INT,
+  IN p_alasan VARCHAR(200)
+)
+BEGIN
+  DECLARE v_idpenerimaan BIGINT;
+  DECLARE v_status CHAR(1);
+  DECLARE v_harga BIGINT;
+  DECLARE v_sisa BIGINT DEFAULT 0;
+  DECLARE v_count INT DEFAULT 0;
+
+  IF p_jumlah &lt;= 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Jumlah `retur` harus lebih dari 0';
+  END IF;
+
+  SELECT COUNT(*) INTO v_count FROM `retur` WHERE idretur = p_idretur;
+  IF v_count = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Retur tidak ditemukan';
+  END IF;
+  SELECT idpenerimaan, status INTO v_idpenerimaan, v_status FROM `retur` WHERE idretur = p_idretur FOR UPDATE;
+  IF v_status &lt;&gt; 'P' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Retur tidak dalam status proses';
+  END IF;
+  IF EXISTS (SELECT 1 FROM detail_retur WHERE idretur = p_idretur AND iddetail_penerimaan = p_iddetail_penerimaan) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Baris penerimaan sudah ada pada `retur` ini';
+  END IF;
+
+  SELECT harga_satuan_terima INTO v_harga
+    FROM detail_penerimaan
+   WHERE iddetail_penerimaan = p_iddetail_penerimaan
+     AND idpenerimaan = v_idpenerimaan;
+  IF v_harga IS NULL THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Detail penerimaan tidak cocok dengan penerimaan retur';
+  END IF;
+
+  SET v_sisa = fn_sisa_retur(p_iddetail_penerimaan);
+  IF p_jumlah &gt; v_sisa THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Jumlah `retur` melebihi sisa yang bisa diretur';
+  END IF;
+
+  INSERT INTO detail_retur (idretur, iddetail_penerimaan, jumlah, harga_satuan, sub_total, alasan)
+  VALUES (p_idretur, p_iddetail_penerimaan, p_jumlah, v_harga, v_harga * p_jumlah, p_alasan);
+END$$</pre></div><h2>16. sp_finalisasi_retur</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1111-1120 — sp_finalisasi_retur</div><pre>CREATE PROCEDURE sp_finalisasi_retur (IN p_idretur BIGINT)
+BEGIN
+  DECLARE v_count INT DEFAULT 0;
+  SELECT COUNT(*) INTO v_count FROM detail_retur WHERE idretur = p_idretur;
+  IF v_count = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Retur belum memiliki detail barang';
+  END IF;
+  CALL sp_recalc_retur(p_idretur);
+  UPDATE `retur` SET status = 'S', updated_at = NOW() WHERE idretur = p_idretur;
+END$$</pre></div><h2>17. sp_buat_penjualan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1125-1160 — sp_buat_penjualan</div><pre>CREATE PROCEDURE sp_buat_penjualan (
+  IN p_iduser INT,
+  IN p_idmargin INT,
+  IN p_ppn_persen DECIMAL(5,2),
+  IN p_diskon_persen DECIMAL(5,2),
+  IN p_metode_bayar VARCHAR(20),
+  IN p_catatan VARCHAR(255),
+  OUT p_idpenjualan BIGINT
+)
+BEGIN
+  DECLARE v_persen DECIMAL(5,2);
+
+  IF p_ppn_persen &lt; 0 OR p_ppn_persen &gt; 100 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'PPN harus antara 0 sampai 100';
+  END IF;
+  IF p_diskon_persen &lt; 0 OR p_diskon_persen &gt; 100 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Diskon harus antara 0 sampai 100';
+  END IF;
+  IF p_metode_bayar NOT IN ('Tunai', 'Transfer', 'Kartu') THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Metode bayar tidak dikenal';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM user WHERE iduser = p_iduser AND status = 1) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'User tidak ditemukan atau nonaktif';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM margin_penjualan WHERE idmargin_penjualan = p_idmargin AND status = 1) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Margin tidak ditemukan atau nonaktif';
+  END IF;
+
+  SELECT persen INTO v_persen FROM margin_penjualan WHERE idmargin_penjualan = p_idmargin;
+
+  INSERT INTO penjualan
+    (iduser, idmargin_penjualan, margin_persen, status, ppn_persen, diskon_persen, metode_bayar, catatan)
+  VALUES
+    (p_iduser, p_idmargin, v_persen, 'P', p_ppn_persen, p_diskon_persen, p_metode_bayar, p_catatan);
+  SET p_idpenjualan = LAST_INSERT_ID();
+END$$</pre></div><h2>18. sp_tambah_detail_penjualan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1165-1216 — sp_tambah_detail_penjualan</div><pre>CREATE PROCEDURE sp_tambah_detail_penjualan (
+  IN p_idpenjualan BIGINT,
+  IN p_idbarang INT,
+  IN p_jumlah INT
+)
+BEGIN
+  DECLARE v_status CHAR(1);
+  DECLARE v_margin DECIMAL(5,2);
+  DECLARE v_harga_pokok BIGINT;
+  DECLARE v_harga_jual BIGINT;
+  DECLARE v_stok BIGINT DEFAULT 0;
+  DECLARE v_count INT DEFAULT 0;
+
+  IF p_jumlah &lt;= 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Jumlah jual harus lebih dari 0';
+  END IF;
+
+  SELECT COUNT(*) INTO v_count FROM penjualan WHERE idpenjualan = p_idpenjualan;
+  IF v_count = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Penjualan tidak ditemukan';
+  END IF;
+  SELECT status, margin_persen INTO v_status, v_margin
+    FROM penjualan WHERE idpenjualan = p_idpenjualan FOR UPDATE;
+  IF v_status &lt;&gt; 'P' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Penjualan tidak dalam status proses';
+  END IF;
+  IF EXISTS (SELECT 1 FROM detail_penjualan WHERE penjualan_idpenjualan = p_idpenjualan AND idbarang = p_idbarang) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Barang sudah ada pada penjualan ini';
+  END IF;
+
+  SELECT COUNT(*) INTO v_count FROM barang WHERE idbarang = p_idbarang AND status = 1;
+  IF v_count = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Barang tidak ditemukan atau nonaktif';
+  END IF;
+
+  SELECT harga INTO v_harga_pokok FROM barang WHERE idbarang = p_idbarang FOR UPDATE;
+  IF v_harga_pokok IS NULL OR v_harga_pokok &lt;= 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Harga pokok barang belum diisi';
+  END IF;
+
+  SELECT fn_stok_barang(p_idbarang) INTO v_stok;
+  IF v_stok &lt; p_jumlah THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Stok barang tidak mencukupi';
+  END IF;
+
+  SET v_harga_jual = fn_harga_jual(v_harga_pokok, v_margin);
+
+  INSERT INTO detail_penjualan
+    (penjualan_idpenjualan, idbarang, jumlah, harga_pokok, harga_satuan, subtotal)
+  VALUES
+    (p_idpenjualan, p_idbarang, p_jumlah, v_harga_pokok, v_harga_jual, 0);
+END$$</pre></div><h2>19. sp_finalisasi_penjualan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1221-1254 — sp_finalisasi_penjualan</div><pre>CREATE PROCEDURE sp_finalisasi_penjualan (
+  IN p_idpenjualan BIGINT,
+  IN p_metode_bayar VARCHAR(20),
+  IN p_jumlah_bayar BIGINT
+)
+BEGIN
+  DECLARE v_total BIGINT DEFAULT 0;
+  DECLARE v_count INT DEFAULT 0;
+
+  IF p_metode_bayar NOT IN ('Tunai', 'Transfer', 'Kartu') THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Metode bayar tidak dikenal';
+  END IF;
+  IF p_jumlah_bayar &lt; 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Jumlah bayar tidak boleh negatif';
+  END IF;
+  SELECT COUNT(*) INTO v_count FROM detail_penjualan WHERE penjualan_idpenjualan = p_idpenjualan;
+  IF v_count = 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Penjualan belum memiliki detail barang';
+  END IF;
+
+  CALL sp_recalc_penjualan(p_idpenjualan);
+  SELECT total_nilai INTO v_total FROM penjualan WHERE idpenjualan = p_idpenjualan FOR UPDATE;
+  IF p_jumlah_bayar &lt; v_total THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Jumlah bayar kurang dari total penjualan';
+  END IF;
+
+  UPDATE penjualan
+     SET metode_bayar = p_metode_bayar,
+         jumlah_bayar = p_jumlah_bayar,
+         kembalian = p_jumlah_bayar - v_total,
+         status = 'S',
+         updated_at = NOW()
+   WHERE idpenjualan = p_idpenjualan;
+END$$</pre></div><h2>20. sp_batalkan_pengadaan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1259-1273 — sp_batalkan_pengadaan</div><pre>CREATE PROCEDURE sp_batalkan_pengadaan (IN p_idpengadaan BIGINT)
+BEGIN
+  DECLARE v_status CHAR(1);
+  SELECT status INTO v_status FROM pengadaan WHERE idpengadaan = p_idpengadaan FOR UPDATE;
+  IF v_status IS NULL THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Pengadaan tidak ditemukan';
+  END IF;
+  IF v_status &lt;&gt; 'P' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Hanya pengadaan pending yang bisa dibatalkan';
+  END IF;
+  IF EXISTS (SELECT 1 FROM penerimaan WHERE idpengadaan = p_idpengadaan AND status &lt;&gt; 'B') THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Pengadaan sudah diterima; gunakan `retur` untuk koreksi';
+  END IF;
+  UPDATE pengadaan SET status = 'B', updated_at = NOW() WHERE idpengadaan = p_idpengadaan;
+END$$</pre></div><h2>21. sp_batalkan_penjualan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1278-1295 — sp_batalkan_penjualan</div><pre>CREATE PROCEDURE sp_batalkan_penjualan (IN p_idpenjualan BIGINT)
+BEGIN
+  DECLARE v_status CHAR(1);
+  SELECT status INTO v_status FROM penjualan WHERE idpenjualan = p_idpenjualan FOR UPDATE;
+  IF v_status IS NULL THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Penjualan tidak ditemukan';
+  END IF;
+  IF v_status &lt;&gt; 'S' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Hanya penjualan selesai yang bisa dibatalkan';
+  END IF;
+
+  INSERT INTO kartu_stok (idbarang, jenis_transaksi, masuk, keluar, idtransaksi, keterangan)
+  SELECT dp.idbarang, 'K', dp.jumlah, 0, p_idpenjualan, CONCAT('Batal penjualan #', p_idpenjualan)
+    FROM detail_penjualan dp
+   WHERE dp.penjualan_idpenjualan = p_idpenjualan;
+
+  UPDATE penjualan SET status = 'B', updated_at = NOW() WHERE idpenjualan = p_idpenjualan;
+END$$</pre></div><h2>22. sp_batalkan_retur</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:1300-1318 — sp_batalkan_retur</div><pre>CREATE PROCEDURE sp_batalkan_retur (IN p_idretur BIGINT)
+BEGIN
+  DECLARE v_status CHAR(1);
+  SELECT status INTO v_status FROM `retur` WHERE idretur = p_idretur FOR UPDATE;
+  IF v_status IS NULL THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Retur tidak ditemukan';
+  END IF;
+  IF v_status &lt;&gt; 'S' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Hanya `retur` selesai yang bisa dibatalkan';
+  END IF;
+
+  INSERT INTO kartu_stok (idbarang, jenis_transaksi, masuk, keluar, idtransaksi, keterangan)
+  SELECT dp.idbarang, 'K', dr.jumlah, 0, p_idretur, CONCAT('Batal `retur` #', p_idretur)
+    FROM detail_retur dr
+    JOIN detail_penerimaan dp ON dp.iddetail_penerimaan = dr.iddetail_penerimaan
+   WHERE dr.idretur = p_idretur;
+
+  UPDATE `retur` SET status = 'B', updated_at = NOW() WHERE idretur = p_idretur;
+END$$</pre></div>
+</div><div class="chapter"><h1 class="chapter-title">BAB VII<br>FUNCTION</h1>
+<p>Function mengembalikan satu nilai dan dipakai di dalam procedure, view, atau query controller. Jumlah function: <b>8</b>.</p>
+<table class=""><thead><tr><th>No</th><th>Function</th><th>Fungsi</th></tr></thead><tbody><tr><td>1</td><td><b>fn_hitung_diskon</b></td><td>Diskon = total × persen / 100.</td></tr><tr><td>2</td><td><b>fn_harga_jual</b></td><td>Harga jual = ROUND(HPP × (1 + margin/100)).</td></tr><tr><td>3</td><td><b>fn_stok_barang</b></td><td>Saldo stok dari kartu stok.</td></tr><tr><td>4</td><td><b>fn_total_terjual</b></td><td>Total qty terjual.</td></tr><tr><td>5</td><td><b>fn_total_diterima</b></td><td>Total qty diterima.</td></tr><tr><td>6</td><td><b>fn_total_retur</b></td><td>Total qty retur.</td></tr><tr><td>7</td><td><b>fn_sisa_pengadaan</b></td><td>Sisa PO yang belum diterima.</td></tr><tr><td>8</td><td><b>fn_sisa_retur</b></td><td>Sisa yang dapat diretur.</td></tr></tbody></table><h2>1. fn_hitung_diskon</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:301-312 — fn_hitung_diskon</div><pre>CREATE FUNCTION fn_hitung_diskon (p_total BIGINT, p_persen DECIMAL(5,2))
+RETURNS BIGINT
+DETERMINISTIC
+BEGIN
+  IF p_total &lt; 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Total diskon tidak boleh negatif';
+  END IF;
+  IF p_persen &lt; 0 OR p_persen &gt; 100 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Persen diskon harus antara 0 sampai 100';
+  END IF;
+  RETURN ROUND(p_total * p_persen / 100);
+END$$</pre></div><h2>2. fn_harga_jual</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:317-328 — fn_harga_jual</div><pre>CREATE FUNCTION fn_harga_jual (p_harga_pokok BIGINT, p_margin_persen DECIMAL(5,2))
+RETURNS BIGINT
+DETERMINISTIC
+BEGIN
+  IF p_harga_pokok &lt; 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Harga pokok tidak boleh negatif';
+  END IF;
+  IF p_margin_persen &lt; 0 OR p_margin_persen &gt; 100 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Margin harus antara 0 sampai 100';
+  END IF;
+  RETURN ROUND(p_harga_pokok * (1 + p_margin_persen / 100));
+END$$</pre></div><h2>3. fn_stok_barang</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:333-343 — fn_stok_barang</div><pre>CREATE FUNCTION fn_stok_barang (p_idbarang INT)
+RETURNS BIGINT
+READS SQL DATA
+BEGIN
+  DECLARE v_stok BIGINT;
+  SELECT COALESCE(SUM(masuk) - SUM(keluar), 0)
+    INTO v_stok
+    FROM kartu_stok
+   WHERE idbarang = p_idbarang;
+  RETURN v_stok;
+END$$</pre></div><h2>4. fn_total_terjual</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:348-360 — fn_total_terjual</div><pre>CREATE FUNCTION fn_total_terjual (p_idbarang INT)
+RETURNS BIGINT
+READS SQL DATA
+BEGIN
+  DECLARE v_total BIGINT;
+  SELECT COALESCE(SUM(dp.jumlah), 0)
+    INTO v_total
+    FROM detail_penjualan dp
+    JOIN penjualan p ON p.idpenjualan = dp.penjualan_idpenjualan
+   WHERE dp.idbarang = p_idbarang
+     AND p.status = 'S';
+  RETURN v_total;
+END$$</pre></div><h2>5. fn_total_diterima</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:365-377 — fn_total_diterima</div><pre>CREATE FUNCTION fn_total_diterima (p_idbarang INT)
+RETURNS BIGINT
+READS SQL DATA
+BEGIN
+  DECLARE v_total BIGINT;
+  SELECT COALESCE(SUM(dp.jumlah_terima), 0)
+    INTO v_total
+    FROM detail_penerimaan dp
+    JOIN penerimaan p ON p.idpenerimaan = dp.idpenerimaan
+   WHERE dp.idbarang = p_idbarang
+     AND p.status &lt;&gt; 'B';
+  RETURN v_total;
+END$$</pre></div><h2>6. fn_total_retur</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:382-395 — fn_total_retur</div><pre>CREATE FUNCTION fn_total_retur (p_idbarang INT)
+RETURNS BIGINT
+READS SQL DATA
+BEGIN
+  DECLARE v_total BIGINT;
+  SELECT COALESCE(SUM(dr.jumlah), 0)
+    INTO v_total
+    FROM detail_retur dr
+    JOIN `retur` r ON r.idretur = dr.idretur
+    JOIN detail_penerimaan dp ON dp.iddetail_penerimaan = dr.iddetail_penerimaan
+   WHERE dp.idbarang = p_idbarang
+     AND r.status = 'S';
+  RETURN v_total;
+END$$</pre></div><h2>7. fn_sisa_pengadaan</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:400-419 — fn_sisa_pengadaan</div><pre>CREATE FUNCTION fn_sisa_pengadaan (p_idpengadaan BIGINT, p_idbarang INT)
+RETURNS BIGINT
+READS SQL DATA
+BEGIN
+  DECLARE v_pesan BIGINT DEFAULT 0;
+  DECLARE v_terima BIGINT DEFAULT 0;
+  SELECT COALESCE(SUM(jumlah), 0)
+    INTO v_pesan
+    FROM detail_pengadaan
+   WHERE idpengadaan = p_idpengadaan
+     AND idbarang = p_idbarang;
+  SELECT COALESCE(SUM(dpr.jumlah_terima), 0)
+    INTO v_terima
+    FROM detail_penerimaan dpr
+    JOIN penerimaan pr ON pr.idpenerimaan = dpr.idpenerimaan
+   WHERE pr.idpengadaan = p_idpengadaan
+     AND pr.status &lt;&gt; 'B'
+     AND dpr.idbarang = p_idbarang;
+  RETURN GREATEST(0, v_pesan - v_terima);
+END$$</pre></div><h2>8. fn_sisa_retur</h2><div class="code"><div class="code-label">database/sql/db_penjualan_full.sql:424-441 — fn_sisa_retur</div><pre>CREATE FUNCTION fn_sisa_retur (p_iddetail_penerimaan BIGINT)
+RETURNS BIGINT
+READS SQL DATA
+BEGIN
+  DECLARE v_terima BIGINT DEFAULT 0;
+  DECLARE v_retur BIGINT DEFAULT 0;
+  SELECT COALESCE(SUM(jumlah_terima), 0)
+    INTO v_terima
+    FROM detail_penerimaan
+   WHERE iddetail_penerimaan = p_iddetail_penerimaan;
+  SELECT COALESCE(SUM(dr.jumlah), 0)
+    INTO v_retur
+    FROM detail_retur dr
+    JOIN `retur` r ON r.idretur = dr.idretur
+   WHERE dr.iddetail_penerimaan = p_iddetail_penerimaan
+     AND r.status = 'S';
+  RETURN GREATEST(0, v_terima - v_retur);
+END$$</pre></div>
+</div><div class="chapter"><h1 class="chapter-title">BAB VIII<br>ALUR APLIKASI DAN TANGKAPAN LAYAR</h1>
+<p>Bab ini menunjukkan setiap halaman utama aplikasi beserta alur request dari tampilan ke controller, database, dan kembali ke tampilan. Semua screenshot diambil dari aplikasi yang berjalan dengan database db_penjualan.</p>
+
+<h2>8.1 Login dan Role</h2>
+<p>Halaman login meminta username dan password. LoginController mencari user aktif, mencocokkan hash password, memeriksa role, menyimpan session, lalu mengarahkan ke dashboard sesuai role.</p>
+<div class="code"><div class="code-label">app/Http/Controllers/LoginController.php:21-61 — login()</div><pre>    public function login(Request $request)
+    {
+        $data = $request-&gt;validate([
+            'username' =&gt; ['required', 'string', 'max:45'],
+            'password' =&gt; ['required', 'string'],
+        ]);
+
+        $user = DB::table('user')
+            -&gt;where('username', $data['username'])
+            -&gt;where('status', 1)
+            -&gt;first();
+
+        if (! $user || ! Hash::check($data['password'], $user-&gt;password)) {
+            return back()
+                -&gt;withInput($request-&gt;only('username'))
+                -&gt;with('error', 'Username atau password salah, atau akun nonaktif.');
+        }
+
+        $role = DB::table('role')
+            -&gt;where('idrole', $user-&gt;idrole)
+            -&gt;where('status', 1)
+            -&gt;first();
+
+        if (! $role || ! in_array((int) $user-&gt;idrole, Akses::AKTIF, true)) {
+            return back()
+                -&gt;withInput($request-&gt;only('username'))
+                -&gt;with('error', 'Role akun ini belum memiliki akses ke aplikasi.');
+        }
+
+        $request-&gt;session()-&gt;regenerate();
+        $request-&gt;session()-&gt;put([
+            'auth_user_id' =&gt; (int) $user-&gt;iduser,
+            'auth_username' =&gt; $user-&gt;username,
+            'auth_role_id' =&gt; (int) $user-&gt;idrole,
+            'auth_role_name' =&gt; $role-&gt;nama_role,
+        ]);
+
+        return redirect()
+            -&gt;route($this-&gt;dashboardRoute((int) $user-&gt;idrole))
+            -&gt;with('success', 'Selamat datang, ' . $user-&gt;username . '.');
+    }</pre></div><div class="figure w60"><img src="screenshots/app/app_login.png" alt="Gambar 12. Halaman login aplikasi."><div class="caption">Gambar 12. Halaman login aplikasi.</div></div><div class="figure full"><img src="screenshots/app/app_admin_full.png" alt="Gambar 13. Dashboard Super Admin dengan sidebar dan menu master."><div class="caption">Gambar 13. Dashboard Super Admin dengan sidebar dan menu master.</div></div><div class="two-figures"><div class="figure w60"><img src="screenshots/app/app_dashboard_gudang.png" alt="Gambar 14. Dashboard Admin Gudang."><div class="caption">Gambar 14. Dashboard Admin Gudang.</div></div><div class="figure w60"><img src="screenshots/app/app_dashboard_manager.png" alt="Gambar 15. Dashboard Manager."><div class="caption">Gambar 15. Dashboard Manager.</div></div></div><div class="figure w75"><img src="screenshots/app/app_kasir_dashboard.png" alt="Gambar 16. Dashboard Kasir."><div class="caption">Gambar 16. Dashboard Kasir.</div></div><div class="two-figures"><div class="figure w60"><img src="screenshots/detail/app/gudang_403_penjualan.png" alt="Gambar 17. Admin Gudang ditolak membuka penjualan."><div class="caption">Gambar 17. Admin Gudang ditolak membuka penjualan.</div></div><div class="figure w60"><img src="screenshots/detail/app/manager_403_master.png" alt="Gambar 18. Manager ditolak membuka master."><div class="caption">Gambar 18. Manager ditolak membuka master.</div></div></div>
+<h2>8.2 Master Data</h2>
+<p>Master memakai MasterController untuk Role, User, Satuan, Vendor, dan Margin. Barang memakai BarangController yang mewarisi MasterController, tetapi tambah/ubah barang dijalankan melalui stored procedure.</p>
+<div class="code"><div class="code-label">app/Http/Controllers/MasterController.php:25-31 — store()</div><pre>    public function store(Request $request)
+    {
+        $c = $this-&gt;config();
+        $data = $this-&gt;siapkan($c, $request-&gt;validate($this-&gt;aturan($c, true, null)));
+
+        return $this-&gt;proses(fn () =&gt; $this-&gt;simpan($data), $this-&gt;nama() . '.index', $c['judul'] . ' berhasil ditambahkan.');
+    }</pre></div><div class="code"><div class="code-label">app/Http/Controllers/BarangController.php:30-37 — simpan()</div><pre>    protected function simpan(array $data): void
+    {
+        DB::transaction(function () use ($data) {
+            DB::statement('CALL sp_tambah_barang(?, ?, ?, ?, ?, @id_baru)', [
+                $data['nama'], $data['jenis'] ?? null, $data['idsatuan'], $data['harga'], $data['status'],
+            ]);
+        });
+    }</pre></div><div class="figure full"><img src="screenshots/detail/app/role_index.png" alt="Gambar 19. Daftar role."><div class="caption">Gambar 19. Daftar role.</div></div><div class="two-figures"><div class="figure w60"><img src="screenshots/detail/app/role_create.png" alt="Gambar 20. Form tambah role."><div class="caption">Gambar 20. Form tambah role.</div></div><div class="figure w60"><img src="screenshots/detail/app/role_edit.png" alt="Gambar 21. Form ubah role."><div class="caption">Gambar 21. Form ubah role.</div></div></div><div class="figure full"><img src="screenshots/detail/app/user_index.png" alt="Gambar 22. Daftar user dan role."><div class="caption">Gambar 22. Daftar user dan role.</div></div><div class="two-figures"><div class="figure w60"><img src="screenshots/detail/app/user_create.png" alt="Gambar 23. Form tambah user."><div class="caption">Gambar 23. Form tambah user.</div></div><div class="figure w60"><img src="screenshots/detail/app/user_edit.png" alt="Gambar 24. Form ubah user."><div class="caption">Gambar 24. Form ubah user.</div></div></div><div class="figure full"><img src="screenshots/detail/app/satuan_index.png" alt="Gambar 25. Daftar satuan."><div class="caption">Gambar 25. Daftar satuan.</div></div><div class="two-figures"><div class="figure w60"><img src="screenshots/detail/app/satuan_create.png" alt="Gambar 26. Form tambah satuan."><div class="caption">Gambar 26. Form tambah satuan.</div></div><div class="figure w60"><img src="screenshots/detail/app/satuan_edit.png" alt="Gambar 27. Form ubah satuan."><div class="caption">Gambar 27. Form ubah satuan.</div></div></div><div class="figure full"><img src="screenshots/detail/app/vendor_index.png" alt="Gambar 28. Daftar vendor."><div class="caption">Gambar 28. Daftar vendor.</div></div><div class="two-figures"><div class="figure w60"><img src="screenshots/detail/app/vendor_create.png" alt="Gambar 29. Form tambah vendor."><div class="caption">Gambar 29. Form tambah vendor.</div></div><div class="figure w60"><img src="screenshots/detail/app/vendor_edit.png" alt="Gambar 30. Form ubah vendor."><div class="caption">Gambar 30. Form ubah vendor.</div></div></div><div class="figure full"><img src="screenshots/detail/app/barang_index.png" alt="Gambar 31. Daftar barang."><div class="caption">Gambar 31. Daftar barang.</div></div><div class="two-figures"><div class="figure w60"><img src="screenshots/detail/app/barang_create.png" alt="Gambar 32. Form tambah barang."><div class="caption">Gambar 32. Form tambah barang.</div></div><div class="figure w60"><img src="screenshots/detail/app/barang_edit.png" alt="Gambar 33. Form ubah barang."><div class="caption">Gambar 33. Form ubah barang.</div></div></div><div class="figure full"><img src="screenshots/detail/app/margin_index.png" alt="Gambar 34. Daftar margin penjualan."><div class="caption">Gambar 34. Daftar margin penjualan.</div></div><div class="two-figures"><div class="figure w60"><img src="screenshots/detail/app/margin_create.png" alt="Gambar 35. Form tambah margin."><div class="caption">Gambar 35. Form tambah margin.</div></div><div class="figure w60"><img src="screenshots/detail/app/margin_edit.png" alt="Gambar 36. Form ubah margin."><div class="caption">Gambar 36. Form ubah margin.</div></div></div>
+<h2>8.3 Pengadaan</h2>
+<p>Pengadaan membuat header PO dan detail barang. Total dihitung database setelah detail masuk.</p>
+<div class="code"><div class="code-label">app/Http/Controllers/PengadaanController.php:35-80 — store()</div><pre>    public function store(Request $request)
+    {
+        $items = collect($request-&gt;input('items', []))
+            -&gt;filter(fn ($baris) =&gt; filled($baris['idbarang'] ?? null))
+            -&gt;values()
+            -&gt;all();
+        $request-&gt;merge(['items' =&gt; $items]);
+
+        $data = $request-&gt;validate([
+            'idvendor' =&gt; ['required', 'integer', 'exists:vendor,idvendor'],
+            'ppn_persen' =&gt; ['required', 'numeric', 'between:0,100'],
+            'catatan' =&gt; ['nullable', 'max:255'],
+            'items' =&gt; ['required', 'array', 'min:1'],
+            'items.*.idbarang' =&gt; ['required', 'integer', 'distinct', 'exists:barang,idbarang'],
+            'items.*.jumlah' =&gt; ['required', 'integer', 'min:1'],
+            'items.*.harga_satuan' =&gt; ['required', 'integer', 'min:0'],
+        ], [
+            'items.required' =&gt; 'Tambahkan minimal satu barang.',
+            'items.*.idbarang.distinct' =&gt; 'Barang yang sama tidak boleh dipilih dua kali.',
+        ]);
+
+        $id = null;
+
+        try {
+            DB::transaction(function () use ($data, &amp;$id) {
+                $userId = $this-&gt;currentUserId();
+                DB::statement('SET @app_user = ?', [$this-&gt;currentUsername()]);
+
+                DB::statement('CALL sp_buat_pengadaan(?, ?, ?, ?, @id_pengadaan)', [
+                    $userId, $data['idvendor'], $data['ppn_persen'], $data['catatan'] ?? null,
+                ]);
+                $id = (int) DB::selectOne('SELECT @id_pengadaan AS id', [], false)-&gt;id;
+
+                foreach ($data['items'] as $item) {
+                    DB::statement('CALL sp_tambah_detail_pengadaan(?, ?, ?, ?)', [
+                        $id, $item['idbarang'], $item['jumlah'], $item['harga_satuan'],
+                    ]);
+                }
+            });
+        } catch (QueryException $e) {
+            return back()-&gt;withInput()-&gt;with('error', $this-&gt;galat($e));
+        }
+
+        return redirect()-&gt;route('admin.pengadaan.show', $id)
+            -&gt;with('success', 'Pengadaan berhasil dibuat.');
+    }</pre></div><div class="figure full"><img src="screenshots/detail/app/pengadaan_index.png" alt="Gambar 37. Daftar pengadaan."><div class="caption">Gambar 37. Daftar pengadaan.</div></div><div class="figure full"><img src="screenshots/app/app_pengadaan_create.png" alt="Gambar 38. Form tambah pengadaan."><div class="caption">Gambar 38. Form tambah pengadaan.</div></div><div class="figure full"><img src="screenshots/app/app_pengadaan_show.png" alt="Gambar 39. Detail pengadaan dan form terima."><div class="caption">Gambar 39. Detail pengadaan dan form terima.</div></div><div class="figure w75"><img src="screenshots/detail/query/q_view_pengadaan.png" alt="Gambar 40. View v_pengadaan pada db_penjualan."><div class="caption">Gambar 40. View v_pengadaan pada db_penjualan.</div></div><div class="figure w75"><img src="screenshots/query/q_pengadaan_1.png" alt="Gambar 41. Tabel pengadaan pada db_penjualan."><div class="caption">Gambar 41. Tabel pengadaan pada db_penjualan.</div></div>
+<h2>8.4 Penerimaan</h2>
+<p>Penerimaan menambah stok, memperbarui harga pokok, dan mencatat log harga melalui trigger.</p>
+<div class="code"><div class="code-label">app/Http/Controllers/PengadaanController.php:93-137 — terima()</div><pre>    public function terima(Request $request, string $id)
+    {
+        $items = collect($request-&gt;input('items', []))
+            -&gt;filter(fn ($baris) =&gt; (int) ($baris['jumlah'] ?? 0) &gt; 0)
+            -&gt;values()
+            -&gt;all();
+        $request-&gt;merge(['items' =&gt; $items]);
+
+        $data = $request-&gt;validate([
+            'catatan' =&gt; ['nullable', 'max:255'],
+            'items' =&gt; ['required', 'array', 'min:1'],
+            'items.*.idbarang' =&gt; ['required', 'integer', 'exists:barang,idbarang'],
+            'items.*.jumlah' =&gt; ['required', 'integer', 'min:1'],
+            'items.*.harga_satuan' =&gt; ['required', 'integer', 'min:0'],
+        ], [
+            'items.required' =&gt; 'Isi minimal satu jumlah terima.',
+        ]);
+
+        $idpenerimaan = null;
+
+        try {
+            DB::transaction(function () use ($data, $id, &amp;$idpenerimaan) {
+                $userId = $this-&gt;currentUserId();
+                DB::statement('SET @app_user = ?', [$this-&gt;currentUsername()]);
+
+                DB::statement('CALL sp_buat_penerimaan(?, ?, ?, @id_penerimaan)', [
+                    $id, $userId, $data['catatan'] ?? null,
+                ]);
+                $idpenerimaan = (int) DB::selectOne('SELECT @id_penerimaan AS id', [], false)-&gt;id;
+
+                foreach ($data['items'] as $item) {
+                    DB::statement('CALL sp_tambah_detail_penerimaan(?, ?, ?, ?)', [
+                        $idpenerimaan, $item['idbarang'], $item['jumlah'], $item['harga_satuan'],
+                    ]);
+                }
+
+                DB::statement('CALL sp_finalisasi_penerimaan(?)', [$idpenerimaan]);
+            });
+        } catch (QueryException $e) {
+            return back()-&gt;withInput()-&gt;with('error', $this-&gt;galat($e));
+        }
+
+        return redirect()-&gt;route('admin.penerimaan.show', $idpenerimaan)
+            -&gt;with('success', 'Penerimaan berhasil disimpan dan stok sudah masuk.');
+    }</pre></div><div class="figure full"><img src="screenshots/detail/app/penerimaan_index.png" alt="Gambar 42. Daftar penerimaan."><div class="caption">Gambar 42. Daftar penerimaan.</div></div><div class="figure full"><img src="screenshots/app/app_penerimaan_show.png" alt="Gambar 43. Detail penerimaan."><div class="caption">Gambar 43. Detail penerimaan.</div></div><div class="figure w75"><img src="screenshots/query/q_penerimaan_2.png" alt="Gambar 44. Query detail penerimaan pada db_penjualan."><div class="caption">Gambar 44. Query detail penerimaan pada db_penjualan.</div></div><div class="figure w75"><img src="screenshots/query/q_penerimaan_1.png" alt="Gambar 45. Query header penerimaan pada db_penjualan."><div class="caption">Gambar 45. Query header penerimaan pada db_penjualan.</div></div>
+<h2>8.5 Retur Vendor</h2>
+<p>Retur mengurangi stok dan divalidasi terhadap sisa penerimaan.</p>
+<div class="code"><div class="code-label">app/Http/Controllers/ReturController.php:41-86 — store()</div><pre>    public function store(Request $request)
+    {
+        $items = collect($request-&gt;input('items', []))
+            -&gt;filter(fn ($baris) =&gt; (int) ($baris['jumlah'] ?? 0) &gt; 0)
+            -&gt;values()
+            -&gt;all();
+        $request-&gt;merge(['items' =&gt; $items]);
+
+        $data = $request-&gt;validate([
+            'idpenerimaan' =&gt; ['required', 'integer', 'exists:penerimaan,idpenerimaan'],
+            'catatan' =&gt; ['nullable', 'max:255'],
+            'items' =&gt; ['required', 'array', 'min:1'],
+            'items.*.iddetail_penerimaan' =&gt; ['required', 'integer', 'distinct', 'exists:detail_penerimaan,iddetail_penerimaan'],
+            'items.*.jumlah' =&gt; ['required', 'integer', 'min:1'],
+            'items.*.alasan' =&gt; ['nullable', 'max:200'],
+        ], [
+            'items.required' =&gt; 'Isi minimal satu jumlah retur.',
+        ]);
+
+        $idretur = null;
+
+        try {
+            DB::transaction(function () use ($data, &amp;$idretur) {
+                $userId = $this-&gt;currentUserId();
+                DB::statement('SET @app_user = ?', [$this-&gt;currentUsername()]);
+
+                DB::statement('CALL sp_buat_retur(?, ?, ?, @id_retur)', [
+                    $data['idpenerimaan'], $userId, $data['catatan'] ?? null,
+                ]);
+                $idretur = (int) DB::selectOne('SELECT @id_retur AS id', [], false)-&gt;id;
+
+                foreach ($data['items'] as $item) {
+                    DB::statement('CALL sp_tambah_detail_retur(?, ?, ?, ?)', [
+                        $idretur, $item['iddetail_penerimaan'], $item['jumlah'], $item['alasan'] ?? null,
+                    ]);
+                }
+
+                DB::statement('CALL sp_finalisasi_retur(?)', [$idretur]);
+            });
+        } catch (QueryException $e) {
+            return back()-&gt;withInput()-&gt;with('error', $this-&gt;galat($e));
+        }
+
+        return redirect()-&gt;route('admin.retur.show', $idretur)
+            -&gt;with('success', 'Retur berhasil disimpan dan stok sudah keluar.');
+    }</pre></div><div class="figure full"><img src="screenshots/detail/app/retur_index.png" alt="Gambar 46. Daftar retur."><div class="caption">Gambar 46. Daftar retur.</div></div><div class="figure full"><img src="screenshots/app/app_retur_create.png" alt="Gambar 47. Form retur vendor."><div class="caption">Gambar 47. Form retur vendor.</div></div><div class="figure full"><img src="screenshots/app/app_retur_show.png" alt="Gambar 48. Detail retur."><div class="caption">Gambar 48. Detail retur.</div></div><div class="figure w75"><img src="screenshots/query/q_retur_2.png" alt="Gambar 49. Query detail retur pada db_penjualan."><div class="caption">Gambar 49. Query detail retur pada db_penjualan.</div></div><div class="figure w75"><img src="screenshots/query/q_retur_1.png" alt="Gambar 50. Query header retur pada db_penjualan."><div class="caption">Gambar 50. Query header retur pada db_penjualan.</div></div>
+<h2>8.6 Penjualan</h2>
+<p>Penjualan menghitung harga jual, diskon, PPN, total, pembayaran, kembalian, HPP, dan laba.</p>
+<div class="code"><div class="code-label">app/Http/Controllers/PenjualanController.php:58-112 — store()</div><pre>    public function store(Request $request)
+    {
+        $prefix = str_starts_with($request-&gt;route()-&gt;getName(), 'kasir.') ? 'kasir' : 'admin';
+
+        $items = collect($request-&gt;input('items', []))
+            -&gt;filter(fn ($baris) =&gt; filled($baris['idbarang'] ?? null))
+            -&gt;values()
+            -&gt;all();
+        $request-&gt;merge(['items' =&gt; $items]);
+
+        $data = $request-&gt;validate([
+            'idmargin_penjualan' =&gt; ['required', 'integer', 'exists:margin_penjualan,idmargin_penjualan'],
+            'ppn_persen' =&gt; ['required', 'numeric', 'between:0,100'],
+            'diskon_persen' =&gt; ['required', 'numeric', 'between:0,100'],
+            'metode_bayar' =&gt; ['required', 'in:Tunai,Transfer,Kartu'],
+            'jumlah_bayar' =&gt; ['required', 'integer', 'min:0'],
+            'catatan' =&gt; ['nullable', 'max:255'],
+            'items' =&gt; ['required', 'array', 'min:1'],
+            'items.*.idbarang' =&gt; ['required', 'integer', 'distinct', 'exists:barang,idbarang'],
+            'items.*.jumlah' =&gt; ['required', 'integer', 'min:1'],
+        ], [
+            'items.required' =&gt; 'Tambahkan minimal satu barang.',
+            'items.*.idbarang.distinct' =&gt; 'Barang yang sama tidak boleh dipilih dua kali.',
+        ]);
+
+        $id = null;
+
+        try {
+            DB::transaction(function () use ($data, &amp;$id) {
+                $userId = $this-&gt;currentUserId();
+                DB::statement('SET @app_user = ?', [$this-&gt;currentUsername()]);
+
+                DB::statement('CALL sp_buat_penjualan(?, ?, ?, ?, ?, ?, @id_penjualan)', [
+                    $userId, $data['idmargin_penjualan'], $data['ppn_persen'],
+                    $data['diskon_persen'], $data['metode_bayar'], $data['catatan'] ?? null,
+                ]);
+                $id = (int) DB::selectOne('SELECT @id_penjualan AS id', [], false)-&gt;id;
+
+                foreach ($data['items'] as $item) {
+                    DB::statement('CALL sp_tambah_detail_penjualan(?, ?, ?)', [
+                        $id, $item['idbarang'], $item['jumlah'],
+                    ]);
+                }
+
+                DB::statement('CALL sp_finalisasi_penjualan(?, ?, ?)', [
+                    $id, $data['metode_bayar'], $data['jumlah_bayar'],
+                ]);
+            });
+        } catch (QueryException $e) {
+            return back()-&gt;withInput()-&gt;with('error', $this-&gt;galat($e));
+        }
+
+        return redirect()-&gt;route($prefix . '.penjualan.show', $id)
+            -&gt;with('success', 'Penjualan berhasil disimpan.');
+    }</pre></div><div class="figure full"><img src="screenshots/detail/app/penjualan_index.png" alt="Gambar 51. Daftar penjualan."><div class="caption">Gambar 51. Daftar penjualan.</div></div><div class="figure full"><img src="screenshots/app/app_pos.png" alt="Gambar 52. Form transaksi penjualan."><div class="caption">Gambar 52. Form transaksi penjualan.</div></div><div class="figure full"><img src="screenshots/app/app_penjualan_show.png" alt="Gambar 53. Struk penjualan."><div class="caption">Gambar 53. Struk penjualan.</div></div><div class="figure w75"><img src="screenshots/query/q_penjualan_2.png" alt="Gambar 54. Query detail penjualan pada db_penjualan."><div class="caption">Gambar 54. Query detail penjualan pada db_penjualan.</div></div><div class="figure w75"><img src="screenshots/query/q_penjualan_1.png" alt="Gambar 55. Query header penjualan pada db_penjualan."><div class="caption">Gambar 55. Query header penjualan pada db_penjualan.</div></div>
+<h2>8.7 Stok, Kartu Stok, Riwayat Harga, dan Laporan</h2>
+<p>Stok dibaca dari view yang memanggil function. Kartu stok menampilkan mutasi M/J/R/K. Riwayat harga berasal dari log harga. Laporan memakai query agregat tabel transaksi.</p>
+<div class="code"><div class="code-label">app/Http/Controllers/StokController.php:10-29 — index()</div><pre>    public function index(Request $request)
+    {
+        $q = trim((string) $request-&gt;input('q'));
+        $sql = 'SELECT * FROM v_stok_barang WHERE 1 = 1';
+        $bindings = [];
+
+        if ($q !== '') {
+            $sql .= ' AND (nama_barang LIKE ? OR satuan LIKE ?)';
+            $bindings[] = '%' . $q . '%';
+            $bindings[] = '%' . $q . '%';
+        }
+
+        if ($request-&gt;boolean('low')) {
+            $sql .= ' AND stok &lt;= 5';
+        }
+
+        $baris = DB::select($sql . ' ORDER BY stok ASC, nama_barang ASC', $bindings);
+
+        return view('stok.index', compact('baris', 'q'));
+    }</pre></div><div class="figure full"><img src="screenshots/app/app_stok.png" alt="Gambar 56. Halaman stok barang."><div class="caption">Gambar 56. Halaman stok barang.</div></div><div class="figure full"><img src="screenshots/app/app_kartu.png" alt="Gambar 57. Kartu stok barang."><div class="caption">Gambar 57. Kartu stok barang.</div></div><div class="figure full"><img src="screenshots/app/app_harga.png" alt="Gambar 58. Halaman riwayat harga."><div class="caption">Gambar 58. Halaman riwayat harga.</div></div><div class="figure full"><img src="screenshots/detail/app/laporan.png" alt="Gambar 59. Halaman laporan/rekap penjualan."><div class="caption">Gambar 59. Halaman laporan/rekap penjualan.</div></div><div class="figure w75"><img src="screenshots/query/q_stok_1.png" alt="Gambar 60. View v_stok_barang pada db_penjualan."><div class="caption">Gambar 60. View v_stok_barang pada db_penjualan.</div></div><div class="figure w75"><img src="screenshots/query/q_stok_2.png" alt="Gambar 61. View v_dashboard_ringkasan pada db_penjualan."><div class="caption">Gambar 61. View v_dashboard_ringkasan pada db_penjualan.</div></div><div class="figure w75"><img src="screenshots/query/q_kartu_1.png" alt="Gambar 62. Tabel kartu_stok pada db_penjualan."><div class="caption">Gambar 62. Tabel kartu_stok pada db_penjualan.</div></div><div class="figure w75"><img src="screenshots/query/q_kartu_2.png" alt="Gambar 63. Tabel log_harga_barang pada db_penjualan."><div class="caption">Gambar 63. Tabel log_harga_barang pada db_penjualan.</div></div>
+</div><div class="chapter"><h1 class="chapter-title">BAB IX<br>PENGUJIAN, LINK GITHUB, DAN PENUTUP</h1>
+<h2>9.1 Pengujian</h2>
+<p>Pengujian otomatis dijalankan dengan perintah:</p>
+<div class="code"><div class="code-label">Perintah pengujian</div><pre>php artisan test --configuration=phpunit.mysql.xml --testsuite=Feature</pre></div>
+<p>Hasil pengujian: <b>20 test lulus</b> dengan <b>180 assertion</b>. Pengujian mencakup login empat role, penolakan role OB, batas akses Admin Gudang dan Manager, filter riwayat kasir, alur pengadaan, penerimaan, retur, penjualan, pembatalan, serta CRUD master.</p>
+
+<h2>9.2 Link GitHub</h2>
+<p>Repositori program:</p>
+<p><b>[LINK GITHUB]</b></p>
+
+<h2>9.3 Kesimpulan</h2>
+<p>Aplikasi Toko Kita menggunakan PHP sebagai pengatur alur dan MariaDB sebagai pelaksana aturan bisnis. DDL, DML, view master, trigger, stored procedure, dan function saling terhubung: controller memanggil procedure, trigger menjaga validasi dan efek samping, function menghitung nilai turunan, dan view menyiapkan data untuk Blade.</p>
+<p>Dengan pemisahan ini, stok selalu berasal dari kartu stok, total transaksi dihitung ulang oleh database, harga jual dan PPN konsisten, serta laporan lama tetap benar karena margin dan harga pokok disimpan sebagai snapshot.</p>
+
+<div class="signature">
+Surabaya, 18 Desember 2026<br><br><br>
+<b>Ib Gd Kanaka Phryananta Manuaba</b><br>
+NIM 434251064
+</div>
+</div>
+<div class="chapter">
+<h1 class="chapter-title">LAMPIRAN A<br>DAFTAR ROUTE APLIKASI</h1>
+<p>Tabel berikut diambil dari <i>php artisan route:list --json</i>. Kolom role hanya menampilkan middleware role; middleware web dan auth.custom tetap aktif pada route aplikasi.</p>
+<table class="route"><thead><tr><th>Method</th><th>URI</th><th>Nama Route</th><th>Controller</th><th>Role</th></tr></thead><tbody><tr><td>GET|HEAD</td><td>//</td><td>home</td><td>HomeController</td><td>—</td></tr><tr><td>GET|HEAD</td><td>/admin</td><td>admin.dashboard</td><td>AdminDashboardController</td><td>role:1,3,4</td></tr><tr><td>GET|HEAD</td><td>/admin/data</td><td>admin.explorer</td><td>DashboardController</td><td>role:1</td></tr><tr><td>GET|HEAD</td><td>/admin/kartu-stok</td><td>admin.kartu.index</td><td>StokController@kartu</td><td>role:1,3,4</td></tr><tr><td>GET|HEAD</td><td>/admin/laporan</td><td>admin.laporan.index</td><td>LaporanController@index</td><td>role:1,4</td></tr><tr><td>GET|HEAD</td><td>/admin/penerimaan</td><td>admin.penerimaan.index</td><td>PenerimaanController@index</td><td>role:1,3,4</td></tr><tr><td>GET|HEAD</td><td>/admin/penerimaan/{penerimaan}</td><td>admin.penerimaan.show</td><td>PenerimaanController@show</td><td>role:1,3,4</td></tr><tr><td>GET|HEAD</td><td>/admin/pengadaan</td><td>admin.pengadaan.index</td><td>PengadaanController@index</td><td>role:1,3,4</td></tr><tr><td>POST</td><td>/admin/pengadaan</td><td>admin.pengadaan.store</td><td>PengadaanController@store</td><td>role:1,3,4; role:1,3</td></tr><tr><td>GET|HEAD</td><td>/admin/pengadaan/create</td><td>admin.pengadaan.create</td><td>PengadaanController@create</td><td>role:1,3,4; role:1,3</td></tr><tr><td>GET|HEAD</td><td>/admin/pengadaan/{pengadaan}</td><td>admin.pengadaan.show</td><td>PengadaanController@show</td><td>role:1,3,4</td></tr><tr><td>POST</td><td>/admin/pengadaan/{pengadaan}/batal</td><td>admin.pengadaan.batal</td><td>PengadaanController@batal</td><td>role:1,3,4; role:1,3</td></tr><tr><td>POST</td><td>/admin/pengadaan/{pengadaan}/terima</td><td>admin.pengadaan.terima</td><td>PengadaanController@terima</td><td>role:1,3,4; role:1,3</td></tr><tr><td>GET|HEAD</td><td>/admin/penjualan</td><td>admin.penjualan.index</td><td>PenjualanController@index</td><td>role:1,3,4; role:1,4</td></tr><tr><td>GET|HEAD</td><td>/admin/penjualan/{penjualan}</td><td>admin.penjualan.show</td><td>PenjualanController@show</td><td>role:1,3,4; role:1,4</td></tr><tr><td>POST</td><td>/admin/penjualan/{penjualan}/batal</td><td>admin.penjualan.batal</td><td>PenjualanController@batal</td><td>role:1,3,4; role:1</td></tr><tr><td>GET|HEAD</td><td>/admin/retur</td><td>admin.retur.index</td><td>ReturController@index</td><td>role:1,3,4</td></tr><tr><td>POST</td><td>/admin/retur</td><td>admin.retur.store</td><td>ReturController@store</td><td>role:1,3,4; role:1,3</td></tr><tr><td>GET|HEAD</td><td>/admin/retur/create</td><td>admin.retur.create</td><td>ReturController@create</td><td>role:1,3,4; role:1,3</td></tr><tr><td>GET|HEAD</td><td>/admin/retur/{retur}</td><td>admin.retur.show</td><td>ReturController@show</td><td>role:1,3,4</td></tr><tr><td>POST</td><td>/admin/retur/{retur}/batal</td><td>admin.retur.batal</td><td>ReturController@batal</td><td>role:1,3,4; role:1,3</td></tr><tr><td>GET|HEAD</td><td>/admin/riwayat-harga</td><td>admin.harga.index</td><td>StokController@harga</td><td>role:1,3,4</td></tr><tr><td>GET|HEAD</td><td>/admin/stok</td><td>admin.stok.index</td><td>StokController@index</td><td>role:1,3,4</td></tr><tr><td>GET|HEAD</td><td>/barang</td><td>barang.index</td><td>BarangController@index</td><td>role:1</td></tr><tr><td>POST</td><td>/barang</td><td>barang.store</td><td>BarangController@store</td><td>role:1</td></tr><tr><td>GET|HEAD</td><td>/barang/create</td><td>barang.create</td><td>BarangController@create</td><td>role:1</td></tr><tr><td>PUT|PATCH</td><td>/barang/{barang}</td><td>barang.update</td><td>BarangController@update</td><td>role:1</td></tr><tr><td>DELETE</td><td>/barang/{barang}</td><td>barang.destroy</td><td>BarangController@destroy</td><td>role:1</td></tr><tr><td>GET|HEAD</td><td>/barang/{barang}/edit</td><td>barang.edit</td><td>BarangController@edit</td><td>role:1</td></tr><tr><td>GET|HEAD|POST|PUT|PATCH|DELETE|OPTIONS|QUERY</td><td>/dashboard</td><td>—</td><td>Illuminate/Routing/RedirectController</td><td>—</td></tr><tr><td>GET|HEAD</td><td>/kasir</td><td>kasir.dashboard</td><td>KasirController</td><td>role:1,2</td></tr><tr><td>POST</td><td>/kasir/penjualan</td><td>kasir.penjualan.store</td><td>PenjualanController@store</td><td>role:1,2</td></tr><tr><td>GET|HEAD</td><td>/kasir/penjualan</td><td>kasir.penjualan.index</td><td>PenjualanController@index</td><td>role:1,2</td></tr><tr><td>GET|HEAD</td><td>/kasir/penjualan/baru</td><td>kasir.penjualan.create</td><td>PenjualanController@create</td><td>role:1,2</td></tr><tr><td>GET|HEAD</td><td>/kasir/penjualan/{penjualan}</td><td>kasir.penjualan.show</td><td>PenjualanController@show</td><td>role:1,2</td></tr><tr><td>GET|HEAD</td><td>/kasir/stok</td><td>kasir.stok.index</td><td>StokController@index</td><td>role:1,2</td></tr><tr><td>GET|HEAD</td><td>/login</td><td>login</td><td>LoginController@show</td><td>—</td></tr><tr><td>POST</td><td>/login</td><td>login.attempt</td><td>LoginController@login</td><td>—</td></tr><tr><td>POST</td><td>/logout</td><td>logout</td><td>LoginController@logout</td><td>—</td></tr><tr><td>GET|HEAD</td><td>/margin</td><td>margin.index</td><td>MasterController@index</td><td>role:1</td></tr><tr><td>POST</td><td>/margin</td><td>margin.store</td><td>MasterController@store</td><td>role:1</td></tr><tr><td>GET|HEAD</td><td>/margin/create</td><td>margin.create</td><td>MasterController@create</td><td>role:1</td></tr><tr><td>PUT|PATCH</td><td>/margin/{margin}</td><td>margin.update</td><td>MasterController@update</td><td>role:1</td></tr><tr><td>DELETE</td><td>/margin/{margin}</td><td>margin.destroy</td><td>MasterController@destroy</td><td>role:1</td></tr><tr><td>GET|HEAD</td><td>/margin/{margin}/edit</td><td>margin.edit</td><td>MasterController@edit</td><td>role:1</td></tr><tr><td>GET|HEAD</td><td>/role</td><td>role.index</td><td>MasterController@index</td><td>role:1</td></tr><tr><td>POST</td><td>/role</td><td>role.store</td><td>MasterController@store</td><td>role:1</td></tr><tr><td>GET|HEAD</td><td>/role/create</td><td>role.create</td><td>MasterController@create</td><td>role:1</td></tr><tr><td>PUT|PATCH</td><td>/role/{role}</td><td>role.update</td><td>MasterController@update</td><td>role:1</td></tr><tr><td>DELETE</td><td>/role/{role}</td><td>role.destroy</td><td>MasterController@destroy</td><td>role:1</td></tr><tr><td>GET|HEAD</td><td>/role/{role}/edit</td><td>role.edit</td><td>MasterController@edit</td><td>role:1</td></tr><tr><td>GET|HEAD</td><td>/satuan</td><td>satuan.index</td><td>MasterController@index</td><td>role:1</td></tr><tr><td>POST</td><td>/satuan</td><td>satuan.store</td><td>MasterController@store</td><td>role:1</td></tr><tr><td>GET|HEAD</td><td>/satuan/create</td><td>satuan.create</td><td>MasterController@create</td><td>role:1</td></tr><tr><td>PUT|PATCH</td><td>/satuan/{satuan}</td><td>satuan.update</td><td>MasterController@update</td><td>role:1</td></tr><tr><td>DELETE</td><td>/satuan/{satuan}</td><td>satuan.destroy</td><td>MasterController@destroy</td><td>role:1</td></tr><tr><td>GET|HEAD</td><td>/satuan/{satuan}/edit</td><td>satuan.edit</td><td>MasterController@edit</td><td>role:1</td></tr><tr><td>GET|HEAD</td><td>/user</td><td>user.index</td><td>MasterController@index</td><td>role:1</td></tr><tr><td>POST</td><td>/user</td><td>user.store</td><td>MasterController@store</td><td>role:1</td></tr><tr><td>GET|HEAD</td><td>/user/create</td><td>user.create</td><td>MasterController@create</td><td>role:1</td></tr><tr><td>PUT|PATCH</td><td>/user/{user}</td><td>user.update</td><td>MasterController@update</td><td>role:1</td></tr><tr><td>DELETE</td><td>/user/{user}</td><td>user.destroy</td><td>MasterController@destroy</td><td>role:1</td></tr><tr><td>GET|HEAD</td><td>/user/{user}/edit</td><td>user.edit</td><td>MasterController@edit</td><td>role:1</td></tr><tr><td>GET|HEAD</td><td>/vendor</td><td>vendor.index</td><td>MasterController@index</td><td>role:1</td></tr><tr><td>POST</td><td>/vendor</td><td>vendor.store</td><td>MasterController@store</td><td>role:1</td></tr><tr><td>GET|HEAD</td><td>/vendor/create</td><td>vendor.create</td><td>MasterController@create</td><td>role:1</td></tr><tr><td>PUT|PATCH</td><td>/vendor/{vendor}</td><td>vendor.update</td><td>MasterController@update</td><td>role:1</td></tr><tr><td>DELETE</td><td>/vendor/{vendor}</td><td>vendor.destroy</td><td>MasterController@destroy</td><td>role:1</td></tr><tr><td>GET|HEAD</td><td>/vendor/{vendor}/edit</td><td>vendor.edit</td><td>MasterController@edit</td><td>role:1</td></tr></tbody></table>
+</div>
+
+<div class="chapter">
+<h1 class="chapter-title">LAMPIRAN B<br>DAFTAR OBJEK DATABASE</h1>
+<p>Seluruh function, stored procedure, dan trigger berada pada file <i>database/sql/db_penjualan_full.sql</i>. Rentang baris menunjukkan lokasi definisinya.</p>
+<table class=""><thead><tr><th>Jenis</th><th>Nama</th><th>Baris</th><th>Fungsi</th></tr></thead><tbody><tr><td>FUNCTION</td><td><b>fn_hitung_diskon</b></td><td>301–312</td><td>Menghitung diskon dari total dan persen.</td></tr><tr><td>FUNCTION</td><td><b>fn_harga_jual</b></td><td>317–328</td><td>Menghitung harga jual dari HPP dan margin.</td></tr><tr><td>FUNCTION</td><td><b>fn_stok_barang</b></td><td>333–343</td><td>Menghitung saldo stok dari kartu stok.</td></tr><tr><td>FUNCTION</td><td><b>fn_total_terjual</b></td><td>348–360</td><td>Menghitung total qty terjual.</td></tr><tr><td>FUNCTION</td><td><b>fn_total_diterima</b></td><td>365–377</td><td>Menghitung total qty diterima.</td></tr><tr><td>FUNCTION</td><td><b>fn_total_retur</b></td><td>382–395</td><td>Menghitung total qty retur.</td></tr><tr><td>FUNCTION</td><td><b>fn_sisa_pengadaan</b></td><td>400–419</td><td>Menghitung sisa PO.</td></tr><tr><td>FUNCTION</td><td><b>fn_sisa_retur</b></td><td>424–441</td><td>Menghitung sisa retur.</td></tr><tr><td>PROCEDURE</td><td><b>sp_tambah_barang</b></td><td>641–673</td><td>Menambah barang.</td></tr><tr><td>PROCEDURE</td><td><b>sp_ubah_barang</b></td><td>678–714</td><td>Mengubah barang.</td></tr><tr><td>PROCEDURE</td><td><b>sp_update_harga_barang</b></td><td>719–731</td><td>Mengubah harga barang langsung.</td></tr><tr><td>PROCEDURE</td><td><b>sp_recalc_pengadaan</b></td><td>736–753</td><td>Menghitung ulang total PO.</td></tr><tr><td>PROCEDURE</td><td><b>sp_recalc_penerimaan</b></td><td>758–764</td><td>Menghitung ulang total penerimaan.</td></tr><tr><td>PROCEDURE</td><td><b>sp_recalc_retur</b></td><td>769–775</td><td>Menghitung ulang total retur.</td></tr><tr><td>PROCEDURE</td><td><b>sp_recalc_penjualan</b></td><td>780–803</td><td>Menghitung ulang total penjualan.</td></tr><tr><td>PROCEDURE</td><td><b>sp_buat_pengadaan</b></td><td>808–829</td><td>Membuat header PO.</td></tr><tr><td>PROCEDURE</td><td><b>sp_tambah_detail_pengadaan</b></td><td>834–875</td><td>Menambah detail PO.</td></tr><tr><td>PROCEDURE</td><td><b>sp_buat_penerimaan</b></td><td>880–908</td><td>Membuat header penerimaan.</td></tr><tr><td>PROCEDURE</td><td><b>sp_tambah_detail_penerimaan</b></td><td>913–960</td><td>Menambah detail penerimaan.</td></tr><tr><td>PROCEDURE</td><td><b>sp_finalisasi_penerimaan</b></td><td>965–998</td><td>Finalisasi penerimaan.</td></tr><tr><td>PROCEDURE</td><td><b>sp_terima_pengadaan</b></td><td>1003–1032</td><td>Procedure contoh/legacy.</td></tr><tr><td>PROCEDURE</td><td><b>sp_buat_retur</b></td><td>1037–1057</td><td>Membuat header retur.</td></tr><tr><td>PROCEDURE</td><td><b>sp_tambah_detail_retur</b></td><td>1062–1106</td><td>Menambah detail retur.</td></tr><tr><td>PROCEDURE</td><td><b>sp_finalisasi_retur</b></td><td>1111–1120</td><td>Finalisasi retur.</td></tr><tr><td>PROCEDURE</td><td><b>sp_buat_penjualan</b></td><td>1125–1160</td><td>Membuat header penjualan.</td></tr><tr><td>PROCEDURE</td><td><b>sp_tambah_detail_penjualan</b></td><td>1165–1216</td><td>Menambah detail penjualan.</td></tr><tr><td>PROCEDURE</td><td><b>sp_finalisasi_penjualan</b></td><td>1221–1254</td><td>Finalisasi penjualan.</td></tr><tr><td>PROCEDURE</td><td><b>sp_batalkan_pengadaan</b></td><td>1259–1273</td><td>Membatalkan PO.</td></tr><tr><td>PROCEDURE</td><td><b>sp_batalkan_penjualan</b></td><td>1278–1295</td><td>Membatalkan penjualan.</td></tr><tr><td>PROCEDURE</td><td><b>sp_batalkan_retur</b></td><td>1300–1318</td><td>Membatalkan retur.</td></tr><tr><td>TRIGGER</td><td><b>trg_margin_bi_validasi</b></td><td>1327–1336</td><td>Validasi margin sebelum insert.</td></tr><tr><td>TRIGGER</td><td><b>trg_margin_bu_validasi</b></td><td>1341–1350</td><td>Validasi margin sebelum update.</td></tr><tr><td>TRIGGER</td><td><b>trg_barang_bi_validasi</b></td><td>1355–1364</td><td>Validasi barang sebelum insert.</td></tr><tr><td>TRIGGER</td><td><b>trg_barang_bu_validasi</b></td><td>1369–1378</td><td>Validasi barang sebelum update.</td></tr><tr><td>TRIGGER</td><td><b>trg_barang_au_log_harga</b></td><td>1383–1391</td><td>Mencatat log harga setelah update.</td></tr><tr><td>TRIGGER</td><td><b>trg_detail_pengadaan_bi</b></td><td>1396–1414</td><td>Subtotal dan validasi detail PO.</td></tr><tr><td>TRIGGER</td><td><b>trg_detail_pengadaan_bu</b></td><td>1419–1440</td><td>Validasi perubahan detail PO.</td></tr><tr><td>TRIGGER</td><td><b>trg_detail_pengadaan_bd</b></td><td>1445–1451</td><td>Cegah hapus detail PO.</td></tr><tr><td>TRIGGER</td><td><b>trg_detail_pengadaan_ai</b></td><td>1456–1460</td><td>Recalc PO setelah detail insert.</td></tr><tr><td>TRIGGER</td><td><b>trg_detail_pengadaan_au</b></td><td>1465–1469</td><td>Recalc PO setelah detail update.</td></tr><tr><td>TRIGGER</td><td><b>trg_detail_pengadaan_ad</b></td><td>1474–1478</td><td>Recalc PO setelah detail delete.</td></tr><tr><td>TRIGGER</td><td><b>trg_detail_penerimaan_bi</b></td><td>1483–1525</td><td>Validasi over-receipt.</td></tr><tr><td>TRIGGER</td><td><b>trg_detail_penerimaan_bu</b></td><td>1530–1534</td><td>Cegah ubah detail penerimaan.</td></tr><tr><td>TRIGGER</td><td><b>trg_detail_penerimaan_bd</b></td><td>1539–1543</td><td>Cegah hapus detail penerimaan.</td></tr><tr><td>TRIGGER</td><td><b>trg_detail_penerimaan_ai</b></td><td>1548–1564</td><td>Stok masuk, HPP, log, recalc.</td></tr><tr><td>TRIGGER</td><td><b>trg_detail_penjualan_bi</b></td><td>1569–1599</td><td>Validasi stok dan harga jual.</td></tr><tr><td>TRIGGER</td><td><b>trg_detail_penjualan_bu</b></td><td>1604–1608</td><td>Cegah ubah detail penjualan.</td></tr><tr><td>TRIGGER</td><td><b>trg_detail_penjualan_bd</b></td><td>1613–1617</td><td>Cegah hapus detail penjualan.</td></tr><tr><td>TRIGGER</td><td><b>trg_detail_penjualan_ai</b></td><td>1622–1628</td><td>Stok keluar dan recalc.</td></tr><tr><td>TRIGGER</td><td><b>trg_detail_retur_bi</b></td><td>1633–1666</td><td>Validasi sisa retur.</td></tr><tr><td>TRIGGER</td><td><b>trg_detail_retur_bu</b></td><td>1671–1675</td><td>Cegah ubah detail retur.</td></tr><tr><td>TRIGGER</td><td><b>trg_detail_retur_bd</b></td><td>1680–1684</td><td>Cegah hapus detail retur.</td></tr><tr><td>TRIGGER</td><td><b>trg_detail_retur_ai</b></td><td>1689–1702</td><td>Stok keluar retur dan recalc.</td></tr><tr><td>TRIGGER</td><td><b>trg_kartu_stok_bi_validasi</b></td><td>1707–1731</td><td>Saldo kartu stok dan cek negatif.</td></tr><tr><td>TRIGGER</td><td><b>trg_kartu_stok_bu</b></td><td>1736–1740</td><td>Cegah ubah kartu stok.</td></tr><tr><td>TRIGGER</td><td><b>trg_kartu_stok_bd</b></td><td>1745–1749</td><td>Cegah hapus kartu stok.</td></tr><tr><td>TRIGGER</td><td><b>trg_pengadaan_bd</b></td><td>1754–1758</td><td>Cegah hapus PO.</td></tr><tr><td>TRIGGER</td><td><b>trg_penerimaan_bd</b></td><td>1763–1767</td><td>Cegah hapus penerimaan.</td></tr><tr><td>TRIGGER</td><td><b>trg_retur_bd</b></td><td>1772–1776</td><td>Cegah hapus retur.</td></tr><tr><td>TRIGGER</td><td><b>trg_penjualan_bd</b></td><td>1781–1785</td><td>Cegah hapus penjualan.</td></tr></tbody></table>
+</div>
+
+<div class="chapter">
+<h1 class="chapter-title">LAMPIRAN C<br>DAFTAR GAMBAR</h1>
+<div class="item">Gambar 1. Query SELECT DATABASE() menunjukkan database aktif db_penjualan.</div><div class="item">Gambar 2. Query SHOW TABLES pada database db_penjualan.</div><div class="item">Gambar 3. Query tabel role dan hasilnya.</div><div class="item">Gambar 4. Query tabel user tanpa menampilkan password.</div><div class="item">Gambar 5. Query tabel barang.</div><div class="item">Gambar 6. Query tabel vendor.</div><div class="item">Gambar 7. Query tabel satuan.</div><div class="item">Gambar 8. Query tabel margin_penjualan.</div><div class="item">Gambar 9. Query view v_penerimaan pada db_penjualan.</div><div class="item">Gambar 10. Query view v_retur pada db_penjualan.</div><div class="item">Gambar 11. Query view v_penjualan pada db_penjualan.</div><div class="item">Gambar 12. Halaman login aplikasi.</div><div class="item">Gambar 13. Dashboard Super Admin dengan sidebar dan menu master.</div><div class="item">Gambar 14. Dashboard Admin Gudang.</div><div class="item">Gambar 15. Dashboard Manager.</div><div class="item">Gambar 16. Dashboard Kasir.</div><div class="item">Gambar 17. Admin Gudang ditolak membuka penjualan.</div><div class="item">Gambar 18. Manager ditolak membuka master.</div><div class="item">Gambar 19. Daftar role.</div><div class="item">Gambar 20. Form tambah role.</div><div class="item">Gambar 21. Form ubah role.</div><div class="item">Gambar 22. Daftar user dan role.</div><div class="item">Gambar 23. Form tambah user.</div><div class="item">Gambar 24. Form ubah user.</div><div class="item">Gambar 25. Daftar satuan.</div><div class="item">Gambar 26. Form tambah satuan.</div><div class="item">Gambar 27. Form ubah satuan.</div><div class="item">Gambar 28. Daftar vendor.</div><div class="item">Gambar 29. Form tambah vendor.</div><div class="item">Gambar 30. Form ubah vendor.</div><div class="item">Gambar 31. Daftar barang.</div><div class="item">Gambar 32. Form tambah barang.</div><div class="item">Gambar 33. Form ubah barang.</div><div class="item">Gambar 34. Daftar margin penjualan.</div><div class="item">Gambar 35. Form tambah margin.</div><div class="item">Gambar 36. Form ubah margin.</div><div class="item">Gambar 37. Daftar pengadaan.</div><div class="item">Gambar 38. Form tambah pengadaan.</div><div class="item">Gambar 39. Detail pengadaan dan form terima.</div><div class="item">Gambar 40. View v_pengadaan pada db_penjualan.</div><div class="item">Gambar 41. Tabel pengadaan pada db_penjualan.</div><div class="item">Gambar 42. Daftar penerimaan.</div><div class="item">Gambar 43. Detail penerimaan.</div><div class="item">Gambar 44. Query detail penerimaan pada db_penjualan.</div><div class="item">Gambar 45. Query header penerimaan pada db_penjualan.</div><div class="item">Gambar 46. Daftar retur.</div><div class="item">Gambar 47. Form retur vendor.</div><div class="item">Gambar 48. Detail retur.</div><div class="item">Gambar 49. Query detail retur pada db_penjualan.</div><div class="item">Gambar 50. Query header retur pada db_penjualan.</div><div class="item">Gambar 51. Daftar penjualan.</div><div class="item">Gambar 52. Form transaksi penjualan.</div><div class="item">Gambar 53. Struk penjualan.</div><div class="item">Gambar 54. Query detail penjualan pada db_penjualan.</div><div class="item">Gambar 55. Query header penjualan pada db_penjualan.</div><div class="item">Gambar 56. Halaman stok barang.</div><div class="item">Gambar 57. Kartu stok barang.</div><div class="item">Gambar 58. Halaman riwayat harga.</div><div class="item">Gambar 59. Halaman laporan/rekap penjualan.</div><div class="item">Gambar 60. View v_stok_barang pada db_penjualan.</div><div class="item">Gambar 61. View v_dashboard_ringkasan pada db_penjualan.</div><div class="item">Gambar 62. Tabel kartu_stok pada db_penjualan.</div><div class="item">Gambar 63. Tabel log_harga_barang pada db_penjualan.</div>
+</div>
+
+<div class="chapter">
+<h1 class="chapter-title">LOGBOOK PROYEK PEMROGRAMAN BASIS DATA</h1>
+<p><b>TAHUN: 2026</b></p>
+<p><b>NAMA/NIM : Ib Gd Kanaka Phryananta Manuaba / 434251064</b></p>
+<table class="logbook">
+<thead><tr><th>No</th><th>Tanggal</th><th>Jam</th><th>Aktivitas</th><th>Kendala</th></tr></thead>
+<tbody><tr><td>1</td><td>08/10/2026</td><td>21:54</td><td>Mengerjakan project UTS PBD dengan mengoneksikan database</td><td>Sempat gagal dalam mengoneksikan database</td></tr><tr><td>2</td><td>15/10/2026</td><td>20:10</td><td>Menyusun rancangan tabel dan DDL database toko</td><td>Ada relasi tabel yang belum sesuai</td></tr><tr><td>3</td><td>23/10/2026</td><td>08:40</td><td>Mengerjakan view untuk data master dan transaksi</td><td>Sempat salah dalam memasukkan join</td></tr><tr><td>4</td><td>29/10/2026</td><td>19:30</td><td>Membuat trigger stok, harga, dan validasi transaksi</td><td>Trigger tidak berjalan karena urutan event salah</td></tr><tr><td>5</td><td>05/11/2026</td><td>20:15</td><td>Membuat stored procedure pengadaan dan penerimaan</td><td>Nilai OUT procedure sempat tidak terbaca</td></tr><tr><td>6</td><td>10/11/2026</td><td>21:00</td><td>Membuat function harga jual, diskon, dan stok</td><td>Hasil pembulatan harga belum sesuai</td></tr><tr><td>7</td><td>14/11/2026</td><td>19:45</td><td>Mengerjakan login, session, dan hak akses role</td><td>Role selain admin/kasir sempat ditolak</td></tr><tr><td>8</td><td>18/11/2026</td><td>20:30</td><td>Mengerjakan CRUD master dan validasi form</td><td>Validasi unik dan foreign key sempat bentrok</td></tr><tr><td>9</td><td>22/11/2026</td><td>21:10</td><td>Mengerjakan alur pengadaan dan penerimaan barang</td><td>Transaksi sempat tidak rollback saat error</td></tr><tr><td>10</td><td>26/11/2026</td><td>19:20</td><td>Mengerjakan retur vendor dan transaksi penjualan</td><td>Stok sempat bernilai negatif saat uji jual</td></tr><tr><td>11</td><td>30/11/2026</td><td>20:40</td><td>Mengerjakan kartu stok, riwayat harga, dan laporan</td><td>Query laporan sempat tidak sama dengan UI</td></tr><tr><td>12</td><td>04/12/2026</td><td>21:25</td><td>Merapikan akses role, sidebar, dan halaman 403</td><td>Menu dan tombol belum sesuai role</td></tr><tr><td>13</td><td>08/12/2026</td><td>19:50</td><td>Melakukan pengujian alur dan perbaikan bug</td><td>Data uji sempat bentrok dengan data contoh</td></tr><tr><td>14</td><td>10/12/2026</td><td>20:15</td><td>Menyusun laporan, screenshot, dan pemeriksaan akhir</td><td>Format tabel dan gambar perlu dirapikan</td></tr></tbody>
+</table>
+</div>
+</div></body></html>

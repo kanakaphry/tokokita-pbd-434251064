@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Dokumentasi Alur Data Aplikasi Toko Kita</title>
+<style>
+  @page {
+    size: A4;
+    margin: 16mm 15mm 18mm 15mm;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1d2723;
+    background: #fff;
+    font-size: 10.6pt;
+    line-height: 1.48;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 0;
+    background: #fff;
+  }
+  .cover {
+    min-height: 258mm;
+    padding: 28mm 20mm 18mm;
+    background: linear-gradient(145deg, #17302b 0%, #24463f 62%, #2d5a4e 100%);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+  .cover:after {
+    content: "";
+    position: absolute;
+    right: -30mm; bottom: -45mm;
+    width: 120mm; height: 120mm;
+    border: 1.4mm solid rgba(201,138,43,.45);
+    border-radius: 50%;
+  }
+  .cover:before {
+    content: "";
+    position: absolute;
+    right: 18mm; top: 20mm;
+    width: 7mm; height: 7mm;
+    border-radius: 50%;
+    background: #c98a2b;
+  }
+  .cover-kicker {
+    font-size: 9pt; letter-spacing: .22em; text-transform: uppercase;
+    color: #f0c37a; font-weight: 700; margin-bottom: 8mm;
+  }
+  .cover h1 {
+    font-size: 30pt; line-height: 1.1; margin: 0 0 5mm;
+    max-width: 150mm; font-weight: 800;
+  }
+  .cover h2 {
+    font-size: 16pt; font-weight: 500; margin: 0 0 6mm;
+    color: #d8e4df; max-width: 150mm;
+  }
+  .cover p {
+    font-size: 11pt; color: #c7d7d1; max-width: 135mm;
+    margin: 0 0 16mm;
+  }
+  .cover-meta {
+    position: absolute; left: 20mm; bottom: 20mm;
+    display: flex; gap: 8mm; flex-wrap: wrap;
+    font-size: 9pt; color: #e8eee9;
+  }
+  .cover-meta span {
+    padding: .7mm 3mm;
+    border: .35mm solid rgba(255,255,255,.28);
+    border-radius: 2mm;
+  }
+  .toc {
+    page-break-after: always;
+    padding: 12mm 0 0;
+  }
+  .toc h2 { margin-top: 0; }
+  .toc-list {
+    columns: 2;
+    column-gap: 12mm;
+    margin-top: 6mm;
+    font-size: 10pt;
+  }
+  .toc-item {
+    break-inside: avoid;
+    padding: 1.4mm 0;
+    border-bottom: .2mm dotted #cfd8d1;
+  }
+  .toc-item b { color: #17302b; }
+  .chapter {
+    page-break-before: always;
+  }
+  h2 {
+    font-size: 16pt; color: #17302b; margin: 0 0 4mm;
+    padding-bottom: 2mm; border-bottom: .6mm solid #c98a2b;
+  }
+  h3 {
+    font-size: 11.5pt; color: #24463f; margin: 5mm 0 2mm;
+    page-break-after: avoid;
+  }
+  h4 {
+    font-size: 10.4pt; color: #17302b; margin: 4mm 0 1.5mm;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 2.4mm; text-align: justify; }
+  ul, ol { margin: 1mm 0 3mm 5mm; padding-left: 4mm; }
+  li { margin: 0 0 1.2mm; }
+  code, .mono {
+    font-family: "Cascadia Mono", Consolas, monospace;
+    background: #eef2ec;
+    color: #24463f;
+    padding: .4mm 1.2mm;
+    border-radius: 1.2mm;
+    font-size: 9.4pt;
+  }
+  .file {
+    font-family: "Cascadia Mono", Consolas, monospace;
+    color: #7a4d11;
+    font-size: 9.4pt;
+  }
+  .note {
+    border-left: 1.2mm solid #c98a2b;
+    background: #fcf6e9;
+    padding: 2.5mm 3.5mm;
+    margin: 3mm 0;
+    font-size: 9.6pt;
+  }
+  .warn {
+    border-left: 1.2mm solid #a4332b;
+    background: #fbefed;
+    padding: 2.5mm 3.5mm;
+    margin: 3mm 0;
+    font-size: 9.6pt;
+  }
+  .ok {
+    border-left: 1.2mm solid #2d6a4f;
+    background: #edf7f1;
+    padding: 2.5mm 3.5mm;
+    margin: 3mm 0;
+    font-size: 9.6pt;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2.5mm 0 4mm;
+    font-size: 8.9pt;
+    page-break-inside: auto;
+  }
+  thead { display: table-header-group; }
+  th {
+    background: #17302b;
+    color: #fff;
+    text-align: left;
+    padding: 2mm 2.2mm;
+    font-weight: 600;
+    border: .2mm solid #17302b;
+  }
+  td {
+    padding: 1.8mm 2.2mm;
+    border: .2mm solid #d9e0da;
+    vertical-align: top;
+  }
+  tr { page-break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #f6f8f4; }
+  .compact td, .compact th { padding: 1.3mm 1.8mm; }
+  .flow {
+    background: #f4f7f1;
+    border: .3mm solid #d6dfd4;
+    border-radius: 2mm;
+    padding: 3.5mm 4mm;
+    margin: 3mm 0;
+    font-size: 9.2pt;
+    page-break-inside: avoid;
+  }
+  .flow-title {
+    font-weight: 700; color: #17302b; margin-bottom: 1.5mm;
+    font-size: 9.6pt;
+  }
+  .flow-row {
+    display: flex; align-items: stretch; gap: 2mm;
+    margin: 1.2mm 0;
+    flex-wrap: wrap;
+  }
+  .box {
+    flex: 1 1 20%;
+    min-width: 24mm;
+    background: #fff;
+    border: .35mm solid #b9c9be;
+    border-top: 1mm solid #c98a2b;
+    border-radius: 1.4mm;
+    padding: 2.2mm 2.4mm;
+    font-size: 8.7pt;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .box b { display: block; color: #17302b; font-size: 9.1pt; margin-bottom: .7mm; }
+  .box code { font-size: 8.2pt; overflow-wrap: anywhere; word-break: break-word; }
+  .arrow {
+    align-self: center; color: #2d6a4f; font-weight: 800; font-size: 12pt;
+    padding: 0 .5mm;
+  }
+  .flow-row .arrow:last-child { display: none; }
+  .pill {
+    display: inline-block;
+    padding: .4mm 2mm;
+    border-radius: 5mm;
+    background: #e8efe9;
+    color: #2d6a4f;
+    font-size: 8.2pt;
+    font-weight: 700;
+    margin: .4mm .4mm .4mm 0;
+  }
+  .pill.amber { background: #fcf1dc; color: #8a5a13; }
+  .pill.red { background: #fbefed; color: #a4332b; }
+  .cover-page, .toc-page { page-break-after: always; }
+  .small { font-size: 8.8pt; color: #66736d; }
+  .keep { page-break-inside: avoid; }
+  .grid2 {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4mm;
+  }
+  .card {
+    border: .3mm solid #d9e0da;
+    border-left: 1.2mm solid #c98a2b;
+    background: #fcfdfb;
+    padding: 3mm 3.5mm;
+    border-radius: 1.5mm;
+  }
+  .card b { color: #17302b; }
+  .kicker {
+    font-size: 8.4pt; text-transform: uppercase; letter-spacing: .12em;
+    color: #7a4d11; font-weight: 700; margin-bottom: 1.2mm;
+  }
+  .footer-note {
+    margin-top: 8mm; padding-top: 2.5mm;
+    border-top: .3mm solid #d9e0da;
+    color: #66736d; font-size: 8.2pt;
+  }
+  .figure {
+    margin: 3.5mm 0 4.5mm;
+    page-break-inside: avoid;
+  }
+  .figure img {
+    display: block;
+    max-width: 100%;
+    max-height: 190mm;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    border: .3mm solid #cfd8d1;
+    border-radius: 1.2mm;
+    background: #fff;
+  }
+  .figure.query img { max-height: 188mm; }
+  .figure .cap {
+    margin-top: 1.6mm;
+    font-size: 8.6pt;
+    color: #4d5b55;
+    text-align: center;
+    line-height: 1.35;
+  }
+  .figure .cap b { color: #17302b; }
+  .figure.w75 { width: 78%; margin-left: auto; margin-right: auto; }
+  .figure.w60 { width: 62%; margin-left: auto; margin-right: auto; }
+  .codebox {
+    background: #0f2622;
+    color: #e8eee9;
+    border-radius: 2mm;
+    padding: 2.8mm 3.2mm;
+    margin: 2.5mm 0 3.5mm;
+    font-family: "Cascadia Mono", Consolas, monospace;
+    font-size: 7.9pt;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    page-break-inside: avoid;
+  }
+  .codebox .fh {
+    display: block;
+    color: #f0c37a;
+    font-weight: 700;
+    font-size: 8.2pt;
+    margin-bottom: 1.4mm;
+    letter-spacing: .02em;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ================= COVER ================= -->
+<div class="cover">
+  <div class="cover-kicker">Dokumentasi Teknis · Project PBD</div>
+  <h1>Alur Data Aplikasi<br>UI &rarr; PHP &rarr; Database &rarr; PHP &rarr; UI</h1>
+  <h2>Sistem Penjualan Toko Kita</h2>
+  <p>Dokumentasi ini memetakan request dari tampilan ke route, controller, stored procedure/trigger, lalu kembali ke PHP dan Blade. Setiap bab memuat diagram alur, file yang dieksekusi, potongan syntax aktual, dan bukti query langsung pada database <b>db_penjualan</b>.</p>
+  <div class="cover-meta">
+    <span>Laravel 13.42 · PHP 8.3</span>
+    <span>MariaDB 10.4 · db_penjualan</span>
+    <span>17 Desember 2026</span>
+  </div>
+</div>
+
+<!-- ================= TOC ================= -->
+<div class="toc">
+  <h2>Daftar Isi</h2>
+  <div class="toc-list">
+    <div class="toc-item"><b>1.</b> Ringkasan Sistem dan Aktor</div>
+    <div class="toc-item"><b>2.</b> Pola Perpindahan Data PHP &harr; Database</div>
+    <div class="toc-item"><b>3.</b> Login dan Master Data (Singkat)</div>
+    <div class="toc-item"><b>4.</b> Pengadaan: PO Masuk ke Database</div>
+    <div class="toc-item"><b>5.</b> Penerimaan: Barang Datang, Stok Masuk</div>
+    <div class="toc-item"><b>6.</b> Retur Vendor: Stok Keluar</div>
+    <div class="toc-item"><b>7.</b> Penjualan: Harga, Stok, Pembayaran</div>
+    <div class="toc-item"><b>8.</b> Stok, Kartu Stok, Riwayat Harga, Rekap</div>
+    <div class="toc-item"><b>9.</b> Alur Lengkap dari Awal sampai Akhir</div>
+    <div class="toc-item"><b>10.</b> Error, SIGNAL, dan Rollback</div>
+    <div class="toc-item"><b>11.</b> Referensi File dan Objek Database</div>
+    <div class="toc-item"><b>12.</b> Penutup</div>
+  </div>
+  <div class="note" style="margin-top:8mm">
+    <b>Catatan tampilan:</b> Menu <b>Data Mentah</b> tetap disembunyikan dari sidebar (hanya Super Admin lewat URL langsung). Menu <b>Laporan</b> tampil untuk Super Admin dan Manager. Sidebar, kartu dashboard, dan tombol aksi menyesuaikan role: Admin Gudang hanya melihat operasional gudang, Manager hanya membaca, dan Kasir hanya melihat riwayat miliknya sendiri.
+  </div>
+
+  <div class="flow" style="margin-top:5mm; font-size:9pt">
+    <div class="flow-title">Cara membaca dokumentasi ini</div>
+    <ul style="margin-bottom:0">
+      <li><b>Alur</b> — diagram perpindahan data pada bab tersebut.</li>
+      <li><b>File</b> — file PHP/Blade yang benar-benar dieksekusi.</li>
+      <li><b>Syntax</b> — potongan kode aktual dari file tersebut, bukan kode contoh.</li>
+      <li><b>Query</b> — screenshot query langsung dengan header <code>Database: db_penjualan</code>.</li>
+      <li><b>Output</b> — data yang kembali ke PHP dan dirender Blade.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= BAB 1 ================= -->
+<div class="chapter">
+  <h2>1. Ringkasan Sistem dan Aktor</h2>
+
+  <p><b>Stack:</b> Laravel 13.42.0, PHP 8.3.30, MariaDB 10.4.32, database <b>db_penjualan</b>. Autentikasi memakai session kustom pada tabel <code>user</code>/<code>role</code>. Transaksi memakai PDO dan stored procedure; Eloquent tidak dipakai untuk transaksi. JavaScript di POS hanya menampilkan preview, bukan menghitung angka final.</p>
+
+  <table class="compact">
+    <thead><tr><th>Komponen</th><th>Nilai</th><th>Keterangan</th></tr></thead>
+    <tbody>
+      <tr><td>Framework</td><td>Laravel 13.42.0</td><td>Route, middleware, controller, Blade, session.</td></tr>
+      <tr><td>PHP</td><td>8.3.30</td><td>Menjalankan controller dan query PDO.</td></tr>
+      <tr><td>Database</td><td>MariaDB 10.4.32 / <code>db_penjualan</code></td><td>Tabel, view, function, procedure, trigger.</td></tr>
+      <tr><td>Akses data</td><td><code>DB::select</code>, <code>DB::statement</code>, <code>DB::transaction</code></td><td>Query SQL langsung; bukan Eloquent untuk transaksi.</td></tr>
+      <tr><td>Autentikasi</td><td>Session <code>auth_user_id</code>, <code>auth_role_id</code></td><td>Cek ulang user/role di middleware setiap request.</td></tr>
+      <tr><td>Pengujian</td><td>20 test / 180 assertion</td><td><code>phpunit.mysql.xml</code>, suite Feature.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="kicker">Lapisan 1</div>
+      <b>Blade / HTML</b>
+      <p>Menampilkan form dan tabel. Blade tidak memanggil function atau procedure. Blade hanya menerima data yang sudah disiapkan controller.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Lapisan 2</div>
+      <b>Controller PHP</b>
+      <p>Menerima request, memvalidasi input, membuka transaksi, memanggil procedure, membaca view, dan mengirim data ke Blade.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Lapisan 3</div>
+      <b>Database MariaDB</b>
+      <p>Menyimpan tabel, menghitung lewat function, menjalankan procedure, menjaga aturan lewat trigger, dan menyajikan view.</p>
+    </div>
+    <div class="card">
+      <div class="kicker">Lapisan 4</div>
+      <b>Kembali ke PHP</b>
+      <p>Hasil view atau nilai procedure dibaca PHP sebagai array/objek, diformat oleh <code>Sel</code>, lalu dirender Blade menjadi HTML.</p>
+    </div>
+  </div>
+
+  <div class="flow keep">
+    <div class="flow-title">Diagram 1. Satu request: UI → PHP → database → PHP → UI</div>
+    <div class="flow-row">
+      <div class="box"><b>1. UI / Blade</b><code>resources/views/*.blade.php</code>Form dan tabel.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>2. Route + Middleware</b><code>routes/web.php</code><code>auth.custom</code>, <code>role</code>.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>3. Controller</b><code>app/Http/Controllers/*</code>Validasi, transaksi, CALL/SELECT.</div>
+    </div>
+    <div class="flow-row">
+      <div class="box"><b>4. MariaDB</b><code>db_penjualan</code>Procedure, trigger, function, tabel.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>5. Hasil query</b><code>v_*</code> / <code>@id</code>Array <code>stdClass</code>.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>6. Blade render</b><code>Sel</code> + viewHTML ke browser.</div>
+    </div>
+  </div>
+
+  <div class="figure">
+    <img src="screenshots/app/app_admin_full.png" alt="Dashboard Super Admin dengan sidebar lengkap">
+    <div class="cap"><b>Gambar 1.</b> Dashboard Super Admin. Sidebar menampilkan menu operasional, Laporan, dan Master Data; menu Data Mentah tetap tersembunyi.</div>
+  </div>
+
+  <h3>1.1 Aktor dan Hak Akses</h3>
+  <table>
+    <thead><tr><th>Role</th><th>idrole</th><th>Akses</th></tr></thead>
+    <tbody>
+      <tr><td><b>Super Admin</b></td><td><code>1</code></td><td>Seluruh halaman admin, master data, laporan, data mentah, dan tampilan kasir. Bisa membatalkan semua transaksi.</td></tr>
+      <tr><td><b>Kasir</b></td><td><code>2</code></td><td>Hanya <code>/kasir</code>: transaksi baru, riwayat miliknya sendiri, dan cek stok. Tidak bisa membatalkan penjualan.</td></tr>
+      <tr><td><b>Admin Gudang</b></td><td><code>3</code></td><td>Pengadaan, penerimaan, retur, stok, kartu stok, dan riwayat harga. Boleh membuat/menerima/membatalkan dokumen gudang. Tidak masuk penjualan, laporan, master, atau data mentah.</td></tr>
+      <tr><td><b>Manager</b></td><td><code>4</code></td><td>Hanya membaca: dashboard, daftar/detail transaksi, stok, kartu stok, riwayat harga, dan laporan. Semua create/update/cancel ditolak.</td></tr>
+      <tr><td><b>OB</b></td><td><code>5</code></td><td>Role nonaktif. Login ditolak sampai aturan aksesnya diaktifkan kembali.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.2 Tabel Inti dan Perannya</h3>
+  <table class="compact">
+    <thead><tr><th>Tabel</th><th>Peran</th><th>Ditulis oleh</th><th>Dibaca oleh</th></tr></thead>
+    <tbody>
+      <tr><td><code>user</code>, <code>role</code></td><td>Akun dan hak akses</td><td>Login, master user</td><td>LoginController, middleware, view user</td></tr>
+      <tr><td><code>barang</code>, <code>satuan</code>, <code>vendor</code>, <code>margin_penjualan</code></td><td>Master data</td><td>MasterController, BarangController</td><td>View master, halaman transaksi</td></tr>
+      <tr><td><code>pengadaan</code>, <code>detail_pengadaan</code></td><td>PO dan rincian barang</td><td>Procedure pengadaan</td><td><code>v_pengadaan</code>, <code>v_detail_pengadaan</code></td></tr>
+      <tr><td><code>penerimaan</code>, <code>detail_penerimaan</code></td><td>Barang datang dan harga terima</td><td>Procedure penerimaan</td><td><code>v_penerimaan</code>, <code>v_detail_penerimaan</code></td></tr>
+      <tr><td><code>retur</code>, <code>detail_retur</code></td><td>Retur ke vendor</td><td>Procedure retur</td><td><code>v_retur</code>, <code>v_detail_retur</code></td></tr>
+      <tr><td><code>penjualan</code>, <code>detail_penjualan</code></td><td>Transaksi jual dan rincian</td><td>Procedure penjualan</td><td><code>v_penjualan</code>, <code>v_detail_penjualan</code></td></tr>
+      <tr><td><code>kartu_stok</code></td><td>Buku besar mutasi stok</td><td>Trigger detail transaksi dan pembatalan</td><td><code>v_kartu_stok</code>, fungsi stok</td></tr>
+      <tr><td><code>log_harga_barang</code></td><td>Riwayat perubahan harga pokok</td><td>Trigger <code>trg_barang_au_log_harga</code></td><td><code>v_log_harga_barang</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="flow keep">
+    <div class="flow-title">Diagram 2. Peta objek database yang dipakai PHP</div>
+    <div class="flow-row">
+      <div class="box"><b>1. Tabel transaksi</b><code>pengadaan</code>, <code>penerimaan</code>, <code>retur</code>, <code>penjualan</code> + tabel detail.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>2. Trigger detail</b><code>trg_detail_*_bi/ai</code>Hitung subtotal, validasi, recalc.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>3. Kartu stok</b><code>kartu_stok</code>Mutasi M/J/R/K + saldo.</div>
+    </div>
+    <div class="flow-row">
+      <div class="box"><b>4. View + function</b><code>v_*</code>, <code>fn_*</code>Data siap baca.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>5. Controller / Blade</b><code>DB::select</code> → array → HTML.</div>
+    </div>
+  </div>
+
+  <h3>1.3 Matriks halaman per role</h3>
+  <p>Pemisahan halaman dilakukan di tiga lapis: middleware route menolak URL langsung, sidebar menyembunyikan menu yang tidak relevan, dan tombol aksi di Blade hanya muncul untuk role yang berhak. Manager tetap dapat membuka daftar dan detail, tetapi tombol create/update/cancel tidak dirender.</p>
+  <table class="compact">
+    <thead>
+      <tr><th>Halaman</th><th style="text-align:center">Super Admin</th><th style="text-align:center">Admin Gudang</th><th style="text-align:center">Manager</th><th style="text-align:center">Kasir</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Dashboard <code>/admin</code></td><td style="text-align:center">Ya</td><td style="text-align:center">Ya</td><td style="text-align:center">Ya</td><td style="text-align:center">—</td></tr>
+      <tr><td>Pengadaan: lihat</td><td style="text-align:center">Ya</td><td style="text-align:center">Ya</td><td style="text-align:center">Ya</td><td style="text-align:center">—</td></tr>
+      <tr><td>Pengadaan: buat / terima / batal</td><td style="text-align:center">Ya</td><td style="text-align:center">Ya</td><td style="text-align:center">—</td><td style="text-align:center">—</td></tr>
+      <tr><td>Penerimaan: lihat</td><td style="text-align:center">Ya</td><td style="text-align:center">Ya</td><td style="text-align:center">Ya</td><td style="text-align:center">—</td></tr>
+      <tr><td>Retur: lihat</td><td style="text-align:center">Ya</td><td style="text-align:center">Ya</td><td style="text-align:center">Ya</td><td style="text-align:center">—</td></tr>
+      <tr><td>Retur: buat / batal</td><td style="text-align:center">Ya</td><td style="text-align:center">Ya</td><td style="text-align:center">—</td><td style="text-align:center">—</td></tr>
+      <tr><td>Penjualan: lihat</td><td style="text-align:center">Ya</td><td style="text-align:center">—</td><td style="text-align:center">Ya</td><td style="text-align:center">Ya (milik sendiri)</td></tr>
+      <tr><td>Penjualan: buat</td><td style="text-align:center">Ya</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">Ya</td></tr>
+      <tr><td>Batal penjualan</td><td style="text-align:center">Ya</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">—</td></tr>
+      <tr><td>Stok / kartu / riwayat harga</td><td style="text-align:center">Ya</td><td style="text-align:center">Ya</td><td style="text-align:center">Ya</td><td style="text-align:center">Stok saja</td></tr>
+      <tr><td>Laporan</td><td style="text-align:center">Ya</td><td style="text-align:center">—</td><td style="text-align:center">Ya</td><td style="text-align:center">—</td></tr>
+      <tr><td>Master data</td><td style="text-align:center">Ya</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">—</td></tr>
+      <tr><td>Data mentah</td><td style="text-align:center">Ya (URL)</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">—</td></tr>
+    </tbody>
+  </table>
+
+  <div class="figure">
+    <img src="screenshots/app/app_dashboard_gudang.png" alt="Dashboard Admin Gudang">
+    <div class="cap"><b>Gambar 2.</b> Dashboard Admin Gudang: kartu penjualan tidak muncul, menu terbatas pada operasional gudang.</div>
+  </div>
+  <div class="figure">
+    <img src="screenshots/app/app_dashboard_manager.png" alt="Dashboard Manager">
+    <div class="cap"><b>Gambar 3.</b> Dashboard Manager: angka penjualan dan laba terlihat, tetapi tombol pengadaan tidak dirender.</div>
+  </div>
+
+  <h3>1.4 Bukti database yang dipakai</h3>
+  <p>Semua query pada laporan ini dijalankan langsung pada database <b>db_penjualan</b>, bukan database lain. Query pertama memastikan nama database aktif dan waktu eksekusi; query kedua menampilkan seluruh tabel dan view yang dipakai aplikasi.</p>
+  <div class="figure query w60">
+    <img src="screenshots/query/q_database_1.png" alt="Query identitas database db_penjualan">
+    <div class="cap"><b>Gambar 4.</b> <code>SELECT DATABASE()</code> mengembalikan <b>db_penjualan</b>. Sumber: query langsung MariaDB 10.4.32.</div>
+  </div>
+  <div class="figure query w75">
+    <img src="screenshots/query/q_database_2.png" alt="Daftar tabel db_penjualan">
+    <div class="cap"><b>Gambar 5.</b> <code>SHOW TABLES</code> pada <b>db_penjualan</b>: 35 tabel dan view, termasuk <code>v_stok_barang</code> dan <code>v_dashboard_ringkasan</code>.</div>
+  </div>
+
+  <div class="ok">
+    <b>Prinsip utama:</b> PHP adalah <i>orkestrator</i>. Database adalah <i>pelaksana aturan bisnis</i>. Stok, total, PPN, diskon, harga jual, dan validasi transaksi dihitung di database, bukan di Blade.
+  </div>
+</div>
+
+<!-- ================= BAB 2 ================= -->
+<div class="chapter">
+  <h2>2. Pola Perpindahan Data PHP &harr; Database</h2>
+
+  <div class="flow">
+    <div class="flow-title">Alur umum satu request</div>
+    <div class="flow-row">
+      <div class="box"><b>1. Browser</b>Form/HTML dikirim ke route.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>2. Route</b><code>routes/web.php</code> memilih controller.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>3. Controller</b>Validasi input, buka transaksi.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>4. Database</b><code>CALL</code> procedure, trigger, function.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>5. Balik ke PHP</b><code>SELECT</code> view / nilai <code>@id</code>.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>6. Blade</b>Data dirender menjadi HTML.</div>
+    </div>
+  </div>
+
+  <h3>2.1 Pola tulis: PHP memanggil procedure</h3>
+  <p>Untuk transaksi, controller tidak melakukan <code>INSERT</code> detail satu per satu. Controller memanggil procedure dengan placeholder PDO:</p>
+  <div class="flow">
+    <div class="flow-title">Pola PHP &rarr; SQL tulis</div>
+    <div class="flow-row">
+      <div class="box"><b>PHP</b><code>DB::statement('CALL sp_buat_pengadaan(?, ?, ?, ?, @id)', [...])</code></div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>MySQL</b>Procedure menerima parameter <code>IN</code>, menulis header, mengisi <code>OUT</code>.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>PHP</b><code>SELECT @id AS id</code> dengan koneksi write.</div>
+    </div>
+  </div>
+  <p>Nilai <code>@id</code> adalah <b>user variable MySQL</b>, bukan variabel PHP. Karena <code>CALL</code> dan <code>SELECT @id</code> memakai koneksi yang sama, nilainya bisa dibaca. Inilah sebabnya controller memakai <code>DB::selectOne(..., [], false)</code> untuk memaksa koneksi write.</p>
+
+  <h4>File dan syntax: route ke controller</h4>
+  <div class="codebox"><span class="fh">routes/web.php — middleware role membatasi halaman</span>Route::middleware(['auth.custom', 'role:1,3,4'])
+    -&gt;prefix('admin')-&gt;name('admin.')
+    -&gt;group(function () {
+        Route::get('/', AdminDashboardController::class)-&gt;name('dashboard');
+        Route::get('/pengadaan', [PengadaanController::class, 'index'])
+            -&gt;name('pengadaan.index');
+        Route::post('/pengadaan/{pengadaan}/batal',
+            [PengadaanController::class, 'batal'])
+            -&gt;whereNumber('pengadaan')
+            -&gt;middleware('role:1,3')
+            -&gt;name('pengadaan.batal');
+    });</div>
+
+  <div class="codebox"><span class="fh">app/Http/Controllers/PengadaanController.php — store()</span>DB::transaction(function () use ($data, &amp;$id) {
+    $userId = $this-&gt;currentUserId();
+    DB::statement('SET @app_user = ?', [$this-&gt;currentUsername()]);
+
+    DB::statement('CALL sp_buat_pengadaan(?, ?, ?, ?, @id_pengadaan)', [
+        $userId, $data['idvendor'], $data['ppn_persen'], $data['catatan'] ?? null,
+    ]);
+    $id = (int) DB::selectOne('SELECT @id_pengadaan AS id', [], false)-&gt;id;
+
+    foreach ($data['items'] as $item) {
+        DB::statement('CALL sp_tambah_detail_pengadaan(?, ?, ?, ?)', [
+            $id, $item['idbarang'], $item['jumlah'], $item['harga_satuan'],
+        ]);
+    }
+});</div>
+
+  <h3>2.2 Transaksi dan rollback</h3>
+  <p>Semua pemanggilan procedure dalam satu aksi dibungkus <code>DB::transaction</code>. Jika satu procedure mengirim <code>SIGNAL</code>, PHP menerima <code>QueryException</code>, lalu Laravel melakukan <code>ROLLBACK</code>. Header, detail, stok, dan log yang sudah sempat ditulis akan dibatalkan.</p>
+
+  <h3>2.3 Pola baca: PHP membaca view</h3>
+  <p>Untuk menampilkan data, controller menjalankan <code>SELECT * FROM v_...</code>. View adalah query tersimpan yang sudah menggabungkan tabel dan function. Contoh:</p>
+  <ul>
+    <li><code>v_pengadaan</code> menampilkan PO + nama vendor + total + sisa.</li>
+    <li><code>v_stok_barang</code> memanggil <code>fn_stok_barang</code> dan <code>fn_total_terjual/diterima/retur</code>.</li>
+    <li><code>v_penjualan</code> menampilkan margin snapshot, diskon, PPN, total, HPP, dan laba.</li>
+  </ul>
+  <p>Hasil <code>DB::select</code> berupa array objek <code>stdClass</code>. Controller mengirim array itu ke Blade lewat <code>compact()</code> atau <code>with()</code>. Blade hanya melakukan perulangan dan formatting.</p>
+
+  <h3>2.4 Formatting di PHP, bukan di database</h3>
+  <p><code>App\Support\Sel</code> mengubah angka menjadi rupiah, persen, dan label status. Database menyimpan nilai mentah; PHP yang membuat tampilan manusiawi. Contoh: <code>status = 1</code> disimpan di tabel, lalu <code>Sel</code> menampilkan <b>Aktif</b>.</p>
+
+  <h3>2.5 Alur error</h3>
+  <div class="flow">
+    <div class="flow-title">SIGNAL &rarr; PHP &rarr; halaman</div>
+    <div class="flow-row">
+      <div class="box"><b>Trigger/SP</b><code>SIGNAL SQLSTATE '45000'</code> dengan pesan.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>PDO</b>Melempar <code>QueryException</code> (kode 1644).</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Controller</b><code>galat()</code> mengambil pesan, redirect back.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Blade</b><code>session('error')</code> tampil di atas halaman.</div>
+    </div>
+  </div>
+
+  <table class="compact">
+    <thead><tr><th>Pola di controller</th><th>Artinya</th></tr></thead>
+    <tbody>
+      <tr><td><code>DB::select('SELECT * FROM v_...')</code></td><td>Baca banyak baris dari view.</td></tr>
+      <tr><td><code>DB::selectOne('SELECT * FROM v_... WHERE ...')</code></td><td>Baca satu baris.</td></tr>
+      <tr><td><code>DB::statement('CALL sp_...')</code></td><td>Jalankan procedure tulis.</td></tr>
+      <tr><td><code>DB::transaction(function () { ... })</code></td><td>Semua perintah satu paket; gagal = rollback.</td></tr>
+      <tr><td><code>DB::table('user')-&gt;...</code></td><td>Query builder untuk master data sederhana.</td></tr>
+      <tr><td><code>SET @app_user = ?</code></td><td>Variabel sesi MySQL untuk log harga.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ================= BAB 3 ================= -->
+<div class="chapter">
+  <h2>3. Login dan Master Data (Singkat)</h2>
+
+  <h3>3.1 Login: PHP &rarr; database &rarr; sesi &rarr; PHP</h3>
+  <div class="flow">
+    <div class="flow-title">Alur login</div>
+    <div class="flow-row">
+      <div class="box"><b>Form</b><code>/login</code>: username + password.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>LoginController</b>Validasi, cari <code>user</code> aktif.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Database</b><code>user</code> + <code>role</code>, cek status.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>PHP</b><code>Hash::check</code>, simpan sesi.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Dashboard</b>Super Admin, Gudang, Manager ke <code>/admin</code>; Kasir ke <code>/kasir</code>.</div>
+    </div>
+  </div>
+  <p>Sesi menyimpan <code>auth_user_id</code>, <code>auth_username</code>, <code>auth_role_id</code>, dan <code>auth_role_name</code>. Middleware <code>AuthenticateUser</code> memeriksa ulang user dan role di database pada setiap request. <code>EnsureRole</code> kemudian membatasi halaman: area admin untuk role <code>1,3,4</code>, aksi tulis gudang untuk <code>1,3</code>, penjualan untuk <code>1,4</code>, dan area kasir untuk <code>1,2</code>.</p>
+
+  <div class="figure w60">
+    <img src="screenshots/app/app_login.png" alt="Halaman login Toko Kita">
+    <div class="cap"><b>Gambar 6.</b> Halaman <code>/login</code>. Tidak ada pendaftaran publik; akun dibuat oleh Super Admin.</div>
+  </div>
+
+  <div class="codebox"><span class="fh">app/Http/Controllers/LoginController.php — login()</span>$user = DB::table('user')
+    -&gt;where('username', $data['username'])
+    -&gt;where('status', 1)
+    -&gt;first();
+
+$role = DB::table('role')
+    -&gt;where('idrole', $user-&gt;idrole)
+    -&gt;where('status', 1)
+    -&gt;first();
+
+if (! $role || ! in_array((int) $user-&gt;idrole, Akses::AKTIF, true)) {
+    return back()-&gt;with('error', 'Role akun ini belum memiliki akses ke aplikasi.');
+}
+
+$request-&gt;session()-&gt;regenerate();
+$request-&gt;session()-&gt;put([
+    'auth_user_id'   =&gt; (int) $user-&gt;iduser,
+    'auth_username'  =&gt; $user-&gt;username,
+    'auth_role_id'   =&gt; (int) $user-&gt;idrole,
+    'auth_role_name' =&gt; $role-&gt;nama_role,
+]);
+
+return redirect()-&gt;route(Akses::dashboardRoute((int) $user-&gt;idrole));</div>
+
+  <h3>3.2 Master data: PHP &rarr; tabel &rarr; view &rarr; Blade</h3>
+  <table class="compact">
+    <thead><tr><th>Master</th><th>Controller</th><th>Tabel/Procedure</th><th>View</th></tr></thead>
+    <tbody>
+      <tr><td>Role, User, Satuan, Vendor</td><td><code>MasterController</code></td><td>Tabel master, validasi unik</td><td><code>v_role</code>, <code>v_user</code>, <code>v_satuan</code>, <code>v_vendor</code></td></tr>
+      <tr><td>Barang</td><td><code>BarangController</code></td><td><code>sp_tambah_barang</code>, <code>sp_ubah_barang</code></td><td><code>v_barang</code>, <code>v_stok_barang</code></td></tr>
+      <tr><td>Margin penjualan</td><td><code>MasterController</code></td><td><code>margin_penjualan</code>, trigger validasi</td><td><code>v_margin_penjualan</code></td></tr>
+    </tbody>
+  </table>
+  <p>Master data adalah sumber nilai awal untuk transaksi: harga pokok barang, margin yang boleh dipakai, vendor, satuan, dan user yang login. Menu ini hanya dibuka untuk Super Admin (<code>role:1</code>); Admin Gudang dan Manager tidak dapat mengubah master.</p>
+</div>
+
+<!-- ================= BAB 4 ================= -->
+<div class="chapter">
+  <h2>4. Pengadaan: PO Masuk ke Database</h2>
+
+  <p><b>Halaman:</b> <code>/admin/pengadaan/create</code> &nbsp; <b>Controller:</b> <code>PengadaanController@store</code></p>
+
+  <table class="compact">
+    <thead><tr><th>Elemen</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Route</td><td><code>GET /admin/pengadaan</code>, <code>GET /admin/pengadaan/create</code>, <code>POST /admin/pengadaan</code></td></tr>
+      <tr><td>File</td><td><code>routes/web.php</code>, <code>PengadaanController.php</code>, <code>resources/views/pengadaan/create.blade.php</code></td></tr>
+      <tr><td>Database</td><td><code>sp_buat_pengadaan</code>, <code>sp_tambah_detail_pengadaan</code>, <code>sp_recalc_pengadaan</code></td></tr>
+      <tr><td>Trigger</td><td><code>trg_detail_pengadaan_bi</code>, <code>trg_detail_pengadaan_ai</code></td></tr>
+      <tr><td>View</td><td><code>v_pengadaan</code>, <code>v_detail_pengadaan</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="flow">
+    <div class="flow-title">Alur pengadaan</div>
+    <div class="flow-row">
+      <div class="box"><b>Form PO</b>Vendor, PPN, barang, jumlah, harga beli.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Validasi PHP</b>Item minimal satu, barang valid, PPN 0–100.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>DB::transaction</b>Bungkus semua CALL.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>sp_buat_pengadaan</b>Header <code>pengadaan</code> status P.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>sp_tambah_detail</b>Satu CALL per baris <code>detail_pengadaan</code>.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Trigger</b>Subtotal + recalc header.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>View</b><code>v_pengadaan</code> / <code>v_detail_pengadaan</code>.</div>
+    </div>
+  </div>
+
+  <h3>4.1 Apa yang dikirim PHP</h3>
+  <table class="compact">
+    <thead><tr><th>Input</th><th>Tujuan database</th><th>Nilai/efek</th></tr></thead>
+    <tbody>
+      <tr><td>Vendor</td><td><code>pengadaan.vendor_idvendor</code></td><td>Relasi ke master vendor.</td></tr>
+      <tr><td>User login</td><td><code>pengadaan.user_iduser</code></td><td>Petugas pembuat PO, dari sesi.</td></tr>
+      <tr><td>PPN</td><td><code>pengadaan.ppn_persen</code></td><td>Default 11, disimpan sebagai persen.</td></tr>
+      <tr><td>Barang, jumlah, harga</td><td><code>detail_pengadaan</code></td><td>Satu baris per barang; harga beli.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="figure">
+    <img src="screenshots/app/app_pengadaan_create.png" alt="Form pengadaan baru">
+    <div class="cap"><b>Gambar 7.</b> Form <code>/admin/pengadaan/create</code>. Petugas terisi otomatis dari sesi (read-only); PPN, vendor, barang, jumlah, dan harga beli dikirim ke controller.</div>
+  </div>
+  <div class="figure">
+    <img src="screenshots/app/app_pengadaan_show.png" alt="Detail pengadaan dan form terima">
+    <div class="cap"><b>Gambar 8.</b> Detail PO #5: status <i>Pending/Proses</i>, total dihitung database, dan form terima barang muncul untuk Super Admin/Admin Gudang.</div>
+  </div>
+
+  <h3>4.2 Apa yang dikerjakan database</h3>
+  <ul>
+    <li><code>sp_buat_pengadaan</code> membuat header status <b>P</b> (pending/proses) dan total awal 0.</li>
+    <li><code>sp_tambah_detail_pengadaan</code> menolak PO yang sudah selesai/dibatalkan, menolak barang nonaktif, dan menghitung jumlah.</li>
+    <li><code>trg_detail_pengadaan_bi</code> mengisi <code>sub_total = harga_satuan * jumlah</code> serta memvalidasi status PO.</li>
+    <li><code>trg_detail_pengadaan_ai</code> memanggil <code>sp_recalc_pengadaan</code>, yang menjumlahkan semua detail, menghitung PPN, lalu memperbarui <code>subtotal_nilai</code>, <code>ppn</code>, dan <code>total_nilai</code> di header.</li>
+  </ul>
+
+  <div class="codebox"><span class="fh">database/sql/db_penjualan_full.sql — sp_buat_pengadaan</span>CREATE PROCEDURE sp_buat_pengadaan (
+  IN p_iduser INT, IN p_idvendor INT,
+  IN p_ppn_persen DECIMAL(5,2), IN p_catatan VARCHAR(255),
+  OUT p_idpengadaan BIGINT
+)
+BEGIN
+  IF p_ppn_persen &lt; 0 OR p_ppn_persen &gt; 100 THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'PPN harus antara 0 sampai 100';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM vendor
+                  WHERE idvendor = p_idvendor AND status = 'A') THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Vendor tidak ditemukan atau nonaktif';
+  END IF;
+
+  INSERT INTO pengadaan (user_iduser, vendor_idvendor, status, ppn_persen, catatan)
+  VALUES (p_iduser, p_idvendor, 'P', p_ppn_persen, p_catatan);
+  SET p_idpengadaan = LAST_INSERT_ID();
+END</div>
+
+  <div class="codebox"><span class="fh">database/sql/db_penjualan_full.sql — trigger total header</span>CREATE TRIGGER trg_detail_pengadaan_ai
+AFTER INSERT ON detail_pengadaan
+FOR EACH ROW
+BEGIN
+  CALL sp_recalc_pengadaan(NEW.idpengadaan);
+END</div>
+
+  <h3>4.3 Data kembali ke PHP</h3>
+  <p>Setelah <code>CALL</code> selesai, PHP mengambil <code>@id_pengadaan</code> dengan <code>SELECT @id_pengadaan AS id</code>, lalu memakainya untuk setiap detail. Setelah commit, halaman detail membaca:</p>
+  <ul>
+    <li><code>v_pengadaan</code> → total, status, nama vendor, ringkasan diterima/sisa.</li>
+    <li><code>v_detail_pengadaan</code> → daftar barang, subtotal, <code>jumlah_diterima</code>, <code>sisa</code> dari <code>fn_sisa_pengadaan</code>.</li>
+  </ul>
+
+  <div class="figure query">
+    <img src="screenshots/query/q_pengadaan_1.png" alt="Query header pengadaan pada db_penjualan">
+    <div class="cap"><b>Gambar 9.</b> Bukti query <code>pengadaan</code> pada <b>db_penjualan</b>: status P/S/B, subtotal, PPN, dan total tersimpan sebagai angka final.</div>
+  </div>
+  <div class="figure query">
+    <img src="screenshots/query/q_pengadaan_2.png" alt="Query detail pengadaan pada db_penjualan">
+    <div class="cap"><b>Gambar 10.</b> Bukti query <code>detail_pengadaan</code> pada <b>db_penjualan</b>: satu baris per barang dengan harga beli dan subtotal.</div>
+  </div>
+
+  <div class="ok"><b>Hasil akhir:</b> PO tersimpan dengan status P, total header sudah dihitung database, sisa pesanan per barang langsung terlihat di halaman detail. Jika Admin membatalkan PO yang belum diterima, <code>sp_batalkan_pengadaan</code> mengubah status menjadi B.</div>
+</div>
+
+<!-- ================= BAB 5 ================= -->
+<div class="chapter">
+  <h2>5. Penerimaan: Barang Datang, Stok Masuk</h2>
+
+  <p><b>Halaman:</b> form terima di <code>/admin/pengadaan/{id}</code> &nbsp; <b>Controller:</b> <code>PengadaanController@terima</code></p>
+
+  <table class="compact">
+    <thead><tr><th>Elemen</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Route</td><td><code>POST /admin/pengadaan/{pengadaan}/terima</code>, <code>GET /admin/penerimaan/{penerimaan}</code></td></tr>
+      <tr><td>File</td><td><code>PengadaanController.php</code> (<code>terima</code>), <code>PenerimaanController.php</code>, <code>resources/views/penerimaan/show.blade.php</code></td></tr>
+      <tr><td>Database</td><td><code>sp_buat_penerimaan</code>, <code>sp_tambah_detail_penerimaan</code>, <code>sp_finalisasi_penerimaan</code>, <code>fn_sisa_pengadaan</code></td></tr>
+      <tr><td>Trigger</td><td><code>trg_detail_penerimaan_bi</code>, <code>trg_detail_penerimaan_ai</code></td></tr>
+      <tr><td>View</td><td><code>v_penerimaan</code>, <code>v_detail_penerimaan</code>, <code>v_stok_barang</code>, <code>v_log_harga_barang</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="flow">
+    <div class="flow-title">Alur penerimaan</div>
+    <div class="flow-row">
+      <div class="box"><b>Form terima</b>Jumlah datang + harga aktual per barang.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>sp_buat_penerimaan</b>Header penerimaan status P.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>sp_tambah_detail</b>Cek <code>fn_sisa_pengadaan</code>.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Trigger BI</b>Cegah terima melebihi PO.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Trigger AI</b>Stok masuk <code>kartu_stok</code> M.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>HPP</b><code>barang.harga</code> + log harga.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>sp_finalisasi</b>Status S, PO S jika lengkap.</div>
+    </div>
+  </div>
+
+  <h3>5.1 Perpindahan data</h3>
+  <table class="compact">
+    <thead><tr><th>Langkah</th><th>PHP / SQL</th><th>Tabel/efek</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><code>sp_buat_penerimaan</code></td><td><code>penerimaan</code> status P, relasi ke PO.</td></tr>
+      <tr><td>2</td><td><code>sp_tambah_detail_penerimaan</code></td><td><code>detail_penerimaan</code>: jumlah, harga terima, subtotal.</td></tr>
+      <tr><td>3</td><td><code>fn_sisa_pengadaan</code></td><td>Menghitung sisa = dipesan − diterima; menolak over-receipt.</td></tr>
+      <tr><td>4</td><td><code>trg_detail_penerimaan_ai</code></td><td>Insert <code>kartu_stok</code> jenis M; stok bertambah.</td></tr>
+      <tr><td>5</td><td><code>barang.harga</code> + <code>trg_barang_au_log_harga</code></td><td>Harga pokok diperbarui; riwayat harga tercatat.</td></tr>
+      <tr><td>6</td><td><code>sp_recalc_penerimaan</code></td><td>Subtotal header penerimaan dihitung ulang.</td></tr>
+      <tr><td>7</td><td><code>sp_finalisasi_penerimaan</code></td><td>Penerimaan S; PO S jika semua detail terpenuhi.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="figure">
+    <img src="screenshots/app/app_penerimaan_show.png" alt="Detail penerimaan barang">
+    <div class="cap"><b>Gambar 11.</b> Detail penerimaan #1 di <code>/admin/penerimaan/1</code>: nilai penerimaan, sisa retur per barang, dan tombol retur vendor untuk role yang berhak.</div>
+  </div>
+
+  <div class="codebox"><span class="fh">database/sql/db_penjualan_full.sql — validasi sisa dan mutasi stok</span>-- sp_tambah_detail_penerimaan
+SET v_sisa = fn_sisa_pengadaan(v_idpengadaan, p_idbarang);
+IF v_sisa &lt;= 0 THEN
+  SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'Tidak ada sisa pengadaan untuk barang ini';
+END IF;
+IF p_jumlah &gt; v_sisa THEN
+  SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'Jumlah terima melebihi sisa pengadaan';
+END IF;
+
+-- trg_detail_penerimaan_ai
+INSERT INTO kartu_stok
+  (idbarang, jenis_transaksi, masuk, keluar, idtransaksi, keterangan)
+VALUES
+  (NEW.idbarang, 'M', NEW.jumlah_terima, 0, NEW.idpenerimaan,
+   CONCAT('Penerimaan #', NEW.idpenerimaan));</div>
+
+  <h3>5.2 Data kembali ke PHP</h3>
+  <p>Controller mengambil <code>@id_penerimaan</code>, lalu setelah commit halaman membaca:</p>
+  <ul>
+    <li><code>v_penerimaan</code> → daftar penerimaan, vendor, petugas, subtotal, status.</li>
+    <li><code>v_detail_penerimaan</code> → detail terima + <code>sisa_retur</code> dari <code>fn_sisa_retur</code>.</li>
+    <li><code>v_stok_barang</code> → stok terbaru dari kartu stok.</li>
+    <li><code>v_log_harga_barang</code> → riwayat perubahan harga pokok.</li>
+  </ul>
+
+  <div class="figure query">
+    <img src="screenshots/query/q_penerimaan_1.png" alt="Query header penerimaan pada db_penjualan">
+    <div class="cap"><b>Gambar 12.</b> Bukti query <code>penerimaan</code> pada <b>db_penjualan</b>: relasi ke PO, status, dan subtotal.</div>
+  </div>
+  <div class="figure query">
+    <img src="screenshots/query/q_penerimaan_2.png" alt="Query detail penerimaan pada db_penjualan">
+    <div class="cap"><b>Gambar 13.</b> Bukti query <code>detail_penerimaan</code> pada <b>db_penjualan</b>: jumlah terima, harga aktual, dan subtotal per baris.</div>
+  </div>
+
+  <div class="note"><b>Penting:</b> PHP tidak pernah menulis <code>kartu_stok</code> untuk penerimaan. Yang menulis adalah trigger <code>trg_detail_penerimaan_ai</code>. PHP hanya menulis detail penerimaan; database menurunkan mutasi stok dan log harga.</div>
+</div>
+
+<!-- ================= BAB 6 ================= -->
+<div class="chapter">
+  <h2>6. Retur Vendor: Stok Keluar</h2>
+
+  <p><b>Halaman:</b> <code>/admin/retur/create</code> &nbsp; <b>Controller:</b> <code>ReturController@store</code></p>
+
+  <table class="compact">
+    <thead><tr><th>Elemen</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Route</td><td><code>GET /admin/retur</code>, <code>GET /admin/retur/create</code>, <code>POST /admin/retur</code>, <code>POST /admin/retur/{retur}/batal</code></td></tr>
+      <tr><td>File</td><td><code>ReturController.php</code>, <code>resources/views/retur/create.blade.php</code>, <code>resources/views/retur/show.blade.php</code></td></tr>
+      <tr><td>Database</td><td><code>sp_buat_retur</code>, <code>sp_tambah_detail_retur</code>, <code>sp_finalisasi_retur</code>, <code>fn_sisa_retur</code></td></tr>
+      <tr><td>Trigger</td><td><code>trg_detail_retur_bi</code>, <code>trg_detail_retur_ai</code></td></tr>
+      <tr><td>View</td><td><code>v_retur</code>, <code>v_detail_retur</code>, <code>v_kartu_stok</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="flow">
+    <div class="flow-title">Alur retur</div>
+    <div class="flow-row">
+      <div class="box"><b>Pilih penerimaan</b>Baris dengan <code>sisa_retur &gt; 0</code>.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>sp_buat_retur</b>Header retur status P.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>sp_tambah_detail</b><code>fn_sisa_retur</code> validasi batas.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Trigger BI</b>Cegah retur melebihi sisa.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Trigger AI</b>Stok keluar <code>kartu_stok</code> R.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>sp_finalisasi</b>Status S, total retur.</div>
+    </div>
+  </div>
+
+  <table class="compact">
+    <thead><tr><th>Data</th><th>DB</th><th>Kembali ke PHP</th></tr></thead>
+    <tbody>
+      <tr><td>Penerimaan asal</td><td><code>retur.idpenerimaan</code></td><td><code>v_retur.id_penerimaan</code></td></tr>
+      <tr><td>Baris diterima</td><td><code>detail_retur.iddetail_penerimaan</code></td><td><code>v_detail_retur</code></td></tr>
+      <tr><td>Jumlah retur</td><td><code>detail_retur.jumlah</code></td><td>Nilai retur</td></tr>
+      <tr><td>Harga &amp; subtotal</td><td><code>detail_retur.harga_satuan</code>, <code>sub_total</code></td><td>Total retur header</td></tr>
+      <tr><td>Stok keluar</td><td><code>kartu_stok</code> jenis R</td><td><code>v_stok_barang</code>, <code>v_kartu_stok</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="figure">
+    <img src="screenshots/app/app_retur_create.png" alt="Form retur vendor">
+    <div class="cap"><b>Gambar 14.</b> Form retur untuk Penerimaan #1: sisa retur per baris dihitung database, bukan diketik manual.</div>
+  </div>
+  <div class="figure">
+    <img src="screenshots/app/app_retur_show.png" alt="Detail retur vendor">
+    <div class="cap"><b>Gambar 15.</b> Detail retur #1: nilai retur, jumlah, harga, subtotal, dan alasan tersimpan.</div>
+  </div>
+
+  <div class="codebox"><span class="fh">app/Http/Controllers/ReturController.php — store()</span>DB::transaction(function () use ($data, &amp;$idretur) {
+    $userId = $this-&gt;currentUserId();
+    DB::statement('SET @app_user = ?', [$this-&gt;currentUsername()]);
+
+    DB::statement('CALL sp_buat_retur(?, ?, ?, @id_retur)', [
+        $data['idpenerimaan'], $userId, $data['catatan'] ?? null,
+    ]);
+    $idretur = (int) DB::selectOne('SELECT @id_retur AS id', [], false)-&gt;id;
+
+    foreach ($data['items'] as $item) {
+        DB::statement('CALL sp_tambah_detail_retur(?, ?, ?, ?)', [
+            $idretur, $item['iddetail_penerimaan'],
+            $item['jumlah'], $item['alasan'] ?? null,
+        ]);
+    }
+});</div>
+
+  <p><code>fn_sisa_retur</code> = jumlah diterima − jumlah yang sudah diretur (retur status S). Jika Admin membatalkan retur, <code>sp_batalkan_retur</code> menulis baris koreksi <code>K</code> dan stok kembali.</p>
+
+  <div class="figure query">
+    <img src="screenshots/query/q_retur_1.png" alt="Query header retur pada db_penjualan">
+    <div class="cap"><b>Gambar 16.</b> Bukti query <code>retur</code> pada <b>db_penjualan</b>: status, relasi penerimaan, dan total nilai retur.</div>
+  </div>
+  <div class="figure query">
+    <img src="screenshots/query/q_retur_2.png" alt="Query detail retur pada db_penjualan">
+    <div class="cap"><b>Gambar 17.</b> Bukti query <code>detail_retur</code> pada <b>db_penjualan</b>: baris penerimaan, jumlah, harga, dan subtotal retur.</div>
+  </div>
+
+  <div class="ok"><b>Hasil:</b> stok berkurang, nilai retur tersimpan, sisa retur di halaman penerimaan berubah, dan kartu stok mencatat mutasi keluar.</div>
+</div>
+
+<!-- ================= BAB 7 ================= -->
+<div class="chapter">
+  <h2>7. Penjualan: Harga, Stok, Pembayaran</h2>
+
+  <p><b>Halaman:</b> <code>/kasir/penjualan/baru</code> &nbsp; <b>Controller:</b> <code>PenjualanController@store</code></p>
+
+  <table class="compact">
+    <thead><tr><th>Elemen</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Route</td><td><code>GET/POST /kasir/penjualan</code>, <code>GET /kasir/penjualan/baru</code>, <code>GET /admin/penjualan</code>, <code>POST /admin/penjualan/{id}/batal</code></td></tr>
+      <tr><td>File</td><td><code>PenjualanController.php</code>, <code>resources/views/penjualan/create.blade.php</code>, <code>resources/views/penjualan/show.blade.php</code></td></tr>
+      <tr><td>Database</td><td><code>sp_buat_penjualan</code>, <code>sp_tambah_detail_penjualan</code>, <code>sp_recalc_penjualan</code>, <code>sp_finalisasi_penjualan</code></td></tr>
+      <tr><td>Trigger</td><td><code>trg_detail_penjualan_bi</code>, <code>trg_detail_penjualan_ai</code></td></tr>
+      <tr><td>View</td><td><code>v_penjualan</code>, <code>v_detail_penjualan</code>, <code>v_stok_barang</code>, <code>v_kartu_stok</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="flow">
+    <div class="flow-title">Alur penjualan</div>
+    <div class="flow-row">
+      <div class="box"><b>POS</b>Pilih margin, barang, jumlah, diskon, PPN, bayar.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>sp_buat_penjualan</b>Header P, snapshot margin.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>sp_tambah_detail</b><code>fn_stok_barang</code> + <code>fn_harga_jual</code>.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Trigger BI</b>Cegah stok kurang &amp; harga di bawah HPP.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Trigger AI</b>Stok keluar <code>kartu_stok</code> J.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>sp_recalc</b>Diskon + PPN + total.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>sp_finalisasi</b>Bayar, kembalian, status S.</div>
+    </div>
+  </div>
+
+  <div class="figure">
+    <img src="screenshots/app/app_kasir_dashboard.png" alt="Dashboard Kasir">
+    <div class="cap"><b>Gambar 18.</b> Dashboard Kasir: menu hanya transaksi baru, riwayat milik sendiri, dan cek stok. Role Admin Gudang/Manager tidak bisa masuk area ini.</div>
+  </div>
+  <div class="figure">
+    <img src="screenshots/app/app_pos.png" alt="Form transaksi penjualan POS">
+    <div class="cap"><b>Gambar 19.</b> Form <code>/kasir/penjualan/baru</code>: kasir terisi dari sesi, margin/PPN/diskon dipilih, lalu detail barang dihitung database.</div>
+  </div>
+  <div class="figure">
+    <img src="screenshots/app/app_penjualan_show.png" alt="Struk penjualan">
+    <div class="cap"><b>Gambar 20.</b> Struk penjualan #1: harga pokok dan harga jual adalah snapshot saat transaksi; total, PPN, kembalian, dan laba berasal dari database.</div>
+  </div>
+
+  <h3>7.1 Rumus yang dijalankan database</h3>
+  <div class="flow">
+    <div class="flow-title">Perpindahan angka</div>
+    <div class="flow-row">
+      <div class="box"><b>HPP</b><code>barang.harga</code> adalah harga pokok terakhir.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Harga jual</b><code>fn_harga_jual(HPP, margin)</code> = <code>ROUND(HPP * (1 + margin/100))</code>.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Subtotal</b><code>harga_satuan * jumlah</code> diisi trigger detail.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Diskon</b><code>fn_hitung_diskon(subtotal, diskon%)</code>.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>PPN &amp; total</b><code>PPN = (subtotal - diskon) * ppn%</code>; total = subtotal − diskon + PPN.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Kembalian</b><code>bayar - total</code> di <code>sp_finalisasi_penjualan</code>.</div>
+    </div>
+  </div>
+
+  <h3>7.2 Snapshot sejarah</h3>
+  <p>Header penjualan menyimpan <code>margin_persen</code>, <code>ppn_persen</code>, dan <code>diskon_persen</code>. Detail penjualan menyimpan <code>harga_pokok</code> dan <code>harga_satuan</code>. Tujuannya: kalau master margin atau harga pokok berubah besok, laporan transaksi lama tetap memakai nilai saat transaksi terjadi.</p>
+
+  <div class="codebox"><span class="fh">database/sql/db_penjualan_full.sql — harga jual, stok, dan subtotal</span>-- sp_tambah_detail_penjualan
+SELECT harga INTO v_harga_pokok
+  FROM barang WHERE idbarang = p_idbarang FOR UPDATE;
+SET v_harga_jual = fn_harga_jual(v_harga_pokok, v_margin);
+
+INSERT INTO detail_penjualan
+  (penjualan_idpenjualan, idbarang, jumlah, harga_pokok, harga_satuan, subtotal)
+VALUES
+  (p_idpenjualan, p_idbarang, p_jumlah, v_harga_pokok, v_harga_jual, 0);
+
+-- trg_detail_penjualan_bi
+IF NEW.harga_satuan &lt; NEW.harga_pokok THEN
+  SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'Harga jual tidak boleh di bawah harga pokok';
+END IF;
+SELECT fn_stok_barang(NEW.idbarang) INTO v_stok;
+IF v_stok &lt; NEW.jumlah THEN
+  SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'Stok barang tidak mencukupi';
+END IF;
+SET NEW.subtotal = NEW.harga_satuan * NEW.jumlah;</div>
+
+  <div class="codebox"><span class="fh">database/sql/db_penjualan_full.sql — sp_finalisasi_penjualan</span>CALL sp_recalc_penjualan(p_idpenjualan);
+SELECT total_nilai INTO v_total
+  FROM penjualan WHERE idpenjualan = p_idpenjualan FOR UPDATE;
+IF p_jumlah_bayar &lt; v_total THEN
+  SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'Jumlah bayar kurang dari total penjualan';
+END IF;
+
+UPDATE penjualan
+   SET metode_bayar = p_metode_bayar,
+       jumlah_bayar = p_jumlah_bayar,
+       kembalian = p_jumlah_bayar - v_total,
+       status = 'S',
+       updated_at = NOW()
+ WHERE idpenjualan = p_idpenjualan;</div>
+
+  <h3>7.3 Data kembali ke PHP</h3>
+  <ul>
+    <li><code>v_penjualan</code> → kasir, margin snapshot, subtotal, diskon, PPN, total, HPP, laba, metode bayar, kembalian.</li>
+    <li><code>v_detail_penjualan</code> → barang, harga pokok, harga jual, qty, subtotal, laba per baris.</li>
+    <li><code>v_stok_barang</code> dan <code>v_kartu_stok</code> → stok dan mutasi keluar.</li>
+  </ul>
+
+  <div class="figure query">
+    <img src="screenshots/query/q_penjualan_1.png" alt="Query header penjualan pada db_penjualan">
+    <div class="cap"><b>Gambar 21.</b> Bukti query <code>penjualan</code> pada <b>db_penjualan</b>: margin snapshot, subtotal, diskon, PPN, dan total.</div>
+  </div>
+  <div class="figure query">
+    <img src="screenshots/query/q_penjualan_2.png" alt="Query detail penjualan pada db_penjualan">
+    <div class="cap"><b>Gambar 22.</b> Bukti query <code>detail_penjualan</code> pada <b>db_penjualan</b>: harga pokok dan harga jual disimpan per baris sebagai snapshot.</div>
+  </div>
+
+  <div class="note"><b>Penting:</b> JavaScript di halaman POS hanya menampilkan preview. Angka final tetap dihitung oleh <code>fn_harga_jual</code>, <code>fn_hitung_diskon</code>, dan <code>sp_recalc_penjualan</code>. Jika harga pokok berubah antara halaman dibuka dan tombol simpan ditekan, database tetap menjadi sumber kebenaran. Riwayat kasir difilter ke transaksi miliknya sendiri; pembatalan penjualan hanya tersedia untuk Super Admin.</div>
+</div>
+
+<!-- ================= BAB 8 ================= -->
+<div class="chapter">
+  <h2>8. Stok, Kartu Stok, Riwayat Harga, Rekap</h2>
+
+  <table class="compact">
+    <thead><tr><th>Elemen</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Route</td><td><code>GET /admin/stok</code>, <code>GET /admin/kartu-stok</code>, <code>GET /admin/riwayat-harga</code>, <code>GET /kasir/stok</code></td></tr>
+      <tr><td>File</td><td><code>StokController.php</code>, <code>resources/views/stok/index.blade.php</code>, <code>kartu.blade.php</code>, <code>harga.blade.php</code></td></tr>
+      <tr><td>Function</td><td><code>fn_stok_barang</code>, <code>fn_total_terjual</code>, <code>fn_total_diterima</code>, <code>fn_total_retur</code></td></tr>
+      <tr><td>Trigger</td><td><code>trg_kartu_stok_bi_validasi</code>, <code>trg_barang_au_log_harga</code></td></tr>
+      <tr><td>View</td><td><code>v_stok_barang</code>, <code>v_kartu_stok</code>, <code>v_log_harga_barang</code>, <code>v_dashboard_ringkasan</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>8.1 Stok: view memanggil function</h3>
+  <table class="compact">
+    <thead><tr><th>Halaman</th><th>View</th><th>Function</th><th>Hasil</th></tr></thead>
+    <tbody>
+      <tr><td><code>/admin/stok</code>, <code>/kasir/stok</code></td><td><code>v_stok_barang</code></td><td><code>fn_stok_barang</code>, <code>fn_total_terjual</code>, <code>fn_total_diterima</code>, <code>fn_total_retur</code></td><td>Stok terkini, total masuk/keluar/retur, harga pokok.</td></tr>
+      <tr><td><code>/admin/kartu-stok</code></td><td><code>v_kartu_stok</code></td><td>—</td><td>Buku besar mutasi: M, J, R, K + saldo berjalan.</td></tr>
+      <tr><td><code>/admin/riwayat-harga</code></td><td><code>v_log_harga_barang</code></td><td>—</td><td>Harga lama → baru, sumber, user.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="figure">
+    <img src="screenshots/app/app_stok.png" alt="Halaman stok barang">
+    <div class="cap"><b>Gambar 23.</b> <code>/admin/stok</code>: stok, total diterima/terjual/retur berasal dari view yang memanggil function.</div>
+  </div>
+  <div class="figure">
+    <img src="screenshots/app/app_kartu.png" alt="Halaman kartu stok OREO">
+    <div class="cap"><b>Gambar 24.</b> Kartu stok OREO: mutasi M (masuk), R (retur), J (penjualan) dengan saldo berjalan.</div>
+  </div>
+  <div class="figure">
+    <img src="screenshots/app/app_harga.png" alt="Halaman riwayat harga barang">
+    <div class="cap"><b>Gambar 25.</b> Riwayat harga: harga lama → baru, sumber <code>penerimaan</code>, dan user yang memicu perubahan.</div>
+  </div>
+
+  <div class="codebox"><span class="fh">app/Http/Controllers/StokController.php — baca view</span>// index()
+$sql = 'SELECT * FROM v_stok_barang WHERE 1 = 1';
+// ... filter q / low ...
+$baris = DB::select($sql . ' ORDER BY stok ASC, nama_barang ASC', $bindings);
+
+// kartu()
+$baris = DB::select($sql . ' ORDER BY id_kartu DESC LIMIT 300', $bindings);
+
+// harga()
+$baris = DB::select(
+    'SELECT * FROM v_log_harga_barang ORDER BY id_log DESC LIMIT 300'
+);</div>
+
+  <div class="codebox"><span class="fh">database/sql/db_penjualan_full.sql — saldo kartu stok</span>CREATE TRIGGER trg_kartu_stok_bi_validasi
+BEFORE INSERT ON kartu_stok
+FOR EACH ROW
+BEGIN
+  SELECT idbarang INTO v_lock
+    FROM barang WHERE idbarang = NEW.idbarang FOR UPDATE;
+  IF v_lock IS NULL THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Barang untuk kartu stok tidak ditemukan';
+  END IF;
+
+  SELECT COALESCE(SUM(masuk) - SUM(keluar), 0) INTO v_stok
+    FROM kartu_stok WHERE idbarang = NEW.idbarang;
+  SET NEW.stock = v_stok + NEW.masuk - NEW.keluar;
+  IF NEW.stock &lt; 0 THEN
+    SIGNAL SQLSTATE '45000'
+      SET MESSAGE_TEXT = 'Stok tidak boleh negatif';
+  END IF;
+END</div>
+
+  <h3>8.2 Bagaimana kartu stok terisi</h3>
+  <div class="flow">
+    <div class="flow-title">Tidak ada insert stok manual dari PHP</div>
+    <div class="flow-row">
+      <div class="box"><b>Penerimaan</b><code>trg_detail_penerimaan_ai</code> insert M.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Penjualan</b><code>trg_detail_penjualan_ai</code> insert J.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Retur</b><code>trg_detail_retur_ai</code> insert R.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Pembatalan</b>Procedure insert K.</div>
+      <div class="box"><b>Kartu stok</b><code>trg_kartu_stok_bi_validasi</code> hitung saldo + cegah negatif.</div>
+    </div>
+  </div>
+
+  <p>Setiap trigger detail menulis satu baris <code>kartu_stok</code> dengan <code>jenis_transaksi</code> M/J/R. Sebelum baris masuk, trigger <code>trg_kartu_stok_bi_validasi</code> mengunci barang, menjumlahkan seluruh mutasi, dan mengisi <code>stock</code> berjalan. Jika hasilnya negatif, transaksi ditolak.</p>
+
+  <div class="figure query">
+    <img src="screenshots/query/q_kartu_1.png" alt="Query kartu stok pada db_penjualan">
+    <div class="cap"><b>Gambar 26.</b> Bukti query <code>kartu_stok</code> pada <b>db_penjualan</b>: jenis transaksi, masuk, keluar, dan saldo berjalan per baris.</div>
+  </div>
+  <div class="figure query">
+    <img src="screenshots/query/q_kartu_2.png" alt="Query log harga barang pada db_penjualan">
+    <div class="cap"><b>Gambar 27.</b> Bukti query <code>log_harga_barang</code> pada <b>db_penjualan</b>: harga lama, harga baru, sumber, dan user.</div>
+  </div>
+  <div class="figure query">
+    <img src="screenshots/query/q_stok_1.png" alt="Query view stok barang pada db_penjualan">
+    <div class="cap"><b>Gambar 28.</b> Bukti query <code>v_stok_barang</code> pada <b>db_penjualan</b>: stok dan total diterima/terjual/retur dihitung function.</div>
+  </div>
+  <div class="figure query">
+    <img src="screenshots/query/q_stok_2.png" alt="Query view ringkasan dashboard pada db_penjualan">
+    <div class="cap"><b>Gambar 29.</b> Bukti query <code>v_dashboard_ringkasan</code> pada <b>db_penjualan</b>: agregat untuk kartu dashboard.</div>
+  </div>
+
+  <h3>8.3 Rekap sebagai langkah akhir</h3>
+  <p>Rekap memakai data yang sudah disimpan: header penjualan (total, diskon, PPN), detail penjualan (HPP), pengadaan, dan retur. Angka rekap tidak dihitung ulang dari nol di PHP; PHP menjumlahkan kolom yang sudah dihitung database.</p>
+  <table class="compact">
+    <thead><tr><th>Sumber rekap</th><th>Data</th><th>Dipakai untuk</th></tr></thead>
+    <tbody>
+      <tr><td><code>penjualan</code></td><td><code>total_nilai</code>, <code>subtotal_nilai</code>, <code>diskon_nilai</code></td><td>Omzet, pendapatan, jumlah transaksi.</td></tr>
+      <tr><td><code>detail_penjualan</code></td><td><code>harga_pokok * jumlah</code></td><td>HPP dan laba kotor.</td></tr>
+      <tr><td><code>pengadaan</code></td><td><code>total_nilai</code>, status S</td><td>Nilai pembelian selesai.</td></tr>
+      <tr><td><code>retur</code></td><td><code>total_nilai</code>, status S</td><td>Nilai retur vendor.</td></tr>
+      <tr><td><code>v_dashboard_ringkasan</code></td><td>Agregat seluruh tabel</td><td>Kartu dashboard Admin/Kasir.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">Halaman <b>Laporan</b> tampil untuk Super Admin dan Manager; Admin Gudang dan Kasir tidak bisa membuka <code>/admin/laporan</code>. Data mentah tetap hanya untuk Super Admin lewat URL langsung. Pembatasan ini hanya mengatur akses tampilan; data transaksi tidak berubah.</div>
+</div>
+
+<!-- ================= BAB 9 ================= -->
+<div class="chapter">
+  <h2>9. Alur Lengkap dari Awal sampai Akhir</h2>
+
+  <div class="flow">
+    <div class="flow-title">Perjalanan satu siklus data</div>
+    <div class="flow-row">
+      <div class="box"><b>1. Login</b>User/role dicek, sesi dibuat.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>2. Master</b>Barang, vendor, margin siap.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>3. Pengadaan</b>PO P, detail, total.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>4. Penerimaan</b>Stok masuk, HPP baru.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>5. Retur</b>Stok keluar ke vendor.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>6. Penjualan</b>Stok keluar, total, bayar.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>7. Kartu</b>Mutasi &amp; saldo tercatat.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>8. Rekap</b>Omzet, HPP, laba.</div>
+    </div>
+  </div>
+
+  <h3>9.1 Tabel perjalanan data per tahap</h3>
+  <table class="compact">
+    <thead><tr><th>Tahap</th><th>Masuk dari PHP</th><th>Database menulis/menghitung</th><th>Balik ke PHP</th><th>Tampil di</th></tr></thead>
+    <tbody>
+      <tr><td>Login</td><td>Username/password</td><td><code>user</code>, <code>role</code>, status</td><td>Sesi user &amp; role</td><td>Dashboard</td></tr>
+      <tr><td>Master</td><td>Data master</td><td>Tabel master, view</td><td>Array view</td><td>Halaman master</td></tr>
+      <tr><td>Pengadaan</td><td>Vendor, barang, qty, harga</td><td><code>pengadaan</code>, <code>detail_pengadaan</code>, trigger total</td><td><code>v_pengadaan</code>, <code>v_detail_pengadaan</code></td><td>PO list/detail</td></tr>
+      <tr><td>Penerimaan</td><td>Qty terima, harga aktual</td><td><code>penerimaan</code>, <code>detail_penerimaan</code>, <code>kartu_stok</code> M, HPP</td><td><code>v_penerimaan</code>, <code>v_detail_penerimaan</code>, stok</td><td>Penerimaan, stok, harga</td></tr>
+      <tr><td>Retur</td><td>Baris terima, qty, alasan</td><td><code>retur</code>, <code>detail_retur</code>, <code>kartu_stok</code> R</td><td><code>v_retur</code>, <code>v_detail_retur</code></td><td>Retur, sisa retur</td></tr>
+      <tr><td>Penjualan</td><td>Margin, barang, qty, diskon, bayar</td><td><code>penjualan</code>, <code>detail_penjualan</code>, <code>kartu_stok</code> J, total</td><td><code>v_penjualan</code>, <code>v_detail_penjualan</code></td><td>POS, struk</td></tr>
+      <tr><td>Stok</td><td>—</td><td>Agregat <code>kartu_stok</code></td><td><code>v_stok_barang</code>, function</td><td>Stok, kartu</td></tr>
+      <tr><td>Rekap</td><td>—</td><td>Header/detail penjualan, pengadaan, retur</td><td>Hasil SUM/query</td><td>Dashboard/laporan</td></tr>
+    </tbody>
+  </table>
+
+  <h3>9.2 Contoh angka satu penjualan</h3>
+  <table class="compact">
+    <thead><tr><th>Komponen</th><th>Nilai</th><th>Dihitung oleh</th></tr></thead>
+    <tbody>
+      <tr><td>Harga pokok OREO</td><td>Rp 10.000</td><td><code>barang.harga</code> setelah penerimaan</td></tr>
+      <tr><td>Margin</td><td>20%</td><td>Snapshot header penjualan</td></tr>
+      <tr><td>Harga jual</td><td>Rp 12.000</td><td><code>fn_harga_jual</code></td></tr>
+      <tr><td>Jumlah</td><td>10</td><td>Input kasir</td></tr>
+      <tr><td>Subtotal</td><td>Rp 120.000</td><td>Trigger detail penjualan</td></tr>
+      <tr><td>Diskon 0%</td><td>Rp 0</td><td><code>fn_hitung_diskon</code></td></tr>
+      <tr><td>PPN 11%</td><td>Rp 13.200</td><td><code>sp_recalc_penjualan</code></td></tr>
+      <tr><td>Total</td><td>Rp 133.200</td><td><code>sp_recalc_penjualan</code></td></tr>
+      <tr><td>Kembalian</td><td>Bayar − total</td><td><code>sp_finalisasi_penjualan</code></td></tr>
+    </tbody>
+  </table>
+
+  <p>Setiap angka di tabel di atas berpindah dengan arah yang sama: input PHP → procedure/trigger → kolom tabel → view/query → PHP → Blade. Tidak ada angka final yang hanya hidup di JavaScript atau di tampilan.</p>
+</div>
+
+<!-- ================= BAB 10 ================= -->
+<div class="chapter">
+  <h2>10. Error, SIGNAL, dan Rollback</h2>
+
+  <p>Database tidak hanya menghitung; database juga menolak data yang salah. Procedure dan trigger memakai <code>SIGNAL SQLSTATE '45000'</code> dengan pesan seperti:</p>
+  <ul>
+    <li>“Stok barang tidak mencukupi” — jual melebihi stok.</li>
+    <li>“Jumlah terima melebihi sisa pengadaan” — penerimaan melebihi PO.</li>
+    <li>“Jumlah retur melebihi sisa yang bisa diretur” — retur melebihi sisa.</li>
+    <li>“Jumlah bayar kurang dari total penjualan” — pembayaran kurang.</li>
+    <li>“Harga jual tidak boleh di bawah harga pokok” — harga jual invalid.</li>
+  </ul>
+
+  <p>Selain error database, middleware <code>EnsureRole</code> mengembalikan <b>403 Akses ditolak</b> jika role membuka halaman di luar izinnya. Kasir yang mencoba membuka struk kasir lain juga mendapat 403 dari <code>PenjualanController@show</code>, bukan halaman kosong.</p>
+
+  <div class="flow">
+    <div class="flow-title">Rollback satu transaksi</div>
+    <div class="flow-row">
+      <div class="box"><b>Mulai</b><code>DB::transaction</code>.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>CALL 1..n</b>Header dan detail ditulis.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>SIGNAL</b>Trigger menolak satu baris.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Exception</b><code>QueryException</code>, kode 1644.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Rollback</b>Semua tulisan dibatalkan.</div>
+      <div class="arrow">&rarr;</div>
+      <div class="box"><b>Flash</b>Controller redirect back + error.</div>
+    </div>
+  </div>
+
+  <div class="warn"><b>Konsekuensi:</b> tidak ada header setengah jadi, tidak ada stok yang sudah berkurang tetapi penjualan gagal, dan tidak ada detail yang tertinggal. Semua atau tidak sama sekali.</div>
+</div>
+
+<!-- ================= BAB 11 ================= -->
+<div class="chapter">
+  <h2>11. Referensi File dan Objek Database</h2>
+
+  <h3>11.1 File utama</h3>
+  <table class="compact">
+    <thead><tr><th>File</th><th>Peran</th></tr></thead>
+    <tbody>
+      <tr><td class="file">routes/web.php</td><td>Menentukan URL, middleware login/role, dan controller.</td></tr>
+      <tr><td class="file">app/Http/Controllers/LoginController.php</td><td>Login, logout, sesi user/role; menolak role nonaktif.</td></tr>
+      <tr><td class="file">app/Http/Middleware/AuthenticateUser.php</td><td>Cek sesi, status user, status role.</td></tr>
+      <tr><td class="file">app/Http/Middleware/EnsureRole.php</td><td>Membatasi role per halaman: admin, tulis gudang, penjualan, kasir.</td></tr>
+      <tr><td class="file">app/Support/Akses.php</td><td>Aturan terpusat: role aktif, hak tulis gudang, hak laporan, hak batal penjualan.</td></tr>
+      <tr><td class="file">app/Http/Controllers/PengadaanController.php</td><td>PO, penerimaan, pembatalan PO.</td></tr>
+      <tr><td class="file">app/Http/Controllers/ReturController.php</td><td>Retur vendor.</td></tr>
+      <tr><td class="file">app/Http/Controllers/PenjualanController.php</td><td>POS, struk, pembatalan; filter riwayat kasir ke transaksi sendiri.</td></tr>
+      <tr><td class="file">app/Http/Controllers/StokController.php</td><td>Stok, kartu stok, riwayat harga.</td></tr>
+      <tr><td class="file">app/Http/Controllers/LaporanController.php</td><td>Rekap penjualan, HPP, laba, pembelian, retur.</td></tr>
+      <tr><td class="file">app/Support/Sel.php</td><td>Format uang, persen, status.</td></tr>
+      <tr><td class="file">resources/views/</td><td>Blade: form, tabel, POS, struk, login, 403.</td></tr>
+      <tr><td class="file">database/sql/db_penjualan_full.sql</td><td>Satu file skema, view, function, SP, trigger, data contoh.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>11.2 Function penting</h3>
+  <table class="compact">
+    <thead><tr><th>Function</th><th>Peran</th><th>Dipakai di</th></tr></thead>
+    <tbody>
+      <tr><td><code>fn_hitung_diskon</code></td><td>Diskon = total × persen / 100</td><td>Kalkulator barang, <code>sp_recalc_penjualan</code></td></tr>
+      <tr><td><code>fn_harga_jual</code></td><td>Harga jual = HPP × (1 + margin)</td><td><code>sp_tambah_detail_penjualan</code></td></tr>
+      <tr><td><code>fn_stok_barang</code></td><td>Saldo dari seluruh kartu stok</td><td><code>v_stok_barang</code>, validasi jual</td></tr>
+      <tr><td><code>fn_total_terjual / diterima / retur</code></td><td>Agregat per barang</td><td><code>v_stok_barang</code></td></tr>
+      <tr><td><code>fn_sisa_pengadaan</code></td><td>Sisa PO yang belum diterima</td><td>View detail PO, penerimaan</td></tr>
+      <tr><td><code>fn_sisa_retur</code></td><td>Sisa yang bisa diretur</td><td>View penerimaan, retur</td></tr>
+    </tbody>
+  </table>
+
+  <h3>11.3 Procedure penting</h3>
+  <table class="compact">
+    <thead><tr><th>Procedure</th><th>Peran</th></tr></thead>
+    <tbody>
+      <tr><td><code>sp_tambah_barang</code>, <code>sp_ubah_barang</code></td><td>Master barang + validasi + log harga.</td></tr>
+      <tr><td><code>sp_buat_pengadaan</code>, <code>sp_tambah_detail_pengadaan</code></td><td>PO + detail + subtotal.</td></tr>
+      <tr><td><code>sp_buat_penerimaan</code>, <code>sp_tambah_detail_penerimaan</code>, <code>sp_finalisasi_penerimaan</code></td><td>Penerimaan + validasi sisa + stok masuk.</td></tr>
+      <tr><td><code>sp_buat_retur</code>, <code>sp_tambah_detail_retur</code>, <code>sp_finalisasi_retur</code></td><td>Retur + validasi sisa + stok keluar.</td></tr>
+      <tr><td><code>sp_buat_penjualan</code>, <code>sp_tambah_detail_penjualan</code>, <code>sp_finalisasi_penjualan</code></td><td>Penjualan + harga jual + stok + pembayaran.</td></tr>
+      <tr><td><code>sp_batalkan_pengadaan / penjualan / retur</code></td><td>Pembatalan + koreksi stok.</td></tr>
+      <tr><td><code>sp_recalc_pengadaan / penerimaan / retur / penjualan</code></td><td>Hitung ulang total header.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>11.4 Trigger penting</h3>
+  <table class="compact">
+    <thead><tr><th>Trigger</th><th>Efek</th></tr></thead>
+    <tbody>
+      <tr><td><code>trg_detail_pengadaan_bi / ai</code></td><td>Hitung subtotal, lalu recalc total PO.</td></tr>
+      <tr><td><code>trg_detail_penerimaan_bi / ai</code></td><td>Cegah over-receipt; stok M; HPP; log harga; recalc.</td></tr>
+      <tr><td><code>trg_detail_penjualan_bi / ai</code></td><td>Cegah stok kurang; stok J; recalc total.</td></tr>
+      <tr><td><code>trg_detail_retur_bi / ai</code></td><td>Cegah retur berlebih; stok R; recalc total.</td></tr>
+      <tr><td><code>trg_kartu_stok_bi_validasi</code></td><td>Menghitung saldo berjalan, menolak stok negatif.</td></tr>
+      <tr><td><code>trg_barang_au_log_harga</code></td><td>Mencatat riwayat harga pokok.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>11.5 Pengujian</h3>
+  <p>Test otomatis mencakup login Super Admin, Kasir, Admin Gudang, dan Manager; penolakan role OB; batas akses Admin Gudang (tanpa penjualan/laporan/master); Manager hanya membaca (create/cancel ditolak); filter riwayat Kasir; logout; alur pengadaan → penerimaan → retur → penjualan; over-stok, over-terima, over-retur; pembatalan; dan CRUD master. Jumlah test: <b>20</b> dengan <b>180 assertion</b>. Jalankan:</p>
+  <div class="flow"><code>php artisan test --configuration=phpunit.mysql.xml --testsuite=Feature</code></div>
+</div>
+
+<!-- ================= BAB 12 ================= -->
+<div class="chapter">
+  <h2>12. Penutup</h2>
+
+  <p>Alur data proyek ini dapat diringkas dalam satu kalimat:</p>
+  <div class="ok" style="font-size:11pt">
+    <b>PHP mengirim niat pengguna ke database; database menghitung, memvalidasi, dan menurunkan data turunan; lalu PHP membaca hasilnya dan menampilkannya ke Blade.</b>
+  </div>
+
+  <p>Dengan pola ini:</p>
+  <ul>
+    <li>stok selalu berasal dari satu sumber, yaitu <code>kartu_stok</code>;</li>
+    <li>total header selalu dihitung ulang oleh procedure, bukan diketik manual;</li>
+    <li>harga jual, diskon, dan PPN konsisten karena dihitung function/procedure;</li>
+    <li>laporan lama tetap benar karena margin dan HPP disimpan sebagai snapshot;</li>
+    <li>kesalahan data ditolak trigger sebelum sempat tersimpan;</li>
+    <li>Blade tetap ringan karena hanya menampilkan data yang sudah siap.</li>
+  </ul>
+
+  <p>Dokumen ini mengikuti source code dan database project <b>Toko Kita / project_pbd</b>. Role sekarang dibagi menjadi Super Admin, Kasir, Admin Gudang, dan Manager; OB dinonaktifkan. Sidebar dan tombol aksi mengikuti role, sedangkan middleware menjaga URL langsung. Menu <b>Data Mentah</b> tetap hanya untuk Super Admin lewat URL, dan <b>Laporan</b> terbuka untuk Super Admin serta Manager.</p>
+
+  <div class="footer-note">
+    Dokumentasi Teknis Alur Data · Sistem Penjualan Toko Kita · 17 Desember 2026
+  </div>
+</div>
+
+</div>
+</body>
+</html>
